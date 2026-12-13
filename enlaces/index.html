@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EME Café · enlaces</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; text-align: center; }
+    .links { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 380px; margin: 28px 0; }
+    .links .btn { width: 100%; }
+  </style>
+</head>
+<body>
+  <img src="../assets/logo.svg" alt="EME café" width="180" height="92">
+  <p class="muted">Tu nuevo lugar favorito · 8:30 am – 12:00 am</p>
+  <nav class="links" aria-label="Enlaces">
+    <a class="btn" href="../#carta">Ver la carta</a>
+    <a class="btn btn-ghost" href="../#reservar">Reservar mesa</a>
+    <a class="btn btn-ghost" id="wa" target="_blank" rel="noopener" hidden>WhatsApp</a>
+    <a class="btn btn-ghost" id="maps" target="_blank" rel="noopener">Cómo llegar</a>
+    <a class="btn btn-ghost" href="../">Web completa</a>
+  </nav>
+  <p class="credit">Web hecha por <a href="https://solvidx.com" target="_blank" rel="noopener">solvidx</a></p>
+  <script src="../data/cafe.js"></script>
+  <script>
+    (function () {
+      var C = window.CAFE;
+      document.getElementById("maps").href = C.mapsUrl;
+      if (C.whatsapp) {
+        var w = document.getElementById("wa");
+        w.hidden = false;
+        w.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent("Hola, " + C.nombre + "!");
+      }
+    })();
+  </script>
+</body>
+</html>

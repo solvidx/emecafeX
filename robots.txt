@@ -1,0 +1,3 @@
+# Propuesta en preparación: no indexar. Cambiar a "Allow: /" cuando el café la apruebe.
+User-agent: *
+Disallow: /

@@ -1,0 +1,95 @@
+/*
+ * Datos de EME Café — TODO lo que cambia está aquí.
+ * Rellena los [CAMPOS] con los datos reales (sácalos de su Instagram o pregúntales).
+ * Los precios, platos y fotos son de ejemplo hasta tener la carta real.
+ */
+window.CAFE = {
+  nombre: "EME Café",
+  slogan: {
+    es: "Tu nuevo lugar favorito.",
+    en: "Your new favourite place."
+  },
+  intro: {
+    es: "Café y gastronomía, todos los días de 8:30 am a 12:00 am.",
+    en: "Coffee and food, every day from 8:30 am to midnight."
+  },
+  sobre: {
+    es: "[HISTORIA DEL CAFÉ: quiénes lo llevan, desde cuándo, qué los hace distintos. 2–3 frases.]",
+    en: "[CAFÉ STORY: who runs it, since when, what makes it different. 2–3 sentences.]"
+  },
+
+  // La frase de su pared
+  manifiesto: ["Día bueno + café", "Día malo + café", "Estrés + café", "Felicidad + café", "Café + café"],
+
+  // Contacto y ubicación
+  ciudad: "[CIUDAD]",
+  direccion: "[CALLE Y NÚMERO, ENTRE CALLES]",
+  referencia: "[REFERENCIA: p. ej. frente al parque]",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=EME+Caf%C3%A9",
+  whatsapp: "", // solo números con código de país, p. ej. "5355555555". Vacío = se ocultan los botones de WhatsApp.
+  telefono: "", // p. ej. "+53 5 555 5555"
+  instagram: "https://www.instagram.com/eme_cafe_",
+
+  // Horario (zona horaria de Cuba). dias: 0 = domingo … 6 = sábado. "24:00" = medianoche
+  horario: [
+    { dias: [0, 1, 2, 3, 4, 5, 6], abre: "08:30", cierra: "24:00" }
+  ],
+
+  moneda: "CUP",
+
+  // Carta de EJEMPLO — reemplazar por la real
+  carta: [
+    {
+      id: "cafes",
+      nombre: { es: "Cafés", en: "Coffee" },
+      items: [
+        { nombre: { es: "Café cubano", en: "Cuban espresso" }, desc: { es: "Corto, fuerte y dulce.", en: "Short, strong and sweet." }, precio: "[PRECIO]" },
+        { nombre: { es: "Cortadito", en: "Cortadito" }, desc: { es: "Café con un toque de leche.", en: "Espresso with a splash of milk." }, precio: "[PRECIO]" },
+        { nombre: { es: "Café con leche", en: "Café con leche" }, desc: { es: "Para empezar el día.", en: "To start the day." }, precio: "[PRECIO]" },
+        { nombre: { es: "Capuchino", en: "Cappuccino" }, desc: { es: "Con espuma de leche.", en: "With milk foam." }, precio: "[PRECIO]" },
+        { nombre: { es: "Café bombón", en: "Café bombón" }, desc: { es: "Con leche condensada.", en: "With condensed milk." }, precio: "[PRECIO]" },
+        { nombre: { es: "Café frío", en: "Iced coffee" }, desc: { es: "Para el calor.", en: "For hot days." }, precio: "[PRECIO]" }
+      ]
+    },
+    {
+      id: "gastronomia",
+      nombre: { es: "Gastronomía", en: "Food" },
+      items: [
+        { nombre: { es: "Plato de la casa", en: "House dish" }, desc: { es: "[DESCRIPCIÓN]", en: "[DESCRIPTION]" }, precio: "[PRECIO]" },
+        { nombre: { es: "Sándwich cubano", en: "Cuban sandwich" }, desc: { es: "Jamón, queso y pierna.", en: "Ham, cheese and roast pork." }, precio: "[PRECIO]" },
+        { nombre: { es: "Pan con tortilla", en: "Omelette sandwich" }, desc: { es: "Pan del día y tortilla.", en: "Fresh bread and omelette." }, precio: "[PRECIO]" }
+      ]
+    },
+    {
+      id: "dulces",
+      nombre: { es: "Croissants y dulces", en: "Croissants & sweets" },
+      items: [
+        { nombre: { es: "Croissant", en: "Croissant" }, desc: { es: "Recién horneado.", en: "Freshly baked." }, precio: "[PRECIO]" },
+        { nombre: { es: "Pastelito de guayaba", en: "Guava pastry" }, desc: { es: "Hojaldre recién hecho.", en: "Freshly baked puff pastry." }, precio: "[PRECIO]" },
+        { nombre: { es: "Flan", en: "Flan" }, desc: { es: "Casero.", en: "Homemade." }, precio: "[PRECIO]" },
+        { nombre: { es: "Cake del día", en: "Cake of the day" }, desc: { es: "Pregunta cuál hay hoy.", en: "Ask what we have today." }, precio: "[PRECIO]" }
+      ]
+    },
+    {
+      id: "bebidas",
+      nombre: { es: "Bebidas", en: "Drinks" },
+      items: [
+        { nombre: { es: "Batido", en: "Milkshake" }, desc: { es: "De fruta de temporada.", en: "Seasonal fruit." }, precio: "[PRECIO]" },
+        { nombre: { es: "Jugo natural", en: "Fresh juice" }, desc: { es: "Según lo que haya.", en: "Depending on availability." }, precio: "[PRECIO]" },
+        { nombre: { es: "Refresco / agua", en: "Soda / water" }, desc: { es: "", en: "" }, precio: "[PRECIO]" }
+      ]
+    }
+  ],
+
+  // Galería: pon las fotos en assets/img/ y escribe aquí la ruta, p. ej. "assets/img/barra.jpg".
+  // src vacío = se muestra un hueco con el texto.
+  galeria: [
+    { src: "", alt: { es: "Capuchino", en: "Cappuccino" } },
+    { src: "", alt: { es: "Gastronomía", en: "Food" } },
+    { src: "", alt: { es: "Café y croissants", en: "Coffee and croissants" } },
+    { src: "", alt: { es: "La barra", en: "The bar" } },
+    { src: "", alt: { es: "El salón", en: "Inside" } },
+    { src: "", alt: { es: "Rincón verde", en: "Green corner" } }
+  ],
+  fotoPortada: "" // p. ej. "assets/img/portada.jpg"
+};
