@@ -20,3 +20,10 @@ Served from a subdomain of solvidx.com (planned: `emecafe.solvidx.com`) until th
 Identity "Destello": wordmark "solvid" + 4-point sparkle as the x. Space Grotesk (headings) + Inter (body).
 Palette: #05070D bg, #0D1526 cards, #5CCBFF accent, #2B6FFF glow, #E6EEF8 text, #8193AD muted.
 The café site has its own look (cream, espresso, caramel; Fraunces display), not Solvidx's.
+
+## Roadmap: online sales (when there is a server)
+Solvidx earns a % of sales made through the site, so every web sale must be measurable.
+- **Phase 1 (no server, can ship now):** cart on the site → WhatsApp message to the café with the order and a unique code (`EME-0001`…). Payment stays with the café (cash, Transfermóvil/EnZona QR). Money never passes through Solvidx.
+- **Phase 2 (with server):** store every web order (code, items, total, currency, status: new / paid / delivered / cancelled), an owner panel to mark orders paid, and an automatic monthly report "sold via web" used to invoice the commission.
+- Only orders with a web code count toward the commission. Agreement in writing: %, which sales, payment date, currency. Preferred model: small fixed monthly fee + lower %.
+- Same pattern later for the market (their second business).
