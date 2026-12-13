@@ -3,99 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EME Café</title>
+  <title>EME Café · Tu nuevo lugar favorito</title>
   <meta name="description" content="EME Café, tu nuevo lugar favorito: café y gastronomía de 8:30 am a 12:00 am. Carta, cómo llegar y reservas.">
   <!-- Propuesta en preparación: no indexar hasta que el café la apruebe. Quitar al publicar en su dominio. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#24170F">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip" href="#carta">Saltar a la carta</a>
+
   <header class="topbar">
     <a href="#inicio" class="logo" aria-label="EME Café, inicio"><img src="assets/logo.svg" alt="EME café" width="94" height="48"></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#sobre" data-i18n="nav.sobre">Nosotros</a>
+      <a href="#pared" data-i18n="nav.pared">Tu café</a>
       <a href="#carta" data-i18n="nav.carta">Carta</a>
-      <a href="#galeria" data-i18n="nav.galeria">Galería</a>
+      <a href="#galeria" data-i18n="nav.galeria">El local</a>
       <a href="#visitanos" data-i18n="nav.visitanos">Visítanos</a>
     </nav>
     <div class="topbar-actions">
-      <button type="button" class="lang" id="lang-toggle" aria-label="Cambiar idioma">EN</button>
+      <button type="button" class="lang" id="lang-toggle">EN</button>
       <a href="#reservar" class="btn btn-small" data-i18n="cta.reservar">Reservar</a>
     </div>
   </header>
 
   <main>
     <section id="inicio" class="hero">
-      <div class="hero-text">
+      <div class="hero-copy">
         <p class="status" id="status" aria-live="polite"></p>
-        <h1 id="slogan"></h1>
+        <h1 class="hero-title" id="slogan">Tu nuevo lugar favorito.</h1>
         <p class="lead" id="intro"></p>
         <div class="actions">
           <a href="#carta" class="btn" data-i18n="cta.carta">Ver la carta</a>
           <a href="#reservar" class="btn btn-ghost" data-i18n="cta.reservarMesa">Reservar mesa</a>
         </div>
       </div>
-      <div class="hero-photo" id="hero-photo"></div>
-    </section>
 
-    <section id="sobre" class="section about">
-      <p class="eyebrow" data-i18n="sobre.eyebrow">Nosotros</p>
-      <div class="about-grid">
-        <div>
-          <h2 data-i18n="sobre.titulo">Café para cada momento</h2>
-          <p id="sobre-texto"></p>
+      <div class="hero-visual" id="hero-visual">
+        <div class="cup-wrap" id="cup" aria-hidden="true">
+          <svg class="steam" viewBox="0 0 200 160">
+            <path class="s1" d="M70 150c-14-22 14-34 0-56s14-34 0-56"/>
+            <path class="s2" d="M100 150c-14-22 14-34 0-56s14-34 0-56"/>
+            <path class="s3" d="M130 150c-14-22 14-34 0-56s14-34 0-56"/>
+          </svg>
+          <div class="cup-spin" id="cup-spin"><svg class="cup" viewBox="0 0 400 400">
+            <defs>
+              <radialGradient id="coffee" cx="50%" cy="45%" r="60%">
+                <stop offset="0" stop-color="#C08A57"/>
+                <stop offset=".55" stop-color="#8A5530"/>
+                <stop offset="1" stop-color="#4A2A16"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="190" fill="#FBFAF7"/>
+            <circle cx="200" cy="200" r="190" fill="none" stroke="#E3DDD3" stroke-width="2"/>
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#EDE8E0" stroke-width="10"/>
+            <path d="M330 175c40 0 52 50 0 50" fill="none" stroke="#F4F1EC" stroke-width="20" stroke-linecap="round"/>
+            <circle cx="200" cy="200" r="122" fill="#FFFFFF"/>
+            <circle cx="200" cy="200" r="108" fill="url(#coffee)"/>
+            <g class="art" fill="#F3E6D4">
+              <ellipse cx="200" cy="262" rx="44" ry="22"/>
+              <ellipse cx="200" cy="228" rx="52" ry="24" opacity=".96"/>
+              <ellipse cx="200" cy="192" rx="46" ry="22" opacity=".94"/>
+              <ellipse cx="200" cy="160" rx="34" ry="18" opacity=".92"/>
+              <path d="M200 120c-14 16-14 30 0 34c14-4 14-18 0-34z"/>
+              <path d="M200 112v170" stroke="#8A5530" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg></div>
         </div>
-        <ul class="manifesto" id="manifiesto" aria-label="Nuestra filosofía"></ul>
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
       </div>
     </section>
 
-    <section id="carta" class="section">
-      <p class="eyebrow" data-i18n="carta.eyebrow">La carta</p>
-      <h2 data-i18n="carta.titulo">Lo que servimos</h2>
-      <div class="tabs" role="tablist" id="carta-tabs"></div>
+    <section id="pared" class="wall">
+      <h2 class="wall-q" data-i18n="pared.pregunta">¿Cómo va tu día?</h2>
+      <div class="moods" id="moods" role="radiogroup" aria-label="Cómo va tu día"></div>
+      <p class="equation" aria-live="polite">
+        <span class="eq-day" id="eq-day"></span>
+        <span class="eq-op">+ café =</span>
+        <span class="eq-result" id="eq-result"></span>
+      </p>
+      <p class="wall-note" data-i18n="pared.nota">Lo dice nuestra pared, y la pared nunca se equivoca.</p>
+    </section>
+
+    <section id="sobre" class="about">
+      <div class="about-photo" id="about-photo"></div>
+      <div class="about-text">
+        <h2 data-i18n="sobre.titulo">Café para cada momento</h2>
+        <p id="sobre-texto"></p>
+      </div>
+    </section>
+
+    <section id="carta" class="menu-section">
+      <div class="menu-head">
+        <h2 data-i18n="carta.titulo">La carta</h2>
+        <div class="tabs" role="tablist" id="carta-tabs"></div>
+      </div>
       <div id="carta-lista" class="menu" role="tabpanel"></div>
       <p class="note" id="carta-nota"></p>
     </section>
 
-    <section id="galeria" class="section">
-      <p class="eyebrow" data-i18n="galeria.eyebrow">Galería</p>
-      <h2 data-i18n="galeria.titulo">Pásate a vernos</h2>
+    <section id="galeria" class="gallery-section">
+      <h2 data-i18n="galeria.titulo">El local</h2>
       <div class="gallery" id="galeria-grid"></div>
     </section>
 
-    <section id="visitanos" class="section visit">
-      <div>
-        <p class="eyebrow" data-i18n="visita.eyebrow">Visítanos</p>
+    <section id="visitanos" class="visit">
+      <div class="visit-main">
         <h2 data-i18n="visita.titulo">Dónde estamos</h2>
         <p class="address" id="direccion"></p>
         <p class="muted" id="referencia"></p>
         <a class="btn btn-ghost" id="maps-link" target="_blank" rel="noopener" data-i18n="visita.comoLlegar">Cómo llegar</a>
       </div>
-      <div>
-        <h3 data-i18n="visita.horario">Horario</h3>
-        <ul class="hours" id="horario"></ul>
+      <div class="visit-hours">
+        <p class="big-hours" id="big-hours"></p>
+        <p class="muted" data-i18n="visita.todos">Todos los días</p>
       </div>
     </section>
 
-    <section id="reservar" class="section reserve">
-      <p class="eyebrow" data-i18n="reserva.eyebrow">Reservas</p>
-      <h2 data-i18n="reserva.titulo">Reserva tu mesa</h2>
-      <p data-i18n="reserva.texto">Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.</p>
-      <form id="reserva-form" class="form">
-        <label><span data-i18n="reserva.nombre">Nombre</span><input name="nombre" required autocomplete="name"></label>
-        <label><span data-i18n="reserva.dia">Día</span><input name="dia" type="date" required></label>
-        <label><span data-i18n="reserva.hora">Hora</span><input name="hora" type="time" required></label>
-        <label><span data-i18n="reserva.personas">Personas</span><input name="personas" type="number" min="1" max="20" value="2" required></label>
-        <button type="submit" class="btn" data-i18n="reserva.enviar">Enviar por WhatsApp</button>
-      </form>
-      <p class="muted" id="reserva-sin-wa" hidden data-i18n="reserva.sinWa">Escríbenos por Instagram para reservar.</p>
+    <section id="reservar" class="reserve">
+      <div class="reserve-inner">
+        <h2 data-i18n="reserva.titulo">Reserva tu mesa</h2>
+        <p data-i18n="reserva.texto">Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.</p>
+        <form id="reserva-form" class="form">
+          <label><span data-i18n="reserva.nombre">Nombre</span><input name="nombre" required autocomplete="name"></label>
+          <label><span data-i18n="reserva.dia">Día</span><input name="dia" type="date" required></label>
+          <label><span data-i18n="reserva.hora">Hora</span><input name="hora" type="time" required></label>
+          <label><span data-i18n="reserva.personas">Personas</span><input name="personas" type="number" min="1" max="20" value="2" required></label>
+          <button type="submit" class="btn btn-light" data-i18n="reserva.enviar">Enviar por WhatsApp</button>
+        </form>
+        <p class="muted" id="reserva-sin-wa" hidden data-i18n="reserva.sinWa">Escríbenos por Instagram para reservar.</p>
+      </div>
+    </section>
+
+    <section id="mercado" class="market">
+      <div class="beans" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 class="market-title" id="mercado-nombre"></h2>
+      <p class="market-text" id="mercado-texto"></p>
+      <button type="button" class="bean-btn" id="mercado-btn">
+        <svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="40" rx="26" ry="36" fill="#5A3520"/><path d="M30 6c-10 18 10 50 0 68" fill="none" stroke="#2E1A0E" stroke-width="5" stroke-linecap="round"/></svg>
+        <span data-i18n="mercado.ir">Ir al mercado</span>
+      </button>
     </section>
   </main>
+
+  <div class="portal" id="portal" hidden>
+    <div class="portal-inner">
+      <p class="portal-title" id="portal-title"></p>
+      <p class="portal-text" id="portal-text"></p>
+      <button type="button" class="btn" id="portal-close" data-i18n="mercado.volver">Volver al café</button>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="footer-row">

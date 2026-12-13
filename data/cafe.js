@@ -91,5 +91,23 @@ window.CAFE = {
     { src: "", alt: { es: "El salón", en: "Inside" } },
     { src: "", alt: { es: "Rincón verde", en: "Green corner" } }
   ],
-  fotoPortada: "" // p. ej. "assets/img/portada.jpg"
+  fotoPortada: "", // p. ej. "assets/img/portada.jpg"
+  // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.
+  videoPortada: "", // p. ej. "assets/video/portada.mp4"
+
+  // El juego de la pared: cómo va tu día → qué café te toca
+  animos: [
+    { dia: { es: "Día bueno", en: "Good day" }, cafe: { es: "un capuchino para celebrarlo", en: "a cappuccino to celebrate" } },
+    { dia: { es: "Día malo", en: "Bad day" }, cafe: { es: "un cortadito doble", en: "a double cortadito" } },
+    { dia: { es: "Estrés", en: "Stress" }, cafe: { es: "un café con leche sin prisa", en: "an unhurried café con leche" } },
+    { dia: { es: "Felicidad", en: "Happiness" }, cafe: { es: "café y un croissant", en: "coffee and a croissant" } },
+    { dia: { es: "Café", en: "Coffee" }, cafe: { es: "otro café", en: "another coffee" } }
+  ],
+
+  // Su segundo negocio. url vacía = se muestra "Muy pronto".
+  mercado: {
+    nombre: "[NOMBRE DEL MERCADO]",
+    texto: { es: "Del mismo equipo. Lo que te gusta aquí, para llevártelo a casa.", en: "Same team. What you love here, to take home." },
+    url: ""
+  }
 };

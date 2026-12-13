@@ -2,43 +2,44 @@
   "use strict";
   var C = window.CAFE;
   var TZ = "America/Havana";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var T = {
     es: {
-      "nav.sobre": "Nosotros", "nav.carta": "Carta", "nav.galeria": "Galería", "nav.visitanos": "Visítanos",
+      "nav.pared": "Tu café", "nav.carta": "Carta", "nav.galeria": "El local", "nav.visitanos": "Visítanos",
       "cta.reservar": "Reservar", "cta.carta": "Ver la carta", "cta.reservarMesa": "Reservar mesa",
-      "sobre.eyebrow": "Nosotros", "sobre.titulo": "Café para cada momento",
-      "carta.eyebrow": "La carta", "carta.titulo": "Lo que servimos",
-      "galeria.eyebrow": "Galería", "galeria.titulo": "Pásate a vernos",
-      "visita.eyebrow": "Visítanos", "visita.titulo": "Dónde estamos", "visita.comoLlegar": "Cómo llegar",
-      "visita.horario": "Horario",
-      "reserva.eyebrow": "Reservas", "reserva.titulo": "Reserva tu mesa",
+      "pared.pregunta": "¿Cómo va tu día?", "pared.nota": "Lo dice nuestra pared, y la pared nunca se equivoca.",
+      "sobre.titulo": "Café para cada momento",
+      "carta.titulo": "La carta", "galeria.titulo": "El local",
+      "visita.titulo": "Dónde estamos", "visita.comoLlegar": "Cómo llegar", "visita.todos": "Todos los días",
+      "reserva.titulo": "Reserva tu mesa",
       "reserva.texto": "Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.",
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram para reservar.",
+      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café",
       "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
       abierto: "Abierto ahora · cierra a las ", cerrado: "Cerrado ahora", abreHoy: "Cerrado · abre hoy a las ",
-      precios: "Precios en ", cerradoDia: "Cerrado",
-      dias: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
+      precios: "Precios en ", pronto: "Muy pronto", prontoTxt: "La web del mercado está en camino. Mientras tanto, pregúntanos en el café.",
+      moodsLabel: "Cómo va tu día",
       msg: function (f) { return "Hola, quiero reservar en " + C.nombre + ".\nNombre: " + f.nombre + "\nDía: " + f.dia + "\nHora: " + f.hora + "\nPersonas: " + f.personas; },
       waHola: "Hola, " + C.nombre + "!"
     },
     en: {
-      "nav.sobre": "About", "nav.carta": "Menu", "nav.galeria": "Gallery", "nav.visitanos": "Visit",
+      "nav.pared": "Your coffee", "nav.carta": "Menu", "nav.galeria": "The place", "nav.visitanos": "Visit",
       "cta.reservar": "Book", "cta.carta": "See the menu", "cta.reservarMesa": "Book a table",
-      "sobre.eyebrow": "About", "sobre.titulo": "Coffee for every moment",
-      "carta.eyebrow": "The menu", "carta.titulo": "What we serve",
-      "galeria.eyebrow": "Gallery", "galeria.titulo": "Come and see us",
-      "visita.eyebrow": "Visit us", "visita.titulo": "Where we are", "visita.comoLlegar": "Get directions",
-      "visita.horario": "Opening hours",
-      "reserva.eyebrow": "Bookings", "reserva.titulo": "Book your table",
+      "pared.pregunta": "How's your day going?", "pared.nota": "Our wall says so, and the wall is never wrong.",
+      "sobre.titulo": "Coffee for every moment",
+      "carta.titulo": "The menu", "galeria.titulo": "The place",
+      "visita.titulo": "Where we are", "visita.comoLlegar": "Get directions", "visita.todos": "Every day",
+      "reserva.titulo": "Book your table",
       "reserva.texto": "Fill in the details and WhatsApp will open with the message ready to send.",
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram to book.",
+      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café",
       "footer.enlaces": "Links", "footer.credito": "Website by",
       abierto: "Open now · closes at ", cerrado: "Closed now", abreHoy: "Closed · opens today at ",
-      precios: "Prices in ", cerradoDia: "Closed",
-      dias: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      precios: "Prices in ", pronto: "Coming soon", prontoTxt: "The market's website is on its way. Meanwhile, ask us at the café.",
+      moodsLabel: "How's your day going",
       msg: function (f) { return "Hi, I'd like to book a table at " + C.nombre + ".\nName: " + f.nombre + "\nDay: " + f.dia + "\nTime: " + f.hora + "\nGuests: " + f.personas; },
       waHola: "Hi, " + C.nombre + "!"
     }
@@ -48,13 +49,15 @@
   try { lang = localStorage.getItem("eme-lang") || "es"; } catch (e) {}
   if (!T[lang]) lang = "es";
   var tabActiva = C.carta[0] && C.carta[0].id;
+  var animo = 0;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function tr(obj) { return obj ? (obj[lang] || obj.es || "") : ""; }
   function waUrl(text) { return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text); }
+  function replay(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
 
-  // Hora actual en Cuba
+  // Hora de Cuba
   function ahoraCuba() {
     var p = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
     var get = function (t) { return (p.find(function (x) { return x.type === t; }) || {}).value; };
@@ -74,34 +77,50 @@
   }
 
   function renderHorario() {
-    var t = T[lang], ul = $("horario"), hoy = ahoraCuba().dia;
-    ul.textContent = "";
-    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
-      var f = franjaDe(d), li = el("li", d === hoy ? "today" : "");
-      li.appendChild(el("span", "", t.dias[d]));
-      li.appendChild(el("span", "", f ? h12(f.abre) + " – " + h12(f.cierra) : t.cerradoDia));
-      ul.appendChild(li);
-    });
+    var f = C.horario[0], b = $("big-hours");
+    b.textContent = "";
+    b.appendChild(el("span", "", h12(f.abre)));
+    b.appendChild(el("span", "to", "– " + h12(f.cierra)));
   }
 
-  function renderCarta() {
+  // El juego de la pared
+  function renderAnimos(animar) {
+    var box = $("moods"); box.textContent = "";
+    box.setAttribute("aria-label", T[lang].moodsLabel);
+    C.animos.forEach(function (a, i) {
+      var b = el("button", "mood", tr(a.dia));
+      b.type = "button"; b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", i === animo ? "true" : "false");
+      b.addEventListener("click", function () { animo = i; renderAnimos(true); });
+      box.appendChild(b);
+    });
+    var a = C.animos[animo];
+    $("eq-day").textContent = tr(a.dia);
+    $("eq-result").textContent = tr(a.cafe) + ".";
+    if (animar && !reduceMotion) { replay($("eq-day"), "swap"); replay($("eq-result"), "swap"); }
+  }
+
+  function renderCarta(animar) {
     var tabs = $("carta-tabs"), lista = $("carta-lista");
     tabs.textContent = ""; lista.textContent = "";
     C.carta.forEach(function (cat) {
       var b = el("button", "tab", tr(cat.nombre));
       b.type = "button"; b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", cat.id === tabActiva ? "true" : "false");
-      b.addEventListener("click", function () { tabActiva = cat.id; renderCarta(); });
+      b.addEventListener("click", function () { tabActiva = cat.id; renderCarta(true); });
       tabs.appendChild(b);
     });
     var cat = C.carta.find(function (c) { return c.id === tabActiva; }) || C.carta[0];
-    cat.items.forEach(function (it) {
+    cat.items.forEach(function (it, i) {
       var row = el("div", "item");
+      row.style.animationDelay = (i * 40) + "ms";
       row.appendChild(el("span", "item-name", tr(it.nombre)));
+      row.appendChild(el("span", "item-dots"));
       row.appendChild(el("span", "item-price", it.precio));
       var d = tr(it.desc); if (d) row.appendChild(el("span", "item-desc", d));
       lista.appendChild(row);
     });
+    if (animar && !reduceMotion) replay(lista, "swap");
     $("carta-nota").textContent = T[lang].precios + C.moneda + ".";
   }
 
@@ -113,7 +132,14 @@
   function renderGaleria() {
     var g = $("galeria-grid"); g.textContent = "";
     C.galeria.forEach(function (f) { var fig = el("figure"); fig.appendChild(foto(f.src, tr(f.alt))); g.appendChild(fig); });
-    var h = $("hero-photo"); h.textContent = ""; h.appendChild(foto(C.fotoPortada, C.nombre));
+    var ap = $("about-photo"); ap.textContent = "";
+    var g0 = C.galeria[4] || C.galeria[0];
+    ap.appendChild(foto(C.fotoPortada || (g0 && g0.src), g0 ? tr(g0.alt) : C.nombre));
+  }
+
+  function renderMercado() {
+    $("mercado-nombre").textContent = C.mercado.nombre;
+    $("mercado-texto").textContent = tr(C.mercado.texto);
   }
 
   function renderTextos() {
@@ -132,22 +158,68 @@
     $("referencia").textContent = C.referencia;
     $("maps-link").href = C.mapsUrl;
     $("ig-link").href = C.instagram;
-    var man = $("manifiesto"); (C.manifiesto || []).forEach(function (m) { man.appendChild(el("li", "", m)); });
     if (C.telefono) { var tel = $("tel-link"); tel.hidden = false; tel.textContent = C.telefono; tel.href = "tel:" + C.telefono.replace(/\s/g, ""); }
     if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
     else { $("reserva-form").hidden = true; $("reserva-sin-wa").hidden = false; }
+    // Vídeo de portada (opcional): sustituye a la taza
+    if (C.videoPortada) {
+      var v = $("hero-video");
+      v.src = C.videoPortada; v.hidden = false; $("cup").hidden = true;
+      if (!reduceMotion) { v.autoplay = true; v.play().catch(function () {}); }
+    }
   }
 
-  function render() { renderTextos(); renderEstado(); renderHorario(); renderCarta(); renderGaleria(); }
+  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderGaleria(); renderMercado(); }
+
+  // La taza gira suavemente al hacer scroll
+  if (!reduceMotion) {
+    var spin = $("cup-spin"), ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { spin.style.setProperty("--r", (window.scrollY * 0.12) + "deg"); ticking = false; });
+    }, { passive: true });
+  }
+
+  // Los granos caen cuando el mercado entra en pantalla
+  var market = $("mercado");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { market.style.setProperty("--fall", (market.offsetHeight + 80) + "px"); market.classList.add("in-view"); io.disconnect(); } });
+    }, { threshold: 0.35 });
+    io.observe(market);
+  }
+
+  // Portal al mercado: el grano se abre en círculo desde donde pulsas
+  var portal = $("portal"), lastFocus = null;
+  $("mercado-btn").addEventListener("click", function (e) {
+    var r = e.currentTarget.getBoundingClientRect();
+    portal.style.setProperty("--x", (r.left + r.width / 2) + "px");
+    portal.style.setProperty("--y", (r.top + r.height / 2) + "px");
+    var t = T[lang];
+    $("portal-title").textContent = C.mercado.url ? C.mercado.nombre : t.pronto;
+    $("portal-text").textContent = C.mercado.url ? tr(C.mercado.texto) : t.prontoTxt;
+    $("portal-close").hidden = !!C.mercado.url;
+    lastFocus = e.currentTarget;
+    portal.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { portal.classList.add("open"); }); });
+    if (C.mercado.url) setTimeout(function () { window.location.href = C.mercado.url; }, reduceMotion ? 0 : 750);
+    else setTimeout(function () { $("portal-close").focus(); }, 300);
+  });
+  function cerrarPortal() {
+    portal.classList.remove("open");
+    setTimeout(function () { portal.hidden = true; if (lastFocus) lastFocus.focus(); }, reduceMotion ? 0 : 800);
+  }
+  $("portal-close").addEventListener("click", cerrarPortal);
+  portal.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarPortal(); });
 
   $("lang-toggle").addEventListener("click", function () {
     lang = lang === "es" ? "en" : "es";
     try { localStorage.setItem("eme-lang", lang); } catch (e) {}
-    render();
+    render(false);
     if (C.whatsapp) $("wa-float").href = waUrl(T[lang].waHola);
   });
 
-  // La reserva no se guarda en ningún servidor: solo abre WhatsApp con el mensaje.
+  // Reserva: no se guarda en ningún servidor, solo abre WhatsApp con el mensaje
   $("reserva-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var fd = new FormData(e.target), f = {};
@@ -156,6 +228,6 @@
   });
 
   renderFijos();
-  render();
+  render(false);
   setInterval(renderEstado, 60000);
 })();
