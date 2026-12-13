@@ -11,14 +11,14 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Playfair+Display:ital,wght@0,500..800;1,500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#carta">Saltar a la carta</a>
 
   <header class="topbar">
-    <a href="#inicio" class="logo" aria-label="EME Café, inicio"><img src="assets/logo.svg" alt="EME café" width="94" height="48"></a>
+    <a href="#inicio" class="logo" aria-label="EME Café, inicio"><img src="assets/logo-claro.svg" alt="EME café" width="94" height="48"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#pared" data-i18n="nav.pared">Tu café</a>
       <a href="#carta" data-i18n="nav.carta">Carta</a>
@@ -33,6 +33,7 @@
 
   <main>
     <section id="inicio" class="hero">
+      <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="status" id="status" aria-live="polite"></p>
         <h1 class="hero-title" id="slogan">Tu nuevo lugar favorito.</h1>
@@ -45,6 +46,12 @@
 
       <div class="hero-visual" id="hero-visual">
         <div class="cup-wrap" id="cup" aria-hidden="true">
+          <svg class="loose-beans" viewBox="0 0 400 400">
+            <g class="lb" transform="translate(40 60) rotate(-30)"><ellipse rx="14" ry="19" fill="#4A2B18"/><path d="M0 -17c-5 10 5 24 0 34" stroke="#1E110A" stroke-width="3" fill="none"/></g>
+            <g class="lb" transform="translate(352 300) rotate(40)"><ellipse rx="14" ry="19" fill="#5A341D"/><path d="M0 -17c-5 10 5 24 0 34" stroke="#1E110A" stroke-width="3" fill="none"/></g>
+            <g class="lb" transform="translate(60 340) rotate(70)"><ellipse rx="12" ry="16" fill="#3E2414"/><path d="M0 -14c-4 8 4 20 0 28" stroke="#1E110A" stroke-width="3" fill="none"/></g>
+            <g class="lb" transform="translate(370 70) rotate(-60)"><ellipse rx="11" ry="15" fill="#4A2B18"/><path d="M0 -13c-4 8 4 18 0 26" stroke="#1E110A" stroke-width="3" fill="none"/></g>
+          </svg>
           <svg class="steam" viewBox="0 0 200 160">
             <path class="s1" d="M70 150c-14-22 14-34 0-56s14-34 0-56"/>
             <path class="s2" d="M100 150c-14-22 14-34 0-56s14-34 0-56"/>
@@ -75,6 +82,25 @@
           </svg></div>
         </div>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
+      </div>
+    </section>
+
+    <section class="offer" aria-label="Lo que ofrecemos">
+      <div class="offer-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28z"/><path d="M34 21h3a5 5 0 0 1 0 10h-4"/><path d="M15 6c-2 3 2 5 0 8M22 6c-2 3 2 5 0 8M29 6c-2 3 2 5 0 8"/></svg>
+        <h3 data-i18n="of.cafe">Café de la casa</h3><p data-i18n="of.cafeT">Cubano, cortadito, capuchino o frío.</p>
+      </div>
+      <div class="offer-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c4-14 32-14 36 0z"/><path d="M14 22l3 8M24 19v11M34 22l-3 8"/><path d="M4 34h40"/></svg>
+        <h3 data-i18n="of.horno">Recién horneado</h3><p data-i18n="of.hornoT">Croissants y dulces para acompañar.</p>
+      </div>
+      <div class="offer-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26h36a18 14 0 0 1-36 0z"/><path d="M16 26c0-6 4-10 8-10s8 4 8 10"/><path d="M24 12v4"/></svg>
+        <h3 data-i18n="of.gastro">Gastronomía</h3><p data-i18n="of.gastroT">Platos para el mediodía y la noche.</p>
+      </div>
+      <div class="offer-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>
+        <h3 data-i18n="of.horario">Hasta medianoche</h3><p data-i18n="of.horarioT">Todos los días de 8:30 am a 12:00 am.</p>
       </div>
     </section>
 

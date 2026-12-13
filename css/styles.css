@@ -197,3 +197,49 @@ h2 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); }
   .nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+
+/* ===== Versión 3: portada oscura tipo cafetería de especialidad ===== */
+h1, h2 { font-family: "Playfair Display", Georgia, serif; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+
+.topbar { background: rgba(26, 16, 10, .94); border-bottom-color: rgba(234, 219, 198, .12); color: var(--espuma); }
+.topbar .nav a:hover { border-color: #C8955E; }
+.topbar .lang { color: var(--espuma); border-color: rgba(234, 219, 198, .3); }
+.topbar .btn { background: #C8955E; border-color: #C8955E; color: #1A100A; }
+.topbar .btn:hover { background: var(--espuma); border-color: var(--espuma); }
+
+.hero { position: relative; max-width: none; margin: 0; min-height: min(92vh, 900px); background: #1A100A; color: var(--espuma); isolation: isolate;
+  padding-left: max(var(--pad), calc((100vw - 1296px) / 2)); padding-right: max(var(--pad), calc((100vw - 1296px) / 2)); }
+.hero-bg { position: absolute; inset: 0; z-index: -1; background-color: #1A100A; background-size: cover; background-position: center;
+  background-image:
+    radial-gradient(ellipse at 75% 50%, rgba(200, 149, 94, .18), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%232E1C11'%3E%3Cellipse cx='30' cy='34' rx='11' ry='15' transform='rotate(-25 30 34)'/%3E%3Cellipse cx='112' cy='26' rx='10' ry='14' transform='rotate(40 112 26)'/%3E%3Cellipse cx='76' cy='92' rx='12' ry='16' transform='rotate(70 76 92)'/%3E%3Cellipse cx='138' cy='120' rx='10' ry='14' transform='rotate(-50 138 120)'/%3E%3Cellipse cx='22' cy='132' rx='10' ry='13' transform='rotate(15 22 132)'/%3E%3C/g%3E%3Cg stroke='%23140B06' stroke-width='2.5' fill='none' stroke-linecap='round'%3E%3Cpath d='M30 20c-4 9 4 19 0 28' transform='rotate(-25 30 34)'/%3E%3Cpath d='M112 13c-4 8 4 18 0 26' transform='rotate(40 112 26)'/%3E%3Cpath d='M76 77c-4 10 4 20 0 30' transform='rotate(70 76 92)'/%3E%3Cpath d='M138 107c-4 8 4 18 0 26' transform='rotate(-50 138 120)'/%3E%3Cpath d='M22 120c-3 7 3 17 0 24' transform='rotate(15 22 132)'/%3E%3C/g%3E%3C/svg%3E"); }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26, 16, 10, .96) 0%, rgba(26, 16, 10, .7) 45%, rgba(26, 16, 10, .35) 100%); }
+.hero-bg.has-photo::after { display: none; }
+.hero-title { color: var(--leche); font-family: "Playfair Display", Georgia, serif; font-stretch: 100%; font-weight: 700; font-size: clamp(3rem, 7vw, 6.4rem); line-height: 1; letter-spacing: -.015em; }
+.hero .lead { color: #CDBBA5; }
+.hero .status { background: rgba(251, 250, 247, .08); border-color: rgba(234, 219, 198, .22); color: var(--espuma); }
+.hero .btn { background: #C8955E; border-color: #C8955E; color: #1A100A; }
+.hero .btn:hover { background: var(--espuma); border-color: var(--espuma); }
+.hero .btn-ghost { background: transparent; color: var(--leche); border-color: rgba(251, 250, 247, .6); }
+.hero .btn-ghost:hover { background: var(--leche); color: #1A100A; }
+.cup { filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .55)); }
+.steam path { stroke: rgba(234, 219, 198, .55); }
+.loose-beans { position: absolute; inset: -6%; width: 112%; height: 112%; z-index: 0; overflow: visible; }
+.cup-spin { position: relative; z-index: 1; }
+
+/* Franja de lo que ofrecemos */
+.offer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 56px max(var(--pad), calc((100vw - 1296px) / 2)); background: var(--espuma); }
+.offer-item svg { width: 44px; height: 44px; fill: none; stroke: #7A4E2C; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
+.offer-item h3 { font-family: "Playfair Display", Georgia, serif; font-stretch: 100%; font-size: 1.3rem; letter-spacing: 0; line-height: 1.2; margin-bottom: 6px; }
+.offer-item p { margin: 0; color: #5E4B3C; font-size: .95rem; }
+
+.about-text h2, .menu-head h2, .gallery-section h2, .visit h2 { color: var(--espresso); }
+.reserve h2 { color: var(--leche); }
+
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-top: 44px; padding-bottom: 44px; }
+}
+.hero-bg { background-size: 100% 100%, 170px 170px; background-repeat: no-repeat, repeat; }
+.hero-bg.has-photo { background-size: cover; background-repeat: no-repeat; }

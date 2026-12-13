@@ -10,6 +10,7 @@
       "cta.reservar": "Reservar", "cta.carta": "Ver la carta", "cta.reservarMesa": "Reservar mesa",
       "pared.pregunta": "¿Cómo va tu día?", "pared.nota": "Lo dice nuestra pared, y la pared nunca se equivoca.",
       "sobre.titulo": "Café para cada momento",
+      "of.cafe": "Café de la casa", "of.cafeT": "Cubano, cortadito, capuchino o frío.", "of.horno": "Recién horneado", "of.hornoT": "Croissants y dulces para acompañar.", "of.gastro": "Gastronomía", "of.gastroT": "Platos para el mediodía y la noche.", "of.horario": "Hasta medianoche", "of.horarioT": "Todos los días de 8:30 am a 12:00 am.",
       "carta.titulo": "La carta", "galeria.titulo": "El local",
       "visita.titulo": "Dónde estamos", "visita.comoLlegar": "Cómo llegar", "visita.todos": "Todos los días",
       "reserva.titulo": "Reserva tu mesa",
@@ -29,6 +30,7 @@
       "cta.reservar": "Book", "cta.carta": "See the menu", "cta.reservarMesa": "Book a table",
       "pared.pregunta": "How's your day going?", "pared.nota": "Our wall says so, and the wall is never wrong.",
       "sobre.titulo": "Coffee for every moment",
+      "of.cafe": "House coffee", "of.cafeT": "Cuban, cortadito, cappuccino or iced.", "of.horno": "Freshly baked", "of.hornoT": "Croissants and sweets on the side.", "of.gastro": "Food", "of.gastroT": "Dishes for lunch and dinner.", "of.horario": "Until midnight", "of.horarioT": "Every day from 8:30 am to 12:00 am.",
       "carta.titulo": "The menu", "galeria.titulo": "The place",
       "visita.titulo": "Where we are", "visita.comoLlegar": "Get directions", "visita.todos": "Every day",
       "reserva.titulo": "Book your table",
@@ -134,7 +136,7 @@
     C.galeria.forEach(function (f) { var fig = el("figure"); fig.appendChild(foto(f.src, tr(f.alt))); g.appendChild(fig); });
     var ap = $("about-photo"); ap.textContent = "";
     var g0 = C.galeria[4] || C.galeria[0];
-    ap.appendChild(foto(C.fotoPortada || (g0 && g0.src), g0 ? tr(g0.alt) : C.nombre));
+    ap.appendChild(foto(g0 && g0.src, g0 ? tr(g0.alt) : C.nombre));
   }
 
   function renderMercado() {
@@ -161,6 +163,8 @@
     if (C.telefono) { var tel = $("tel-link"); tel.hidden = false; tel.textContent = C.telefono; tel.href = "tel:" + C.telefono.replace(/\s/g, ""); }
     if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
     else { $("reserva-form").hidden = true; $("reserva-sin-wa").hidden = false; }
+    // Foto de portada (opcional): fondo a pantalla completa
+    if (C.fotoPortada) { $("hero-bg").style.backgroundImage = "linear-gradient(90deg, rgba(20,12,7,.92) 0%, rgba(20,12,7,.55) 55%, rgba(20,12,7,.25) 100%), url('" + C.fotoPortada + "')"; $("hero-bg").classList.add("has-photo"); }
     // Vídeo de portada (opcional): sustituye a la taza
     if (C.videoPortada) {
       var v = $("hero-video");
