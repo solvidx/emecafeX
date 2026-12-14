@@ -266,11 +266,14 @@
   // Granos de café alrededor de la taza (posiciones fijas, relativas al tamaño de la taza)
   (function granos() {
     var g = $("grounds"); if (!g) return;
-    var lista = [[-.52,-.30,14,20,-.9,-.7],[-.36,-.46,10,-40,-.5,-1],[.10,-.52,12,70,.2,-1.1],[.34,-.42,16,-15,.8,-.9],[.50,-.18,9,30,1,-.3],
-      [.56,.12,13,110,1.1,.4],[-.58,.06,11,-60,-1.1,.2],[-.44,.30,8,45,-.9,.8],[.44,.34,10,-80,.9,.9],[.22,-.62,7,15,.4,-1.3],[-.18,-.60,9,-25,-.3,-1.2],[.62,-.40,7,60,1.2,-.8]];
-    lista.forEach(function (d) {
-      var i = document.createElement("i");
-      i.style.cssText = "--x:calc(var(--w) * " + d[0] + ");--y:calc(var(--w) * " + d[1] + ");--s:" + d[2] + "px;--r:" + d[3] + "deg;--dx:calc(var(--w) * " + d[4] + ");--dy:calc(var(--w) * " + d[5] + ")";
+    // [x, y, tamaño px, giro, hacia dónde salen x, y] — x/y en fracciones del ancho de la taza
+    var lista = [[-.56,-.30,38,20,-.9,-.7],[-.36,-.48,26,-40,-.5,-1],[.12,-.56,30,70,.2,-1.1],[.40,-.44,44,-15,.8,-.9],[.58,-.14,24,30,1,-.3],
+      [.60,.16,34,110,1.1,.4],[-.62,.08,28,-60,-1.1,.2],[-.46,.34,20,45,-.9,.8],[.46,.36,26,-80,.9,.9],[-.16,-.64,18,-25,-.3,-1.2]];
+    var movil = window.matchMedia("(max-width: 900px)").matches;
+    lista.forEach(function (d, k) {
+      var i = document.createElement("img");
+      i.src = "assets/img/grano-" + (k % 5) + ".webp"; i.alt = ""; i.decoding = "async";
+      i.style.cssText = "--x:calc(var(--w) * " + d[0] + ");--y:calc(var(--w) * " + d[1] + ");--s:" + Math.round(d[2] * (movil ? .7 : 1)) + "px;--r:" + d[3] + "deg;--dx:calc(var(--w) * " + d[4] + ");--dy:calc(var(--w) * " + d[5] + ")";
       g.appendChild(i);
     });
   })();

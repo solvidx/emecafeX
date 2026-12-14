@@ -68,15 +68,18 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
 .ht-1 { transform: translate3d(calc(var(--p) * -22vw), 0, 0); opacity: calc(1 - var(--p) * 1.8); }
 .ht-2 { transform: translate3d(calc(var(--p) * 22vw), 0, 0); opacity: calc(1 - var(--p) * 1.8); }
 .hero-product { position: absolute; z-index: 2; left: 50%; top: 52%; width: min(40vw, 600px); --cx: 22vw;
-  transform: translate3d(calc(-50% + var(--cx) * (1 - var(--p))), -50%, 0) scale(calc(1 + var(--p) * .32)) rotate(calc(var(--p) * -9deg)); will-change: transform; }
+  transform: translate3d(calc(-50% + var(--cx) * (1 - var(--p))), -50%, 0) scale(calc(1 + var(--p) * .32)) rotate(calc(var(--p) * -4deg)); will-change: transform; }
 .hero-cup { display: block; width: 100%; height: auto; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .grounds { --w: min(40vw, 600px); position: absolute; z-index: 3; left: 50%; top: 52%; width: 0; height: 0; transform: translate3d(calc(22vw * (1 - var(--p))), 0, 0); pointer-events: none; }
-.grounds i { position: absolute; left: 0; top: 0; width: var(--s); height: calc(var(--s) * 1.35); border-radius: 50%;
-  background: radial-gradient(ellipse at 35% 30%, #6B4329 0%, #3A2213 55%, #1E110A 100%);
-  transform: translate3d(calc(var(--x) + var(--dx) * var(--p)), calc(var(--y) + var(--dy) * var(--p)), 0) rotate(calc(var(--r) + var(--p) * 220deg));
-  opacity: calc(.95 - var(--p) * .6); will-change: transform; }
-.grounds i::after { content: ""; position: absolute; left: 50%; top: 14%; bottom: 14%; width: 1.5px; margin-left: -.75px; background: #140A05; border-radius: 2px; }
+.grounds img { position: absolute; left: 0; top: 0; width: var(--s); max-width: none; height: auto; margin: calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5);
+  transform: translate3d(calc(var(--x) + var(--dx) * var(--p)), calc(var(--y) + var(--dy) * var(--p)), 0) rotate(calc(var(--r) + var(--p) * 160deg));
+  opacity: calc(1 - var(--p) * .5); will-change: transform; }
+/* El chorro de café: baja desde arriba y cae dentro de la taza al hacer scroll */
+.pour { position: absolute; z-index: 2; top: 0; left: 50%; height: var(--ph, 40%); width: 0; pointer-events: none;
+  transform: translate3d(calc(var(--cx) * (1 - var(--p)) + var(--pdx, -1.2vw)), 0, 0); --cx: 22vw; --q: clamp(0, (var(--p) - .18) * 2.4, 1); }
+.pour-in { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; transform: translateX(-50%) scaleX(var(--psx, 1.5)); }
+.pour img { display: block; height: 100%; width: auto; max-width: none; transform: translate3d(0, calc((var(--q) - 1) * 101%), 0); opacity: min(1, calc(var(--q) * 4)); will-change: transform; }
 .hero-foot, .corner { opacity: calc(1 - var(--p) * 3); }
 /* El momento al cargar: la taza baja y se posa, los granos aparecen */
 @media (prefers-reduced-motion: no-preference) {
@@ -212,6 +215,7 @@ a.corner:hover { color: var(--negro); }
   .hero-title { top: 22%; transform: none; font-size: 16.5vw; }
   .hero-product { top: 62%; width: 82vw; --cx: 8vw; }
   .grounds { --w: 82vw; top: 62%; transform: translate3d(calc(8vw * (1 - var(--p))), 0, 0); }
+  .pour { --cx: 8vw; --ph: 50%; --pdx: -3vw; --psx: 1; }
   .hero-foot { left: var(--pad); right: var(--pad); bottom: 58px; }
   .hero-foot .actions { justify-content: center; }
   .corner.tl, .corner.tr { top: 78px; }
