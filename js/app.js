@@ -17,7 +17,7 @@
       "reserva.texto": "Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.",
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram para reservar.",
-      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café",
+      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos",
       "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
       abierto: "Abierto ahora · cierra a las ", cerrado: "Cerrado ahora", abreHoy: "Cerrado · abre hoy a las ",
       precios: "Precios en ", pronto: "Muy pronto", prontoTxt: "La web del mercado está en camino. Mientras tanto, pregúntanos en el café.",
@@ -37,7 +37,7 @@
       "reserva.texto": "Fill in the details and WhatsApp will open with the message ready to send.",
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram to book.",
-      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café",
+      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also",
       "footer.enlaces": "Links", "footer.credito": "Website by",
       abierto: "Open now · closes at ", cerrado: "Closed now", abreHoy: "Closed · opens today at ",
       precios: "Prices in ", pronto: "Coming soon", prontoTxt: "The market's website is on its way. Meanwhile, ask us at the café.",
@@ -96,10 +96,10 @@
       b.addEventListener("click", function () { animo = i; renderAnimos(true); });
       box.appendChild(b);
     });
-    var a = C.animos[animo];
-    $("eq-day").textContent = tr(a.dia);
-    $("eq-result").textContent = tr(a.cafe) + ".";
-    if (animar && !reduceMotion) { replay($("eq-day"), "swap"); replay($("eq-result"), "swap"); }
+    var a = C.animos[animo], eq = document.querySelector(".equation");
+    var pon = function () { $("eq-day").textContent = tr(a.dia); $("eq-result").textContent = "= " + tr(a.cafe) + "."; };
+    if (animar && !reduceMotion) { eq.classList.add("fading"); setTimeout(function () { pon(); eq.classList.remove("fading"); }, 300); }
+    else pon();
   }
 
   function renderCarta(animar) {
@@ -109,20 +109,24 @@
       var b = el("button", "tab", tr(cat.nombre));
       b.type = "button"; b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", cat.id === tabActiva ? "true" : "false");
-      b.addEventListener("click", function () { tabActiva = cat.id; renderCarta(true); });
+      b.addEventListener("click", function () {
+        if (tabActiva === cat.id) return;
+        tabActiva = cat.id;
+        if (reduceMotion) return renderCarta(false);
+        lista.classList.add("fading");
+        setTimeout(function () { renderCarta(false); lista.classList.remove("fading"); }, 300);
+      });
       tabs.appendChild(b);
     });
     var cat = C.carta.find(function (c) { return c.id === tabActiva; }) || C.carta[0];
     cat.items.forEach(function (it, i) {
       var row = el("div", "item");
-      row.style.animationDelay = (i * 40) + "ms";
       row.appendChild(el("span", "item-name", tr(it.nombre)));
       row.appendChild(el("span", "item-dots"));
       row.appendChild(el("span", "item-price", it.precio));
       var d = tr(it.desc); if (d) row.appendChild(el("span", "item-desc", d));
       lista.appendChild(row);
     });
-    if (animar && !reduceMotion) replay(lista, "swap");
     $("carta-nota").textContent = T[lang].precios + C.moneda + ".";
   }
 
@@ -145,7 +149,14 @@
     var t = T[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
-    $("slogan").textContent = tr(C.slogan);
+    var h = $("slogan"), words = tr(C.slogan).split(" "), half = Math.ceil(words.length / 2);
+    h.textContent = "";
+    [words.slice(0, half), words.slice(half)].forEach(function (w) {
+      if (!w.length) return;
+      var ln = el("span", "ln"), inner = el("span", "", w.join(" "));
+      ln.appendChild(inner); h.appendChild(ln);
+    });
+    h.setAttribute("aria-label", tr(C.slogan));
     $("intro").textContent = tr(C.intro);
     $("lang-toggle").textContent = lang === "es" ? "EN" : "ES";
     $("lang-toggle").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
@@ -160,7 +171,7 @@
     if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
     else { $("reserva-form").hidden = true; $("reserva-sin-wa").hidden = false; }
     // Foto de portada (opcional): fondo a pantalla completa
-    if (C.fotoPortada) { $("hero-bg").style.backgroundImage = "linear-gradient(90deg, rgba(20,12,7,.92) 0%, rgba(20,12,7,.55) 55%, rgba(20,12,7,.25) 100%), url('" + C.fotoPortada + "')"; $("hero-bg").classList.add("has-photo"); }
+    if (C.fotoPortada) { $("hero-panel").style.backgroundImage = "url('" + C.fotoPortada + "')"; $("cup").hidden = true; }
     // Vídeo de portada (opcional): sustituye a la taza
     if (C.videoPortada) {
       var v = $("hero-video");
@@ -171,30 +182,9 @@
 
   function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderGaleria(); renderMercado(); }
 
-  // La taza gira suavemente al hacer scroll
-  if (!reduceMotion) {
-    var spin = $("cup-spin"), ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () { spin.style.setProperty("--r", (window.scrollY * 0.12) + "deg"); ticking = false; });
-    }, { passive: true });
-  }
-
-  // Los granos caen cuando el mercado entra en pantalla
-  var market = $("mercado");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { market.style.setProperty("--fall", (market.offsetHeight + 80) + "px"); market.classList.add("in-view"); io.disconnect(); } });
-    }, { threshold: 0.35 });
-    io.observe(market);
-  }
-
   // Portal al mercado: el grano se abre en círculo desde donde pulsas
   var portal = $("portal"), lastFocus = null;
   $("mercado-btn").addEventListener("click", function (e) {
-    var r = e.currentTarget.getBoundingClientRect();
-    portal.style.setProperty("--x", (r.left + r.width / 2) + "px");
-    portal.style.setProperty("--y", (r.top + r.height / 2) + "px");
     var t = T[lang];
     $("portal-title").textContent = C.mercado.url ? C.mercado.nombre : t.pronto;
     $("portal-text").textContent = C.mercado.url ? tr(C.mercado.texto) : t.prontoTxt;
@@ -202,12 +192,12 @@
     lastFocus = e.currentTarget;
     portal.hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { portal.classList.add("open"); }); });
-    if (C.mercado.url) setTimeout(function () { window.location.href = C.mercado.url; }, reduceMotion ? 0 : 750);
+    if (C.mercado.url) setTimeout(function () { window.location.href = C.mercado.url; }, reduceMotion ? 0 : 900);
     else setTimeout(function () { $("portal-close").focus(); }, 300);
   });
   function cerrarPortal() {
     portal.classList.remove("open");
-    setTimeout(function () { portal.hidden = true; if (lastFocus) lastFocus.focus(); }, reduceMotion ? 0 : 800);
+    setTimeout(function () { portal.hidden = true; if (lastFocus) lastFocus.focus(); }, reduceMotion ? 0 : 900);
   }
   $("portal-close").addEventListener("click", cerrarPortal);
   portal.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarPortal(); });
