@@ -17,7 +17,7 @@
       "reserva.texto": "Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.",
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram para reservar.",
-      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos", "corner.tipo": "Café · Gastronomía", "corner.reservas": "Reservas por WhatsApp", paso: "Paso", de: "de",
+      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos", "hero.l1": "Tu nuevo", "hero.l2": "lugar favorito.", "corner.tipo": "Café · Gastronomía", "corner.reservas": "Reservas por WhatsApp", paso: "Paso", de: "de",
       "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
       abierto: "Abierto · hasta las ", cerrado: "Cerrado ahora", abreHoy: "Abre hoy a las ",
       precios: "Precios en ", pronto: "Muy pronto", prontoTxt: "La web del mercado está en camino. Mientras tanto, pregúntanos en el café.",
@@ -37,7 +37,7 @@
       "reserva.texto": "Fill in the details and WhatsApp will open with the message ready to send.",
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram to book.",
-      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also", "corner.tipo": "Coffee · Food", "corner.reservas": "Bookings via WhatsApp", paso: "Step", de: "of",
+      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also", "hero.l1": "Your new", "hero.l2": "favourite place.", "corner.tipo": "Coffee · Food", "corner.reservas": "Bookings via WhatsApp", paso: "Step", de: "of",
       "footer.enlaces": "Links", "footer.credito": "Website by",
       abierto: "Open · until ", cerrado: "Closed now", abreHoy: "Opens today at ",
       precios: "Prices in ", pronto: "Coming soon", prontoTxt: "The market's website is on its way. Meanwhile, ask us at the café.",
@@ -144,8 +144,8 @@
     var t = T[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
-    $("slogan").textContent = tr(C.slogan);
-    $("slogan-h1").textContent = tr(C.slogan);
+    $("ht-1").textContent = T[lang]["hero.l1"];
+    $("ht-2").textContent = T[lang]["hero.l2"];
     $("lang-toggle").textContent = lang === "es" ? "EN" : "ES";
     $("lang-toggle").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
   }
@@ -186,8 +186,8 @@
     sc.copy = el("div", "scene-copy");
     sc.count = el("p", "scene-count"); sc.title = el("h2"); sc.text = el("p", "scene-text");
     sc.dots = el("div", "scene-dots"); sc.dots.setAttribute("role", "tablist");
-    sc.copy.appendChild(sc.count); sc.copy.appendChild(sc.title); sc.copy.appendChild(sc.text); sc.copy.appendChild(sc.dots);
-    sticky.appendChild(sc.word); sticky.appendChild(media); sticky.appendChild(sc.copy);
+    sc.copy.appendChild(sc.count); sc.copy.appendChild(sc.title); sc.copy.appendChild(sc.text);
+    sticky.appendChild(sc.word); sticky.appendChild(media); sticky.appendChild(sc.copy); sticky.appendChild(sc.dots);
     section.appendChild(sticky);
     var capa = el("div", "scene-renders"); capa.setAttribute("aria-hidden", "true");
     sc.renders = [];
@@ -237,7 +237,8 @@
     var poner = function () {
       sc.title.textContent = tr(p.titulo);
       sc.text.textContent = tr(p.texto);
-      sc.count.textContent = (sc.i + 1) + " " + t.de + " " + sc.items.length;
+      sc.count.textContent = (sc.i + 1) + ".";
+      var sm = el("small", "", t.de === "de" ? "de " + sc.items.length : "of " + sc.items.length); sc.count.appendChild(sm);
       sc.word.textContent = p.palabra;
     };
     if (animar && !reduceMotion) { sc.copy.classList.add("fading"); setTimeout(function () { poner(); sc.copy.classList.remove("fading"); }, 180); }
@@ -262,12 +263,25 @@
     });
   }
 
+  // Granos de café alrededor de la taza (posiciones fijas, relativas al tamaño de la taza)
+  (function granos() {
+    var g = $("grounds"); if (!g) return;
+    var lista = [[-.52,-.30,14,20,-.9,-.7],[-.36,-.46,10,-40,-.5,-1],[.10,-.52,12,70,.2,-1.1],[.34,-.42,16,-15,.8,-.9],[.50,-.18,9,30,1,-.3],
+      [.56,.12,13,110,1.1,.4],[-.58,.06,11,-60,-1.1,.2],[-.44,.30,8,45,-.9,.8],[.44,.34,10,-80,.9,.9],[.22,-.62,7,15,.4,-1.3],[-.18,-.60,9,-25,-.3,-1.2],[.62,-.40,7,60,1.2,-.8]];
+    lista.forEach(function (d) {
+      var i = document.createElement("i");
+      i.style.cssText = "--x:calc(var(--w) * " + d[0] + ");--y:calc(var(--w) * " + d[1] + ");--s:" + d[2] + "px;--r:" + d[3] + "deg;--dx:calc(var(--w) * " + d[4] + ");--dy:calc(var(--w) * " + d[5] + ")";
+      g.appendChild(i);
+    });
+  })();
+
   // ===== Scroll optimizado: medidas en caché, un solo cálculo por fotograma y solo se escribe lo que cambia =====
-  var cupEl = $("hero-cup"), topbar = document.querySelector(".topbar"), ticking = false;
+  var heroEl = $("inicio"), heroSticky = $("hero-sticky"), heroRecorrido = 0, topbar = document.querySelector(".topbar"), ticking = false;
   var vh = window.innerHeight, oscuros = [], lastDark = null, lastPy = null;
   function medir() {
     vh = window.innerHeight;
     var y = window.scrollY;
+    heroRecorrido = Math.max(0, heroEl.offsetHeight - vh);
     escenas.forEach(function (sc) {
       var r = sc.el.getBoundingClientRect();
       sc.top = r.top + y; sc.alto = sc.el.offsetHeight; sc.recorrido = Math.max(1, sc.alto - vh);
@@ -280,10 +294,11 @@
   function enScroll() {
     ticking = false;
     var y = window.scrollY;
-    // Portada: la taza sube un poco más despacio que la página (parallax ligero)
-    if (!reduceMotion && y < vh) {
-      var py = Math.round(y * -0.12);
-      if (py !== lastPy) { cupEl.style.setProperty("--py", py + "px"); lastPy = py; }
+    // Portada: el texto se abre, la taza va al centro y crece, los granos se dispersan
+    if (!reduceMotion && heroRecorrido > 0 && y <= heroRecorrido + vh) {
+      var hp = Math.min(Math.max(y / heroRecorrido, 0), 1);
+      hp = Math.round(hp * 1000) / 1000;
+      if (hp !== lastPy) { heroSticky.style.setProperty("--p", hp); lastPy = hp; }
     }
     // Barra de vidrio: oscura sobre secciones negras
     var yb = y + 40, dark = false;

@@ -34,29 +34,26 @@
 
   <main>
     <section id="inicio" class="hero">
-      <h1 class="visually-hidden">EME Café · <span id="slogan-h1">Tu nuevo lugar favorito.</span></h1>
-      <div class="hero-stage">
-        <svg class="hero-word" viewBox="0 0 180 61" aria-hidden="true">
-          <path d="M10 6h40v9H19.5v11H46v9H19.5v11H50v9H10z" transform="matrix(-1 0 0 1 60 0)"/>
-          <path d="M62 55V6h10l18 30 18-30h10v49h-10V24L93 48h-6L72 24v31z"/>
-          <path d="M128 6h40v9h-30.5v11H164v9h-26.5v11H168v9h-40z"/>
-        </svg>
+      <div class="hero-sticky" id="hero-sticky">
+        <h1 class="hero-title"><span class="visually-hidden">EME Café · </span><span class="ht ht-1" id="ht-1">Tu nuevo</span><span class="ht ht-2" id="ht-2">lugar favorito.</span></h1>
         <div class="hero-product" id="hero-product">
-          <img class="hero-cup" id="hero-cup" src="assets/img/hero-taza-3d.webp" alt="Capuchino con arte latte de EME Café" width="848" height="680" fetchpriority="high" decoding="async">
-          <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
+          <div class="hero-cup-wrap">
+            <img class="hero-cup" id="hero-cup" src="assets/img/hero-taza-3d.webp" alt="Capuchino con arte latte de EME Café" width="848" height="680" fetchpriority="high" decoding="async">
+            <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
+          </div>
         </div>
-      </div>
-      <div class="hero-foot">
-        <p class="hero-tagline" id="slogan">Tu nuevo lugar favorito.</p>
-        <div class="actions">
-          <a href="#carta" class="btn" data-i18n="cta.carta">Ver la carta</a>
-          <a href="#reservar" class="btn btn-ghost" data-i18n="cta.reservarMesa">Reservar mesa</a>
+        <div class="grounds" id="grounds" aria-hidden="true"></div>
+        <div class="hero-foot" id="hero-foot">
+          <div class="actions">
+            <a href="#carta" class="btn" data-i18n="cta.carta">Ver la carta</a>
+            <a href="#reservar" class="btn btn-ghost" data-i18n="cta.reservarMesa">Reservar mesa</a>
+          </div>
         </div>
+        <p class="corner tl" id="status" aria-live="polite"></p>
+        <p class="corner tr" data-i18n="corner.tipo">Café · Gastronomía</p>
+        <a class="corner bl" id="corner-ig" target="_blank" rel="noopener">@eme_cafe_</a>
+        <a class="corner br" href="#reservar" data-i18n="corner.reservas">Reservas por WhatsApp</a>
       </div>
-      <p class="corner tl" id="status" aria-live="polite"></p>
-      <p class="corner tr" data-i18n="corner.tipo">Café · Gastronomía</p>
-      <a class="corner bl" id="corner-ig" target="_blank" rel="noopener">@eme_cafe_</a>
-      <a class="corner br" href="#reservar" data-i18n="corner.reservas">Reservas por WhatsApp</a>
     </section>
 
     <section class="scenes scenes-dark" id="pasos" data-scene="pasos" aria-label="Del grano a tu mesa"></section>

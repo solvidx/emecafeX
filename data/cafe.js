@@ -37,46 +37,48 @@ window.CAFE = {
 
   moneda: "CUP",
 
-  // Carta de EJEMPLO — reemplazar por la real
+  // Carta propuesta (nombres y descripciones sugeridos a partir de su Instagram). Confirmar con el café y poner precios reales.
   carta: [
     {
       id: "cafes",
       nombre: { es: "Cafés", en: "Coffee" },
       items: [
-        { nombre: { es: "Café cubano", en: "Cuban espresso" }, desc: { es: "Corto, fuerte y dulce.", en: "Short, strong and sweet." }, precio: "[PRECIO]" },
-        { nombre: { es: "Cortadito", en: "Cortadito" }, desc: { es: "Café con un toque de leche.", en: "Espresso with a splash of milk." }, precio: "[PRECIO]" },
-        { nombre: { es: "Café con leche", en: "Café con leche" }, desc: { es: "Para empezar el día.", en: "To start the day." }, precio: "[PRECIO]" },
-        { nombre: { es: "Capuchino", en: "Cappuccino" }, desc: { es: "Con espuma de leche.", en: "With milk foam." }, precio: "[PRECIO]" },
-        { nombre: { es: "Café bombón", en: "Café bombón" }, desc: { es: "Con leche condensada.", en: "With condensed milk." }, precio: "[PRECIO]" },
-        { nombre: { es: "Café frío", en: "Iced coffee" }, desc: { es: "Para el calor.", en: "For hot days." }, precio: "[PRECIO]" }
-      ]
-    },
-    {
-      id: "gastronomia",
-      nombre: { es: "Gastronomía", en: "Food" },
-      items: [
-        { nombre: { es: "Plato de la casa", en: "House dish" }, desc: { es: "[DESCRIPCIÓN]", en: "[DESCRIPTION]" }, precio: "[PRECIO]" },
-        { nombre: { es: "Sándwich cubano", en: "Cuban sandwich" }, desc: { es: "Jamón, queso y pierna.", en: "Ham, cheese and roast pork." }, precio: "[PRECIO]" },
-        { nombre: { es: "Pan con tortilla", en: "Omelette sandwich" }, desc: { es: "Pan del día y tortilla.", en: "Fresh bread and omelette." }, precio: "[PRECIO]" }
+        { nombre: { es: "Café cubano", en: "Cuban coffee" }, desc: { es: "Corto, intenso y con su espumita de azúcar batida.", en: "Short, intense, topped with whipped sugar foam." }, precio: "[PRECIO]" },
+        { nombre: { es: "Cortadito", en: "Cortadito" }, desc: { es: "Espresso con un chorrito de leche caliente.", en: "Espresso cut with a splash of hot milk." }, precio: "[PRECIO]" },
+        { nombre: { es: "Café con leche", en: "Café con leche" }, desc: { es: "Mitad café, mitad leche espumosa. El de cada mañana.", en: "Half coffee, half frothy milk. The morning classic." }, precio: "[PRECIO]" },
+        { nombre: { es: "Capuchino", en: "Cappuccino" }, desc: { es: "Espresso, leche vaporizada y espuma cremosa con arte latte.", en: "Espresso, steamed milk and creamy foam with latte art." }, precio: "[PRECIO]" },
+        { nombre: { es: "Café bombón", en: "Café bombón" }, desc: { es: "Leche condensada y espresso en dos capas. Dulce y fuerte.", en: "Condensed milk and espresso in two layers. Sweet and strong." }, precio: "[PRECIO]" },
+        { nombre: { es: "Café frío", en: "Iced coffee" }, desc: { es: "Espresso sobre hielo, para los días de calor.", en: "Espresso over ice, for hot days." }, precio: "[PRECIO]" }
       ]
     },
     {
       id: "dulces",
       nombre: { es: "Croissants y dulces", en: "Croissants & sweets" },
       items: [
-        { nombre: { es: "Croissant", en: "Croissant" }, desc: { es: "Recién horneado.", en: "Freshly baked." }, precio: "[PRECIO]" },
-        { nombre: { es: "Pastelito de guayaba", en: "Guava pastry" }, desc: { es: "Hojaldre recién hecho.", en: "Freshly baked puff pastry." }, precio: "[PRECIO]" },
-        { nombre: { es: "Flan", en: "Flan" }, desc: { es: "Casero.", en: "Homemade." }, precio: "[PRECIO]" },
-        { nombre: { es: "Cake del día", en: "Cake of the day" }, desc: { es: "Pregunta cuál hay hoy.", en: "Ask what we have today." }, precio: "[PRECIO]" }
+        { nombre: { es: "Croissant de jamón y queso", en: "Ham and cheese croissant" }, desc: { es: "Hojaldre dorado, jamón y queso fundido.", en: "Golden puff pastry, ham and melted cheese." }, precio: "[PRECIO]" },
+        { nombre: { es: "Croissant", en: "Croissant" }, desc: { es: "De mantequilla, crujiente por fuera y tierno por dentro.", en: "Butter croissant, crisp outside, soft inside." }, precio: "[PRECIO]" },
+        { nombre: { es: "Pastelito de guayaba", en: "Guava pastry" }, desc: { es: "Hojaldre crujiente relleno de guayaba.", en: "Flaky pastry filled with guava." }, precio: "[PRECIO]" },
+        { nombre: { es: "Flan", en: "Flan" }, desc: { es: "Flan de huevo casero con caramelo.", en: "Homemade egg flan with caramel." }, precio: "[PRECIO]" },
+        { nombre: { es: "Cake del día", en: "Cake of the day" }, desc: { es: "Pregunta en la barra cuál tenemos hoy.", en: "Ask at the bar which one we have today." }, precio: "[PRECIO]" }
+      ]
+    },
+    {
+      id: "gastronomia",
+      nombre: { es: "Gastronomía", en: "Food" },
+      items: [
+        { nombre: { es: "Hamburguesa de la casa", en: "House burger" }, desc: { es: "Carne a la plancha, queso fundido, lechuga y tomate. Con papas.", en: "Grilled beef, melted cheese, lettuce and tomato. With fries." }, precio: "[PRECIO]" },
+        { nombre: { es: "Papas de la casa", en: "House fries" }, desc: { es: "Papas fritas con bacon, salsa de queso y salsa de tomate.", en: "Fries with bacon, cheese sauce and tomato sauce." }, precio: "[PRECIO]" },
+        { nombre: { es: "Sándwich cubano", en: "Cuban sandwich" }, desc: { es: "Jamón, queso, pierna asada y pepinillo en pan tostado.", en: "Ham, cheese, roast pork and pickles on toasted bread." }, precio: "[PRECIO]" },
+        { nombre: { es: "Pan con tortilla", en: "Omelette sandwich" }, desc: { es: "Pan del día con tortilla recién hecha.", en: "Fresh bread with a just-made omelette." }, precio: "[PRECIO]" }
       ]
     },
     {
       id: "bebidas",
       nombre: { es: "Bebidas", en: "Drinks" },
       items: [
-        { nombre: { es: "Batido", en: "Milkshake" }, desc: { es: "De fruta de temporada.", en: "Seasonal fruit." }, precio: "[PRECIO]" },
-        { nombre: { es: "Jugo natural", en: "Fresh juice" }, desc: { es: "Según lo que haya.", en: "Depending on availability." }, precio: "[PRECIO]" },
-        { nombre: { es: "Refresco / agua", en: "Soda / water" }, desc: { es: "", en: "" }, precio: "[PRECIO]" }
+        { nombre: { es: "Batido", en: "Milkshake" }, desc: { es: "De mango, fruta bomba o guayaba, según la temporada.", en: "Mango, papaya or guava, depending on the season." }, precio: "[PRECIO]" },
+        { nombre: { es: "Jugo natural", en: "Fresh juice" }, desc: { es: "Recién hecho, con la fruta del día.", en: "Freshly made with the fruit of the day." }, precio: "[PRECIO]" },
+        { nombre: { es: "Refresco o agua", en: "Soda or water" }, desc: { es: "Bien fríos.", en: "Ice cold." }, precio: "[PRECIO]" }
       ]
     }
   ],
@@ -96,15 +98,15 @@ window.CAFE = {
 
   // "El local" como escenas a pantalla completa
   local: [
-    { palabra: "Barra", titulo: { es: "La barra", en: "The bar" }, texto: { es: "Madera, lámparas de mimbre y luz cálida. Siéntate donde prefieras.", en: "Wood, wicker lamps and warm light. Sit wherever you like." }, img: "assets/img/barra.jpg" },
-    { palabra: "Pared", titulo: { es: "El rincón verde", en: "The green corner" }, texto: { es: "Cojines, plantas y la frase de nuestra pared: día bueno, día malo… café.", en: "Cushions, plants and the line on our wall: good day, bad day… coffee." }, img: "assets/img/rincon-verde.jpg" }
+    { palabra: "Barra", titulo: { es: "La barra", en: "The bar" }, texto: { es: "Madera, lámparas de mimbre y el sonido de la cafetera. Aquí empieza el día.", en: "Wood, wicker lamps and the sound of the coffee machine. This is where the day starts." }, img: "assets/img/barra.jpg" },
+    { palabra: "Pared", titulo: { es: "El rincón verde", en: "The green corner" }, texto: { es: "Cojines, plantas y nuestra pared: día bueno, día malo… siempre café.", en: "Cushions, plants and our wall: good day, bad day… always coffee." }, img: "assets/img/rincon-verde.jpg" }
   ],
 
   // "Del grano a tu mesa": los pasos con foto. render: imagen PNG con fondo transparente (opcional) que flota sobre la escena. img vacía = hueco gris.
   pasos: [
-    { palabra: "Café", titulo: { es: "Café hecho al momento", en: "Coffee made to order" }, texto: { es: "Espresso, cortadito o capuchino con arte latte. Se prepara cuando lo pides.", en: "Espresso, cortadito or a cappuccino with latte art. Made when you order it." }, img: "assets/img/capuchino.jpg", render: "assets/img/render-taza-s.webp" },
-    { palabra: "Horno", titulo: { es: "Recién salido del horno", en: "Fresh from the oven" }, texto: { es: "Croissants y dulces para acompañar el café de la mañana o de la tarde.", en: "Croissants and sweets to go with your morning or afternoon coffee." }, img: "assets/img/croissants.jpg", render: "assets/img/render-croissant-s.webp" },
-    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Platos para el mediodía y la noche, hasta las 12:00 am.", en: "Dishes for lunch and dinner, until 12:00 am." }, img: "assets/img/plato.jpg", render: "assets/img/render-hamburguesa-s.webp" }
+    { palabra: "Café", titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte. Lo preparamos al momento, taza a taza.", en: "Cuban, cortadito or a cappuccino with latte art. Made to order, cup by cup." }, img: "assets/img/capuchino.jpg", render: "assets/img/render-taza-s.webp" },
+    { palabra: "Horno", titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera y tiernos por dentro. Solos o con jamón y queso, para acompañar tu café.", en: "Golden outside, soft inside. Plain or with ham and cheese, to go with your coffee." }, img: "assets/img/croissants.jpg", render: "assets/img/render-croissant-s.webp" },
+    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Hamburguesas, papas de la casa y platos para compartir, de 8:30 am a 12:00 am.", en: "Burgers, house fries and dishes to share, from 8:30 am to midnight." }, img: "assets/img/plato.jpg", render: "assets/img/render-hamburguesa-s.webp" }
   ],
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"
   // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.
