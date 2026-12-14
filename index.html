@@ -17,7 +17,7 @@
 <body>
   <a class="skip" href="#carta">Saltar a la carta</a>
 
-  <header class="topbar">
+  <header class="topbar glass">
     <a href="#inicio" class="logo" aria-label="EME Café, inicio"><img src="assets/logo.svg" alt="EME café" width="94" height="48"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#carta" data-i18n="nav.carta">Carta</a>
@@ -33,51 +33,40 @@
 
   <main>
     <section id="inicio" class="hero">
-      <div class="hero-copy">
-        <p class="status" id="status" aria-live="polite"></p>
-        <h1 class="hero-title" id="slogan">Tu nuevo lugar favorito.</h1>
-        <p class="lead" id="intro"></p>
+      <h1 class="visually-hidden">EME Café · <span id="slogan-h1">Tu nuevo lugar favorito.</span></h1>
+      <svg class="hero-word" viewBox="0 0 180 61" aria-hidden="true">
+        <path d="M10 6h40v9H19.5v11H46v9H19.5v11H50v9H10z" transform="matrix(-1 0 0 1 60 0)"/>
+        <path d="M62 55V6h10l18 30 18-30h10v49h-10V24L93 48h-6L72 24v31z"/>
+        <path d="M128 6h40v9h-30.5v11H164v9h-26.5v11H168v9h-40z"/>
+      </svg>
+      <div class="hero-product">
+        <div class="hero-shadow" aria-hidden="true"></div>
+        <img class="hero-cup" id="hero-cup" src="assets/img/hero-taza.webp" alt="Capuchino de EME Café visto desde arriba" width="900" height="900" fetchpriority="high">
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
+      </div>
+      <div class="hero-foot">
+        <p class="hero-tagline" id="slogan">Tu nuevo lugar favorito.</p>
         <div class="actions">
           <a href="#carta" class="btn" data-i18n="cta.carta">Ver la carta</a>
           <a href="#reservar" class="btn btn-ghost" data-i18n="cta.reservarMesa">Reservar mesa</a>
         </div>
       </div>
-
-      <div class="hero-panel" id="hero-panel">
-        <svg class="line-cup" id="cup" viewBox="0 0 320 320" aria-hidden="true">
-          <g class="steam">
-            <path d="M138 96c-10-14 10-24 0-38s10-24 0-38"/>
-            <path d="M168 100c-10-14 10-24 0-38s10-24 0-38"/>
-          </g>
-          <g class="draw">
-            <ellipse cx="160" cy="250" rx="112" ry="22"/>
-            <ellipse cx="160" cy="246" rx="70" ry="11"/>
-            <path d="M92 128h136v34c0 46-30 82-68 82s-68-36-68-82z"/>
-            <ellipse cx="160" cy="128" rx="68" ry="12"/>
-            <path d="M228 146c34-4 44 40 4 50"/>
-          </g>
-          <ellipse class="coffee" cx="160" cy="129" rx="60" ry="8"/>
-        </svg>
-        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
-      </div>
+      <p class="corner tl" id="status" aria-live="polite"></p>
+      <p class="corner tr" data-i18n="corner.tipo">Café · Gastronomía</p>
+      <a class="corner bl" id="corner-ig" target="_blank" rel="noopener">@eme_cafe_</a>
+      <a class="corner br" href="#reservar" data-i18n="corner.reservas">Reservas por WhatsApp</a>
     </section>
 
-    <section class="offer" aria-label="Lo que ofrecemos">
-      <div class="offer-item">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28z"/><path d="M34 21h3a5 5 0 0 1 0 10h-4"/><path d="M15 6c-2 3 2 5 0 8M22 6c-2 3 2 5 0 8M29 6c-2 3 2 5 0 8"/></svg>
-        <h3 data-i18n="of.cafe">Café de la casa</h3><p data-i18n="of.cafeT">Cubano, cortadito, capuchino o frío.</p>
-      </div>
-      <div class="offer-item">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c4-14 32-14 36 0z"/><path d="M14 22l3 8M24 19v11M34 22l-3 8"/><path d="M4 34h40"/></svg>
-        <h3 data-i18n="of.horno">Recién horneado</h3><p data-i18n="of.hornoT">Croissants y dulces para acompañar.</p>
-      </div>
-      <div class="offer-item">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26h36a18 14 0 0 1-36 0z"/><path d="M16 26c0-6 4-10 8-10s8 4 8 10"/><path d="M24 12v4"/></svg>
-        <h3 data-i18n="of.gastro">Gastronomía</h3><p data-i18n="of.gastroT">Platos para el mediodía y la noche.</p>
-      </div>
-      <div class="offer-item">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>
-        <h3 data-i18n="of.horario">Hasta medianoche</h3><p data-i18n="of.horarioT">Todos los días de 8:30 am a 12:00 am.</p>
+    <section class="steps" id="pasos" aria-label="Del grano a tu mesa">
+      <div class="steps-sticky">
+        <p class="steps-word" id="steps-word" aria-hidden="true"></p>
+        <div class="steps-media" id="steps-media"></div>
+        <div class="steps-copy">
+          <p class="steps-count" id="steps-count"></p>
+          <h2 id="steps-title"></h2>
+          <p id="steps-text"></p>
+          <div class="steps-dots" id="steps-dots" role="tablist"></div>
+        </div>
       </div>
     </section>
 

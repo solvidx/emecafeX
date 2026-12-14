@@ -17,9 +17,9 @@
       "reserva.texto": "Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.",
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram para reservar.",
-      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos",
+      "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos", "corner.tipo": "Café · Gastronomía", "corner.reservas": "Reservas por WhatsApp", paso: "Paso", de: "de",
       "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
-      abierto: "Abierto ahora · cierra a las ", cerrado: "Cerrado ahora", abreHoy: "Cerrado · abre hoy a las ",
+      abierto: "Abierto · hasta las ", cerrado: "Cerrado ahora", abreHoy: "Abre hoy a las ",
       precios: "Precios en ", pronto: "Muy pronto", prontoTxt: "La web del mercado está en camino. Mientras tanto, pregúntanos en el café.",
       moodsLabel: "Cómo va tu día",
       msg: function (f) { return "Hola, quiero reservar en " + C.nombre + ".\nNombre: " + f.nombre + "\nDía: " + f.dia + "\nHora: " + f.hora + "\nPersonas: " + f.personas; },
@@ -37,9 +37,9 @@
       "reserva.texto": "Fill in the details and WhatsApp will open with the message ready to send.",
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram to book.",
-      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also",
+      "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also", "corner.tipo": "Coffee · Food", "corner.reservas": "Bookings via WhatsApp", paso: "Step", de: "of",
       "footer.enlaces": "Links", "footer.credito": "Website by",
-      abierto: "Open now · closes at ", cerrado: "Closed now", abreHoy: "Closed · opens today at ",
+      abierto: "Open · until ", cerrado: "Closed now", abreHoy: "Opens today at ",
       precios: "Prices in ", pronto: "Coming soon", prontoTxt: "The market's website is on its way. Meanwhile, ask us at the café.",
       moodsLabel: "How's your day going",
       msg: function (f) { return "Hi, I'd like to book a table at " + C.nombre + ".\nName: " + f.nombre + "\nDay: " + f.dia + "\nTime: " + f.hora + "\nGuests: " + f.personas; },
@@ -149,15 +149,8 @@
     var t = T[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
-    var h = $("slogan"), words = tr(C.slogan).split(" "), half = Math.ceil(words.length / 2);
-    h.textContent = "";
-    [words.slice(0, half), words.slice(half)].forEach(function (w) {
-      if (!w.length) return;
-      var ln = el("span", "ln"), inner = el("span", "", w.join(" "));
-      ln.appendChild(inner); h.appendChild(ln);
-    });
-    h.setAttribute("aria-label", tr(C.slogan));
-    $("intro").textContent = tr(C.intro);
+    $("slogan").textContent = tr(C.slogan);
+    $("slogan-h1").textContent = tr(C.slogan);
     $("lang-toggle").textContent = lang === "es" ? "EN" : "ES";
     $("lang-toggle").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
   }
@@ -167,20 +160,74 @@
     $("referencia").textContent = C.referencia;
     $("maps-link").href = C.mapsUrl;
     $("ig-link").href = C.instagram;
+    $("corner-ig").href = C.instagram;
+    if (C.tazaPortada) $("hero-cup").src = C.tazaPortada;
     if (C.telefono) { var tel = $("tel-link"); tel.hidden = false; tel.textContent = C.telefono; tel.href = "tel:" + C.telefono.replace(/\s/g, ""); }
     if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
     else { $("reserva-form").hidden = true; $("reserva-sin-wa").hidden = false; }
     // Foto de portada (opcional): fondo a pantalla completa
-    if (C.fotoPortada) { $("hero-panel").style.backgroundImage = "url('" + C.fotoPortada + "')"; $("cup").hidden = true; }
     // Vídeo de portada (opcional): sustituye a la taza
     if (C.videoPortada) {
       var v = $("hero-video");
-      v.src = C.videoPortada; v.hidden = false; $("cup").hidden = true;
+      v.src = C.videoPortada; v.hidden = false; $("hero-cup").hidden = true;
       if (!reduceMotion) { v.autoplay = true; v.play().catch(function () {}); }
     }
   }
 
-  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderGaleria(); renderMercado(); }
+  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderGaleria(); renderMercado(); renderPasosBase(); }
+
+  // Del grano a tu mesa: el paso activo depende del scroll (en móvil, de los puntos)
+  var paso = 0, stepsEl = $("pasos"), stepsCopy = document.querySelector(".steps-copy");
+  function renderPasosBase() {
+    var media = $("steps-media"), dots = $("steps-dots");
+    media.textContent = ""; dots.textContent = "";
+    C.pasos.forEach(function (p, i) {
+      var fig = el("figure"); fig.appendChild(foto(p.img, tr(p.titulo))); media.appendChild(fig);
+      var d = el("button"); d.type = "button"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", T[lang].paso + " " + (i + 1));
+      d.addEventListener("click", function () { irPaso(i, true); });
+      dots.appendChild(d);
+    });
+    pintarPaso(false);
+  }
+  function pintarPaso(animar) {
+    var p = C.pasos[paso], t = T[lang];
+    var poner = function () {
+      $("steps-title").textContent = tr(p.titulo);
+      $("steps-text").textContent = tr(p.texto);
+      $("steps-count").textContent = t.paso + " " + (paso + 1) + " " + t.de + " " + C.pasos.length;
+      $("steps-word").textContent = p.palabra;
+    };
+    if (animar && !reduceMotion) { stepsCopy.classList.add("fading"); setTimeout(function () { poner(); stepsCopy.classList.remove("fading"); }, 300); }
+    else poner();
+    $("steps-media").querySelectorAll("figure").forEach(function (f, i) { f.classList.toggle("on", i === paso); });
+    $("steps-dots").querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-selected", i === paso ? "true" : "false"); });
+  }
+  function irPaso(i, desdeClick) {
+    if (i === paso) return;
+    paso = i; pintarPaso(true);
+    if (desdeClick && window.innerWidth > 900) {
+      var top = stepsEl.offsetTop + (stepsEl.offsetHeight - window.innerHeight) * (i + .5) / C.pasos.length;
+      window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+
+  // El único movimiento continuo: la taza gira despacio al hacer scroll. Y el paso activo sigue al scroll.
+  var cup = $("hero-cup"), ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (!reduceMotion && y < window.innerHeight * 1.2) cup.style.setProperty("--r", (y * 0.06) + "deg");
+      if (window.innerWidth > 900) {
+        var r = stepsEl.getBoundingClientRect(), total = stepsEl.offsetHeight - window.innerHeight;
+        if (r.top <= 0 && r.bottom >= window.innerHeight) {
+          var i = Math.min(C.pasos.length - 1, Math.floor((-r.top / total) * C.pasos.length));
+          if (i !== paso) { paso = i; pintarPaso(true); }
+        }
+      }
+      ticking = false;
+    });
+  }, { passive: true });
 
   // Portal al mercado: el grano se abre en círculo desde donde pulsas
   var portal = $("portal"), lastFocus = null;
