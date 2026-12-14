@@ -208,6 +208,7 @@ a.corner:hover { color: var(--negro); }
   .nav { display: none; }
   .hero { height: 150vh; }
   .hero-title { top: 108px; transform: none; font-size: 16.5vw; }
+  .ht { width: max-content; white-space: nowrap; }
   .hero-sticky { --hw: min(80vw, 42svh); --hy: max(calc(136px + 30.4vw + var(--hw) * .4), 50%); }
   .hero-product { top: var(--hy); width: var(--hw); --cx: 8vw; }
   .grounds { --w: var(--hw); top: var(--hy); transform: translate3d(calc(8vw * (1 - var(--p))), 0, 0); }

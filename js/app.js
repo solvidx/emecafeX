@@ -282,7 +282,22 @@
   // ===== Scroll optimizado: medidas en caché, un solo cálculo por fotograma y solo se escribe lo que cambia =====
   var heroEl = $("inicio"), heroSticky = $("hero-sticky"), heroRecorrido = 0, topbar = document.querySelector(".topbar"), ticking = false;
   var vh = window.innerHeight, oscuros = [], lastDark = null, lastPy = null;
+  // Móvil: el titular siempre en 2 líneas que caben, y la taza centrada en el hueco libre entre el texto y los botones
+  var heroTitle = document.querySelector(".hero-title"), heroFoot = $("hero-foot");
+  function encajarPortada() {
+    if (!heroTitle) return;
+    heroTitle.style.fontSize = ""; heroSticky.style.removeProperty("--hw"); heroSticky.style.removeProperty("--hy");
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    var W = heroSticky.clientWidth, pad = heroTitle.offsetLeft, libre = W - pad * 2;
+    var ancho = Math.max($("ht-1").offsetWidth, $("ht-2").offsetWidth);
+    if (ancho > libre) heroTitle.style.fontSize = (parseFloat(getComputedStyle(heroTitle).fontSize) * libre / ancho) + "px";
+    var tb = heroTitle.offsetTop + heroTitle.offsetHeight, ft = heroFoot.offsetTop, hueco = ft - tb - 36;
+    var hw = Math.max(160, Math.min(W * 0.8, hueco / 0.86));
+    heroSticky.style.setProperty("--hw", Math.round(hw) + "px");
+    heroSticky.style.setProperty("--hy", Math.round((tb + ft) / 2) + "px");
+  }
   function medir() {
+    encajarPortada();
     vh = window.innerHeight;
     var y = window.scrollY;
     heroRecorrido = Math.max(0, heroEl.offsetHeight - vh);
