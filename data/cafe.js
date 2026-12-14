@@ -92,7 +92,7 @@ window.CAFE = {
   ],
 
   // Portada: la taza recortada en círculo (fondo transparente)
-  tazaPortada: "assets/img/hero-taza.webp",
+  tazaPortada: "assets/img/hero-taza-3d.webp",
 
   // "El local" como escenas a pantalla completa
   local: [
@@ -102,9 +102,9 @@ window.CAFE = {
 
   // "Del grano a tu mesa": los pasos con foto. render: imagen PNG con fondo transparente (opcional) que flota sobre la escena. img vacía = hueco gris.
   pasos: [
-    { palabra: "Café", titulo: { es: "Café hecho al momento", en: "Coffee made to order" }, texto: { es: "Espresso, cortadito o capuchino con arte latte. Se prepara cuando lo pides.", en: "Espresso, cortadito or a cappuccino with latte art. Made when you order it." }, img: "assets/img/capuchino.jpg", render: "assets/img/render-taza.webp" },
-    { palabra: "Horno", titulo: { es: "Recién salido del horno", en: "Fresh from the oven" }, texto: { es: "Croissants y dulces para acompañar el café de la mañana o de la tarde.", en: "Croissants and sweets to go with your morning or afternoon coffee." }, img: "assets/img/croissants.jpg", render: "assets/img/render-croissant.webp" },
-    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Platos para el mediodía y la noche, hasta las 12:00 am.", en: "Dishes for lunch and dinner, until 12:00 am." }, img: "assets/img/plato.jpg", render: "assets/img/render-hamburguesa.webp" }
+    { palabra: "Café", titulo: { es: "Café hecho al momento", en: "Coffee made to order" }, texto: { es: "Espresso, cortadito o capuchino con arte latte. Se prepara cuando lo pides.", en: "Espresso, cortadito or a cappuccino with latte art. Made when you order it." }, img: "assets/img/capuchino.jpg", render: "assets/img/render-taza-s.webp" },
+    { palabra: "Horno", titulo: { es: "Recién salido del horno", en: "Fresh from the oven" }, texto: { es: "Croissants y dulces para acompañar el café de la mañana o de la tarde.", en: "Croissants and sweets to go with your morning or afternoon coffee." }, img: "assets/img/croissants.jpg", render: "assets/img/render-croissant-s.webp" },
+    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Platos para el mediodía y la noche, hasta las 12:00 am.", en: "Dishes for lunch and dinner, until 12:00 am." }, img: "assets/img/plato.jpg", render: "assets/img/render-hamburguesa-s.webp" }
   ],
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"
   // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.

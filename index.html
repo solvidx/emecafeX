@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero-taza-3d.webp" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -34,15 +35,16 @@
   <main>
     <section id="inicio" class="hero">
       <h1 class="visually-hidden">EME Café · <span id="slogan-h1">Tu nuevo lugar favorito.</span></h1>
-      <svg class="hero-word" viewBox="0 0 180 61" aria-hidden="true">
-        <path d="M10 6h40v9H19.5v11H46v9H19.5v11H50v9H10z" transform="matrix(-1 0 0 1 60 0)"/>
-        <path d="M62 55V6h10l18 30 18-30h10v49h-10V24L93 48h-6L72 24v31z"/>
-        <path d="M128 6h40v9h-30.5v11H164v9h-26.5v11H168v9h-40z"/>
-      </svg>
-      <div class="hero-product">
-        <div class="hero-shadow" aria-hidden="true"></div>
-        <img class="hero-cup" id="hero-cup" src="assets/img/hero-taza.webp" alt="Capuchino de EME Café visto desde arriba" width="900" height="900" fetchpriority="high">
-        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
+      <div class="hero-stage">
+        <svg class="hero-word" viewBox="0 0 180 61" aria-hidden="true">
+          <path d="M10 6h40v9H19.5v11H46v9H19.5v11H50v9H10z" transform="matrix(-1 0 0 1 60 0)"/>
+          <path d="M62 55V6h10l18 30 18-30h10v49h-10V24L93 48h-6L72 24v31z"/>
+          <path d="M128 6h40v9h-30.5v11H164v9h-26.5v11H168v9h-40z"/>
+        </svg>
+        <div class="hero-product" id="hero-product">
+          <img class="hero-cup" id="hero-cup" src="assets/img/hero-taza-3d.webp" alt="Capuchino con arte latte de EME Café" width="848" height="680" fetchpriority="high" decoding="async">
+          <video class="hero-video" id="hero-video" muted loop playsinline preload="none" hidden></video>
+        </div>
       </div>
       <div class="hero-foot">
         <p class="hero-tagline" id="slogan">Tu nuevo lugar favorito.</p>

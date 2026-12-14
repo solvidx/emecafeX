@@ -169,7 +169,7 @@
     }
   }
 
-  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderMercado(); renderEscenas(); }
+  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
 
   // ESCENAS: secciones a pantalla completa cuya foto y texto cambian con el scroll (en móvil, con los puntos)
   var escenas = [];
@@ -196,7 +196,7 @@
       fig.appendChild(foto(p.img, tr(p.titulo)));
       tilt.appendChild(fig);
       var r = null;
-      if (p.render) { r = el("img", "scene-render"); r.src = p.render; r.alt = ""; r.loading = "lazy"; r.decoding = "async"; capa.appendChild(r); }
+      if (p.render) { r = el("img", "scene-render"); r.src = p.render; r.alt = ""; r.decoding = "async"; capa.appendChild(r); }
       sc.renders.push(r);
       var d = el("button"); d.type = "button"; d.setAttribute("role", "tab");
       d.addEventListener("click", function () { irEscena(sc, i, true); });
@@ -204,11 +204,18 @@
       return fig;
     });
     tilt.appendChild(capa);
+    sc.capa = capa;
     // Inclinación 3D de la foto siguiendo el ratón (solo con ratón y si no se pide menos movimiento)
     if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+      var tq = false, ex = 0, ey = 0;
       media.addEventListener("pointermove", function (e) {
-        var r = media.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        tilt.style.setProperty("--ry", (x * 10) + "deg"); tilt.style.setProperty("--rx", (-y * 10) + "deg");
+        ex = e.clientX; ey = e.clientY;
+        if (tq) return; tq = true;
+        requestAnimationFrame(function () {
+          tq = false;
+          var r = media.getBoundingClientRect(), x = (ex - r.left) / r.width - .5, y = (ey - r.top) / r.height - .5;
+          tilt.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); tilt.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+        });
       });
       media.addEventListener("pointerleave", function () { tilt.style.setProperty("--ry", "0deg"); tilt.style.setProperty("--rx", "0deg"); });
     }
@@ -243,7 +250,7 @@
     if (i === sc.i) return;
     sc.i = i; pintarEscena(sc, true);
     if (desdeClick) {
-      var top = sc.el.offsetTop + (sc.el.offsetHeight - window.innerHeight) * (i + .5) / sc.items.length;
+      var top = (sc.top || sc.el.offsetTop) + (sc.recorrido || (sc.el.offsetHeight - window.innerHeight)) * (i + .5) / sc.items.length;
       window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
     }
   }
@@ -255,26 +262,60 @@
     });
   }
 
-  // El único movimiento continuo: la taza gira despacio al hacer scroll. Las escenas siguen al scroll.
-  var cup = $("hero-cup"), topbar = document.querySelector(".topbar"), ticking = false;
-  window.addEventListener("scroll", function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY;
-      if (!reduceMotion && y < window.innerHeight * 1.2) cup.style.setProperty("--r", (y * 0.06) + "deg");
-      var oscuro = false;
-      document.querySelectorAll(".scenes-dark, .reserve, .market").forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top <= 40 && r.bottom >= 40) oscuro = true; });
-      topbar.classList.toggle("on-dark", oscuro);
-      escenas.forEach(function (sc) {
-        var r = sc.el.getBoundingClientRect(), total = sc.el.offsetHeight - window.innerHeight;
-        if (r.top <= 0 && r.bottom >= window.innerHeight && total > 0) {
-          var i = Math.min(sc.items.length - 1, Math.floor((-r.top / total) * sc.items.length));
-          if (i !== sc.i) { sc.i = i; pintarEscena(sc, true); }
-        }
-      });
-      ticking = false;
+  // ===== Scroll optimizado: medidas en caché, un solo cálculo por fotograma y solo se escribe lo que cambia =====
+  var cupEl = $("hero-cup"), topbar = document.querySelector(".topbar"), ticking = false;
+  var vh = window.innerHeight, oscuros = [], lastDark = null, lastPy = null;
+  function medir() {
+    vh = window.innerHeight;
+    var y = window.scrollY;
+    escenas.forEach(function (sc) {
+      var r = sc.el.getBoundingClientRect();
+      sc.top = r.top + y; sc.alto = sc.el.offsetHeight; sc.recorrido = Math.max(1, sc.alto - vh);
+      sc.lastRp = null;
     });
-  }, { passive: true });
+    oscuros = [].map.call(document.querySelectorAll(".scenes-dark, .reserve, .market"), function (d) {
+      var r = d.getBoundingClientRect(); return [r.top + y, r.bottom + y];
+    });
+  }
+  function enScroll() {
+    ticking = false;
+    var y = window.scrollY;
+    // Portada: la taza sube un poco más despacio que la página (parallax ligero)
+    if (!reduceMotion && y < vh) {
+      var py = Math.round(y * -0.12);
+      if (py !== lastPy) { cupEl.style.setProperty("--py", py + "px"); lastPy = py; }
+    }
+    // Barra de vidrio: oscura sobre secciones negras
+    var yb = y + 40, dark = false;
+    for (var k = 0; k < oscuros.length; k++) { if (yb >= oscuros[k][0] && yb <= oscuros[k][1]) { dark = true; break; } }
+    if (dark !== lastDark) { topbar.classList.toggle("on-dark", dark); lastDark = dark; }
+    // Escenas: paso activo y un leve vaivén del objeto 3D dentro de cada paso
+    for (var j = 0; j < escenas.length; j++) {
+      var sc = escenas[j], prog = (y - sc.top) / sc.recorrido;
+      if (prog < -0.2 || prog > 1.2) continue;
+      var pc = Math.min(Math.max(prog, 0), 0.9999), n = sc.items.length;
+      var i = Math.floor(pc * n);
+      if (i !== sc.i) { sc.i = i; pintarEscena(sc, true); }
+      if (!reduceMotion && sc.capa) {
+        var local = pc * n - i, rp = Math.round((0.5 - local) * 28);
+        if (rp !== sc.lastRp) { sc.capa.style.setProperty("--rp", rp + "px"); sc.lastRp = rp; }
+      }
+    }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(enScroll); } }, { passive: true });
+  var tResize;
+  window.addEventListener("resize", function () { clearTimeout(tResize); tResize = setTimeout(function () { medir(); enScroll(); }, 150); });
+  window.addEventListener("load", function () { medir(); enScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(); enScroll(); });
+
+  // Precarga: decodifica las fotos y los objetos 3D antes de que hagan falta, para que el cambio no dé tirones
+  function precargar() {
+    document.querySelectorAll(".scenes img").forEach(function (img) {
+      img.loading = "eager";
+      if (img.decode) img.decode().catch(function () {});
+    });
+  }
+  window.addEventListener("load", function () { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(precargar); });
 
   // Portal al mercado: el grano se abre en círculo desde donde pulsas
   var portal = $("portal"), lastFocus = null;
