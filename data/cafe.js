@@ -104,9 +104,9 @@ window.CAFE = {
 
   // "Del grano a tu mesa": los pasos con foto. render: imagen PNG con fondo transparente (opcional) que flota sobre la escena. img vacía = hueco gris.
   pasos: [
-    { palabra: "Café", titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte. Lo preparamos al momento, taza a taza.", en: "Cuban, cortadito or a cappuccino with latte art. Made to order, cup by cup." }, img: "assets/img/capuchino.jpg", render: "assets/img/grano-explosion.webp" },
-    { palabra: "Horno", titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera y tiernos por dentro. Solos o con jamón y queso, para acompañar tu café.", en: "Golden outside, soft inside. Plain or with ham and cheese, to go with your coffee." }, img: "assets/img/croissants.jpg", render: "assets/img/render-croissant-s.webp" },
-    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Hamburguesas, papas de la casa y platos para compartir, de 8:30 am a 12:00 am.", en: "Burgers, house fries and dishes to share, from 8:30 am to midnight." }, img: "assets/img/plato.jpg", render: "assets/img/render-hamburguesa-s.webp" }
+    { palabra: "Café", titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte. Lo preparamos al momento, taza a taza.", en: "Cuban, cortadito or a cappuccino with latte art. Made to order, cup by cup." }, img: "assets/img/capuchino.jpg", seq: "assets/seq/grano/" },
+    { palabra: "Horno", titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera y tiernos por dentro. Solos o con jamón y queso, para acompañar tu café.", en: "Golden outside, soft inside. Plain or with ham and cheese, to go with your coffee." }, img: "assets/img/croissants.jpg", seq: "assets/seq/croissant/" },
+    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Hamburguesas, papas de la casa y platos para compartir, de 8:30 am a 12:00 am.", en: "Burgers, house fries and dishes to share, from 8:30 am to midnight." }, img: "assets/img/plato.jpg", seq: "assets/seq/burger/" }
   ],
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"
   // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.

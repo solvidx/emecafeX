@@ -156,23 +156,57 @@
     $("maps-link").href = C.mapsUrl;
     $("ig-link").href = C.instagram;
     $("corner-ig").href = C.instagram;
-    if (C.tazaPortada) $("hero-cup").src = C.tazaPortada;
     if (C.telefono) { var tel = $("tel-link"); tel.hidden = false; tel.textContent = C.telefono; tel.href = "tel:" + C.telefono.replace(/\s/g, ""); }
     if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
     else { $("reserva-form").hidden = true; $("reserva-sin-wa").hidden = false; }
-    // Foto de portada (opcional): fondo a pantalla completa
-    // Vídeo de portada (opcional): sustituye a la taza
-    if (C.videoPortada) {
-      var v = $("hero-video");
-      v.src = C.videoPortada; v.hidden = false; $("hero-cup").hidden = true;
-      if (!reduceMotion) { v.autoplay = true; v.play().catch(function () {}); }
-    }
   }
 
   function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
 
   // ESCENAS: secciones a pantalla completa cuya foto y texto cambian con el scroll (en móvil, con los puntos)
   var escenas = [];
+  // ===== Secuencias de fotogramas: un vídeo cortado en imágenes que avanza con el scroll =====
+  function Secuencia(base, n, canvas) {
+    this.base = base; this.n = n; this.canvas = canvas; this.ctx = canvas.getContext("2d");
+    this.imgs = []; this.listo = []; this.quiero = 0; this.actual = -1; this.cargando = false;
+  }
+  Secuencia.prototype.ruta = function (i) { return this.base + (i < 10 ? "0" : "") + i + ".webp"; };
+  Secuencia.prototype.cargar = function (soloPrimero) {
+    var s = this;
+    var uno = function (i) {
+      if (s.imgs[i]) return;
+      var img = new Image(); img.decoding = "async";
+      img.onload = function () { s.listo[i] = true; if (s.actual === -1 || Math.abs(i - s.quiero) < Math.abs(s.actual - s.quiero)) s.ver(s.quiero); };
+      img.src = s.ruta(i); s.imgs[i] = img;
+    };
+    uno(0);
+    if (soloPrimero || s.cargando) return;
+    s.cargando = true;
+    for (var i = 1; i < s.n; i++) uno(i);
+  };
+  Secuencia.prototype.ver = function (f) {
+    f = Math.max(0, Math.min(this.n - 1, f)); this.quiero = f;
+    var k = f; while (k > 0 && !this.listo[k]) k--;   // el fotograma más cercano ya cargado
+    if (!this.listo[k] || k === this.actual) return;
+    this.actual = k;
+    this.ctx.drawImage(this.imgs[k], 0, 0, this.canvas.width, this.canvas.height);
+  };
+  var heroSeq = null;
+  (function () {
+    var cv = $("hero-canvas"); if (!cv) return;
+    heroSeq = new Secuencia("assets/seq/taza/", 30, cv);
+    heroSeq.cargar(true);
+    window.addEventListener("load", function () { heroSeq.cargar(false); });
+  })();
+  // Las animaciones de los pasos se cargan solo cuando la sección se acerca
+  function cargarSecuenciasCerca(y) {
+    for (var j = 0; j < escenas.length; j++) {
+      var sc = escenas[j];
+      if (!sc.seqs || sc.seqsCargadas) continue;
+      if (y + vh * 2.2 > sc.top) { sc.seqsCargadas = true; sc.seqs.forEach(function (s) { if (s) s.cargar(false); }); }
+    }
+  }
+
   function crearEscena(section, items) {
     var sc = { el: section, items: items, i: 0 };
     section.textContent = "";
@@ -192,11 +226,19 @@
     var capa = el("div", "scene-renders"); capa.setAttribute("aria-hidden", "true");
     sc.renders = [];
     sc.figs = items.map(function (p, i) {
-      var fig = el("figure");
-      fig.appendChild(foto(p.img, tr(p.titulo)));
+      var fig = el("figure"), r = null;
+      if (p.seq) {
+        // Animación de vídeo en el marco grande y la foto real del café en pequeño
+        var cv = document.createElement("canvas"); cv.width = 360; cv.height = 640;
+        cv.setAttribute("role", "img"); cv.setAttribute("aria-label", tr(p.titulo));
+        fig.appendChild(cv);
+        sc.seqs = sc.seqs || []; sc.seqs[i] = new Secuencia(p.seq, p.frames || 30, cv); sc.seqs[i].cargar(true);
+        if (p.img) { r = el("img", "scene-render scene-thumb"); r.src = p.img; r.alt = tr(p.titulo); r.decoding = "async"; r.loading = "lazy"; capa.appendChild(r); }
+      } else {
+        fig.appendChild(foto(p.img, tr(p.titulo)));
+        if (p.render) { r = el("img", "scene-render"); r.src = p.render; r.alt = ""; r.decoding = "async"; capa.appendChild(r); }
+      }
       tilt.appendChild(fig);
-      var r = null;
-      if (p.render) { r = el("img", "scene-render"); r.src = p.render; r.alt = ""; r.decoding = "async"; capa.appendChild(r); }
       sc.renders.push(r);
       var d = el("button"); d.type = "button"; d.setAttribute("role", "tab");
       d.addEventListener("click", function () { irEscena(sc, i, true); });
@@ -263,21 +305,6 @@
     });
   }
 
-  // Granos de café alrededor de la taza (posiciones fijas, relativas al tamaño de la taza)
-  (function granos() {
-    var g = $("grounds"); if (!g) return;
-    // [x, y, tamaño px, giro, hacia dónde salen x, y] — x/y en fracciones del ancho de la taza
-    var lista = [[-.56,-.30,38,20,-.9,-.7],[-.36,-.48,26,-40,-.5,-1],[.12,-.56,30,70,.2,-1.1],[.40,-.44,44,-15,.8,-.9],[.58,-.14,24,30,1,-.3],
-      [.60,.16,34,110,1.1,.4],[-.62,.08,28,-60,-1.1,.2],[-.46,.34,20,45,-.9,.8],[.46,.36,26,-80,.9,.9],[-.16,-.64,18,-25,-.3,-1.2]];
-    var movil = window.matchMedia("(max-width: 900px)").matches;
-    lista.forEach(function (d, k) {
-      if (movil && d[1] < -.4) return; // en móvil, sin granos encima del titular
-      var i = document.createElement("img");
-      i.src = "assets/img/grano-" + (k % 5) + ".webp"; i.alt = ""; i.decoding = "async";
-      i.style.cssText = "--x:calc(var(--w) * " + d[0] + ");--y:calc(var(--w) * " + d[1] + ");--s:" + Math.round(d[2] * (movil ? .7 : 1)) + "px;--r:" + d[3] + "deg;--dx:calc(var(--w) * " + d[4] + ");--dy:calc(var(--w) * " + d[5] + ")";
-      g.appendChild(i);
-    });
-  })();
 
   // ===== Scroll optimizado: medidas en caché, un solo cálculo por fotograma y solo se escribe lo que cambia =====
   var heroEl = $("inicio"), heroSticky = $("hero-sticky"), heroRecorrido = 0, topbar = document.querySelector(".topbar"), ticking = false;
@@ -317,19 +344,24 @@
     if (!reduceMotion && heroRecorrido > 0 && y <= heroRecorrido + vh) {
       var hp = Math.min(Math.max(y / heroRecorrido, 0), 1);
       hp = Math.round(hp * 1000) / 1000;
-      if (hp !== lastPy) { heroSticky.style.setProperty("--p", hp); lastPy = hp; }
+      if (hp !== lastPy) { heroSticky.style.setProperty("--p", hp); lastPy = hp; if (heroSeq) heroSeq.ver(Math.round(Math.min(hp / .9, 1) * 29)); }
     }
     // Barra de vidrio: oscura sobre secciones negras
     var yb = y + 40, dark = false;
     for (var k = 0; k < oscuros.length; k++) { if (yb >= oscuros[k][0] && yb <= oscuros[k][1]) { dark = true; break; } }
     if (dark !== lastDark) { topbar.classList.toggle("on-dark", dark); lastDark = dark; }
-    // Escenas: paso activo y un leve vaivén del objeto 3D dentro de cada paso
+    cargarSecuenciasCerca(y);
+    // Escenas: paso activo, su animación avanza con el scroll y un leve vaivén del objeto 3D
     for (var j = 0; j < escenas.length; j++) {
       var sc = escenas[j], prog = (y - sc.top) / sc.recorrido;
       if (prog < -0.2 || prog > 1.2) continue;
       var pc = Math.min(Math.max(prog, 0), 0.9999), n = sc.items.length;
       var i = Math.floor(pc * n);
       if (i !== sc.i) { sc.i = i; pintarEscena(sc, true); }
+      if (sc.seqs && sc.seqs[i]) {
+        var lp = reduceMotion ? 1 : Math.min(Math.max((pc * n - i - .06) / .78, 0), 1);
+        sc.seqs[i].ver(Math.round(lp * (sc.seqs[i].n - 1)));
+      }
       if (!reduceMotion && sc.capa) {
         var local = pc * n - i, rp = Math.round((0.5 - local) * 28);
         if (rp !== sc.lastRp) { sc.capa.style.setProperty("--rp", rp + "px"); sc.lastRp = rp; }
