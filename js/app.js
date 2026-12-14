@@ -271,6 +271,7 @@
       [.60,.16,34,110,1.1,.4],[-.62,.08,28,-60,-1.1,.2],[-.46,.34,20,45,-.9,.8],[.46,.36,26,-80,.9,.9],[-.16,-.64,18,-25,-.3,-1.2]];
     var movil = window.matchMedia("(max-width: 900px)").matches;
     lista.forEach(function (d, k) {
+      if (movil && d[1] < -.4) return; // en móvil, sin granos encima del titular
       var i = document.createElement("img");
       i.src = "assets/img/grano-" + (k % 5) + ".webp"; i.alt = ""; i.decoding = "async";
       i.style.cssText = "--x:calc(var(--w) * " + d[0] + ");--y:calc(var(--w) * " + d[1] + ");--s:" + Math.round(d[2] * (movil ? .7 : 1)) + "px;--r:" + d[3] + "deg;--dx:calc(var(--w) * " + d[4] + ");--dy:calc(var(--w) * " + d[5] + ")";

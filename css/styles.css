@@ -75,11 +75,6 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
 .grounds img { position: absolute; left: 0; top: 0; width: var(--s); max-width: none; height: auto; margin: calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5);
   transform: translate3d(calc(var(--x) + var(--dx) * var(--p)), calc(var(--y) + var(--dy) * var(--p)), 0) rotate(calc(var(--r) + var(--p) * 160deg));
   opacity: calc(1 - var(--p) * .5); will-change: transform; }
-/* El chorro de café: baja desde arriba y cae dentro de la taza al hacer scroll */
-.pour { position: absolute; z-index: 2; top: 0; left: 50%; height: var(--ph, 40%); width: 0; pointer-events: none;
-  transform: translate3d(calc(var(--cx) * (1 - var(--p)) + var(--pdx, -1.2vw)), 0, 0); --cx: 22vw; --q: clamp(0, (var(--p) - .18) * 2.4, 1); }
-.pour-in { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; transform: translateX(-50%) scaleX(var(--psx, 1.5)); }
-.pour img { display: block; height: 100%; width: auto; max-width: none; transform: translate3d(0, calc((var(--q) - 1) * 101%), 0); opacity: min(1, calc(var(--q) * 4)); will-change: transform; }
 .hero-foot, .corner { opacity: calc(1 - var(--p) * 3); }
 /* El momento al cargar: la taza baja y se posa, los granos aparecen */
 @media (prefers-reduced-motion: no-preference) {
@@ -212,10 +207,10 @@ a.corner:hover { color: var(--negro); }
   .topbar { top: 10px; padding: 6px 8px 6px 16px; }
   .nav { display: none; }
   .hero { height: 150vh; }
-  .hero-title { top: 22%; transform: none; font-size: 16.5vw; }
-  .hero-product { top: 62%; width: 82vw; --cx: 8vw; }
-  .grounds { --w: 82vw; top: 62%; transform: translate3d(calc(8vw * (1 - var(--p))), 0, 0); }
-  .pour { --cx: 8vw; --ph: 50%; --pdx: -3vw; --psx: 1; }
+  .hero-title { top: 108px; transform: none; font-size: 16.5vw; }
+  .hero-sticky { --hw: min(80vw, 42svh); --hy: max(calc(136px + 30.4vw + var(--hw) * .4), 50%); }
+  .hero-product { top: var(--hy); width: var(--hw); --cx: 8vw; }
+  .grounds { --w: var(--hw); top: var(--hy); transform: translate3d(calc(8vw * (1 - var(--p))), 0, 0); }
   .hero-foot { left: var(--pad); right: var(--pad); bottom: 58px; }
   .hero-foot .actions { justify-content: center; }
   .corner.tl, .corner.tr { top: 78px; }
