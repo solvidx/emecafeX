@@ -84,12 +84,11 @@ window.CAFE = {
   // Galería: pon las fotos en assets/img/ y escribe aquí la ruta, p. ej. "assets/img/barra.jpg".
   // src vacío = se muestra un hueco con el texto.
   galeria: [
-    { src: "assets/img/capuchino.jpg", alt: { es: "Capuchino", en: "Cappuccino" } },
-    { src: "", alt: { es: "Gastronomía", en: "Food" } },
-    { src: "", alt: { es: "Café y croissants", en: "Coffee and croissants" } },
-    { src: "", alt: { es: "La barra", en: "The bar" } },
-    { src: "", alt: { es: "El salón", en: "Inside" } },
-    { src: "", alt: { es: "Rincón verde", en: "Green corner" } }
+    { src: "assets/img/capuchino.jpg", alt: { es: "Capuchino con arte latte", en: "Cappuccino with latte art" } },
+    { src: "assets/img/barra.jpg", alt: { es: "La barra", en: "The bar" } },
+    { src: "assets/img/plato.jpg", alt: { es: "Uno de nuestros platos", en: "One of our dishes" } },
+    { src: "assets/img/croissants.jpg", alt: { es: "Café y croissants", en: "Coffee and croissants" } },
+    { src: "assets/img/rincon-verde.jpg", alt: { es: "El rincón verde y nuestra pared", en: "The green corner and our wall" } }
   ],
 
   // Portada: la taza recortada en círculo (fondo transparente)
@@ -98,8 +97,8 @@ window.CAFE = {
   // "Del grano a tu mesa": los pasos con foto. img vacía = hueco gris.
   pasos: [
     { palabra: "Café", titulo: { es: "Café hecho al momento", en: "Coffee made to order" }, texto: { es: "Espresso, cortadito o capuchino con arte latte. Se prepara cuando lo pides.", en: "Espresso, cortadito or a cappuccino with latte art. Made when you order it." }, img: "assets/img/capuchino.jpg" },
-    { palabra: "Horno", titulo: { es: "Recién salido del horno", en: "Fresh from the oven" }, texto: { es: "Croissants y dulces para acompañar el café de la mañana o de la tarde.", en: "Croissants and sweets to go with your morning or afternoon coffee." }, img: "" },
-    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Platos para el mediodía y la noche, hasta las 12:00 am.", en: "Dishes for lunch and dinner, until 12:00 am." }, img: "" }
+    { palabra: "Horno", titulo: { es: "Recién salido del horno", en: "Fresh from the oven" }, texto: { es: "Croissants y dulces para acompañar el café de la mañana o de la tarde.", en: "Croissants and sweets to go with your morning or afternoon coffee." }, img: "assets/img/croissants.jpg" },
+    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Platos para el mediodía y la noche, hasta las 12:00 am.", en: "Dishes for lunch and dinner, until 12:00 am." }, img: "assets/img/plato.jpg" }
   ],
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"
   // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.
