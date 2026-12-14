@@ -134,9 +134,6 @@
   function renderGaleria() {
     var g = $("galeria-grid"); g.textContent = "";
     C.galeria.forEach(function (f) { var fig = el("figure"); fig.appendChild(foto(f.src, tr(f.alt))); g.appendChild(fig); });
-    var ap = $("about-photo"); ap.textContent = "";
-    var g0 = C.galeria[4] || C.galeria[0];
-    ap.appendChild(foto(g0 && g0.src, g0 ? tr(g0.alt) : C.nombre));
   }
 
   function renderMercado() {
@@ -150,7 +147,6 @@
     document.querySelectorAll("[data-i18n]").forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
     $("slogan").textContent = tr(C.slogan);
     $("intro").textContent = tr(C.intro);
-    $("sobre-texto").textContent = tr(C.sobre);
     $("lang-toggle").textContent = lang === "es" ? "EN" : "ES";
     $("lang-toggle").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
   }
