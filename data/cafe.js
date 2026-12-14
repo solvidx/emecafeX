@@ -94,7 +94,13 @@ window.CAFE = {
   // Portada: la taza recortada en círculo (fondo transparente)
   tazaPortada: "assets/img/hero-taza.webp",
 
-  // "Del grano a tu mesa": los pasos con foto. img vacía = hueco gris.
+  // "El local" como escenas a pantalla completa
+  local: [
+    { palabra: "Barra", titulo: { es: "La barra", en: "The bar" }, texto: { es: "Madera, lámparas de mimbre y luz cálida. Siéntate donde prefieras.", en: "Wood, wicker lamps and warm light. Sit wherever you like." }, img: "assets/img/barra.jpg" },
+    { palabra: "Pared", titulo: { es: "El rincón verde", en: "The green corner" }, texto: { es: "Cojines, plantas y la frase de nuestra pared: día bueno, día malo… café.", en: "Cushions, plants and the line on our wall: good day, bad day… coffee." }, img: "assets/img/rincon-verde.jpg" }
+  ],
+
+  // "Del grano a tu mesa": los pasos con foto. render: imagen PNG con fondo transparente (opcional) que flota sobre la escena. img vacía = hueco gris.
   pasos: [
     { palabra: "Café", titulo: { es: "Café hecho al momento", en: "Coffee made to order" }, texto: { es: "Espresso, cortadito o capuchino con arte latte. Se prepara cuando lo pides.", en: "Espresso, cortadito or a cappuccino with latte art. Made when you order it." }, img: "assets/img/capuchino.jpg" },
     { palabra: "Horno", titulo: { es: "Recién salido del horno", en: "Fresh from the oven" }, texto: { es: "Croissants y dulces para acompañar el café de la mañana o de la tarde.", en: "Croissants and sweets to go with your morning or afternoon coffee." }, img: "assets/img/croissants.jpg" },

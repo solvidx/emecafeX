@@ -135,11 +135,6 @@
     return el("div", "ph", alt);
   }
 
-  function renderGaleria() {
-    var g = $("galeria-grid"); g.textContent = "";
-    C.galeria.forEach(function (f) { var fig = el("figure"); fig.appendChild(foto(f.src, tr(f.alt))); g.appendChild(fig); });
-  }
-
   function renderMercado() {
     $("mercado-nombre").textContent = C.mercado.nombre;
     $("mercado-texto").textContent = tr(C.mercado.texto);
@@ -174,57 +169,99 @@
     }
   }
 
-  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderGaleria(); renderMercado(); renderPasosBase(); }
+  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderMercado(); renderEscenas(); }
 
-  // Del grano a tu mesa: el paso activo depende del scroll (en móvil, de los puntos)
-  var paso = 0, stepsEl = $("pasos"), stepsCopy = document.querySelector(".steps-copy");
-  function renderPasosBase() {
-    var media = $("steps-media"), dots = $("steps-dots");
-    media.textContent = ""; dots.textContent = "";
-    C.pasos.forEach(function (p, i) {
-      var fig = el("figure"); fig.appendChild(foto(p.img, tr(p.titulo))); media.appendChild(fig);
-      var d = el("button"); d.type = "button"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", T[lang].paso + " " + (i + 1));
-      d.addEventListener("click", function () { irPaso(i, true); });
-      dots.appendChild(d);
+  // ESCENAS: secciones a pantalla completa cuya foto y texto cambian con el scroll (en móvil, con los puntos)
+  var escenas = [];
+  function crearEscena(section, items) {
+    var sc = { el: section, items: items, i: 0 };
+    section.textContent = "";
+    section.style.height = (items.length * 100) + "vh";
+    var sticky = el("div", "scene-sticky");
+    sc.word = el("p", "scene-word"); sc.word.setAttribute("aria-hidden", "true");
+    var media = el("div", "scene-media"), tilt = el("div", "scene-tilt");
+    media.appendChild(tilt);
+    sc.copy = el("div", "scene-copy");
+    sc.count = el("p", "scene-count"); sc.title = el("h2"); sc.text = el("p", "scene-text");
+    sc.dots = el("div", "scene-dots"); sc.dots.setAttribute("role", "tablist");
+    sc.copy.appendChild(sc.count); sc.copy.appendChild(sc.title); sc.copy.appendChild(sc.text); sc.copy.appendChild(sc.dots);
+    sticky.appendChild(sc.word); sticky.appendChild(media); sticky.appendChild(sc.copy);
+    section.appendChild(sticky);
+    // En móvil: las escenas una debajo de otra
+    var list = el("div", "scene-list");
+    items.forEach(function (p) {
+      var it = el("div", "scene-item"), f = el("figure");
+      f.appendChild(foto(p.render || p.img, tr(p.titulo)));
+      it.appendChild(f); it.appendChild(el("h2", "", tr(p.titulo))); it.appendChild(el("p", "scene-text", tr(p.texto)));
+      list.appendChild(it);
     });
-    pintarPaso(false);
+    section.appendChild(list);
+    sc.figs = items.map(function (p, i) {
+      var fig = el("figure", p.render ? "render" : "");
+      fig.appendChild(foto(p.render || p.img, tr(p.titulo)));
+      tilt.appendChild(fig);
+      var d = el("button"); d.type = "button"; d.setAttribute("role", "tab");
+      d.addEventListener("click", function () { irEscena(sc, i, true); });
+      sc.dots.appendChild(d);
+      return fig;
+    });
+    // Inclinación 3D de la foto siguiendo el ratón (solo con ratón y si no se pide menos movimiento)
+    if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+      media.addEventListener("pointermove", function (e) {
+        var r = media.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        tilt.style.setProperty("--ry", (x * 10) + "deg"); tilt.style.setProperty("--rx", (-y * 10) + "deg");
+      });
+      media.addEventListener("pointerleave", function () { tilt.style.setProperty("--ry", "0deg"); tilt.style.setProperty("--rx", "0deg"); });
+    }
+    pintarEscena(sc, false);
+    return sc;
   }
-  function pintarPaso(animar) {
-    var p = C.pasos[paso], t = T[lang];
+  function pintarEscena(sc, animar) {
+    var p = sc.items[sc.i], t = T[lang];
     var poner = function () {
-      $("steps-title").textContent = tr(p.titulo);
-      $("steps-text").textContent = tr(p.texto);
-      $("steps-count").textContent = t.paso + " " + (paso + 1) + " " + t.de + " " + C.pasos.length;
-      $("steps-word").textContent = p.palabra;
+      sc.title.textContent = tr(p.titulo);
+      sc.text.textContent = tr(p.texto);
+      sc.count.textContent = (sc.i + 1) + " " + t.de + " " + sc.items.length;
+      sc.word.textContent = p.palabra;
     };
-    if (animar && !reduceMotion) { stepsCopy.classList.add("fading"); setTimeout(function () { poner(); stepsCopy.classList.remove("fading"); }, 300); }
+    if (animar && !reduceMotion) { sc.copy.classList.add("fading"); setTimeout(function () { poner(); sc.copy.classList.remove("fading"); }, 300); }
     else poner();
-    $("steps-media").querySelectorAll("figure").forEach(function (f, i) { f.classList.toggle("on", i === paso); });
-    $("steps-dots").querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-selected", i === paso ? "true" : "false"); });
+    sc.figs.forEach(function (f, i) { f.classList.toggle("on", i === sc.i); });
+    [].forEach.call(sc.dots.children, function (b, i) { b.setAttribute("aria-selected", i === sc.i ? "true" : "false"); b.setAttribute("aria-label", (i + 1) + " " + t.de + " " + sc.items.length); });
   }
-  function irPaso(i, desdeClick) {
-    if (i === paso) return;
-    paso = i; pintarPaso(true);
+  function irEscena(sc, i, desdeClick) {
+    if (i === sc.i) return;
+    sc.i = i; pintarEscena(sc, true);
     if (desdeClick && window.innerWidth > 900) {
-      var top = stepsEl.offsetTop + (stepsEl.offsetHeight - window.innerHeight) * (i + .5) / C.pasos.length;
+      var top = sc.el.offsetTop + (sc.el.offsetHeight - window.innerHeight) * (i + .5) / sc.items.length;
       window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
     }
   }
+  function renderEscenas() {
+    escenas = [];
+    document.querySelectorAll("[data-scene]").forEach(function (sec) {
+      var items = C[sec.getAttribute("data-scene")];
+      if (items && items.length) escenas.push(crearEscena(sec, items));
+    });
+  }
 
-  // El único movimiento continuo: la taza gira despacio al hacer scroll. Y el paso activo sigue al scroll.
-  var cup = $("hero-cup"), ticking = false;
+  // El único movimiento continuo: la taza gira despacio al hacer scroll. Las escenas siguen al scroll.
+  var cup = $("hero-cup"), topbar = document.querySelector(".topbar"), ticking = false;
   window.addEventListener("scroll", function () {
     if (ticking) return; ticking = true;
     requestAnimationFrame(function () {
       var y = window.scrollY;
       if (!reduceMotion && y < window.innerHeight * 1.2) cup.style.setProperty("--r", (y * 0.06) + "deg");
-      if (window.innerWidth > 900) {
-        var r = stepsEl.getBoundingClientRect(), total = stepsEl.offsetHeight - window.innerHeight;
-        if (r.top <= 0 && r.bottom >= window.innerHeight) {
-          var i = Math.min(C.pasos.length - 1, Math.floor((-r.top / total) * C.pasos.length));
-          if (i !== paso) { paso = i; pintarPaso(true); }
+      var oscuro = false;
+      document.querySelectorAll(".scenes-dark, .reserve, .market").forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top <= 40 && r.bottom >= 40) oscuro = true; });
+      topbar.classList.toggle("on-dark", oscuro);
+      if (window.innerWidth > 900) escenas.forEach(function (sc) {
+        var r = sc.el.getBoundingClientRect(), total = sc.el.offsetHeight - window.innerHeight;
+        if (r.top <= 0 && r.bottom >= window.innerHeight && total > 0) {
+          var i = Math.min(sc.items.length - 1, Math.floor((-r.top / total) * sc.items.length));
+          if (i !== sc.i) { sc.i = i; pintarEscena(sc, true); }
         }
-      }
+      });
       ticking = false;
     });
   }, { passive: true });
