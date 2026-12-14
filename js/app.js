@@ -187,15 +187,6 @@
     sc.copy.appendChild(sc.count); sc.copy.appendChild(sc.title); sc.copy.appendChild(sc.text); sc.copy.appendChild(sc.dots);
     sticky.appendChild(sc.word); sticky.appendChild(media); sticky.appendChild(sc.copy);
     section.appendChild(sticky);
-    // En móvil: las escenas una debajo de otra
-    var list = el("div", "scene-list");
-    items.forEach(function (p) {
-      var it = el("div", "scene-item"), f = el("figure");
-      f.appendChild(foto(p.render || p.img, tr(p.titulo)));
-      it.appendChild(f); it.appendChild(el("h2", "", tr(p.titulo))); it.appendChild(el("p", "scene-text", tr(p.texto)));
-      list.appendChild(it);
-    });
-    section.appendChild(list);
     sc.figs = items.map(function (p, i) {
       var fig = el("figure", p.render ? "render" : "");
       fig.appendChild(foto(p.render || p.img, tr(p.titulo)));
@@ -213,6 +204,16 @@
       });
       media.addEventListener("pointerleave", function () { tilt.style.setProperty("--ry", "0deg"); tilt.style.setProperty("--rx", "0deg"); });
     }
+    // Deslizar el dedo sobre la foto cambia de escena
+    var x0 = null;
+    media.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    media.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) < 40) return;
+      var n = Math.max(0, Math.min(items.length - 1, sc.i + (dx < 0 ? 1 : -1)));
+      irEscena(sc, n, true);
+    }, { passive: true });
     pintarEscena(sc, false);
     return sc;
   }
@@ -232,7 +233,7 @@
   function irEscena(sc, i, desdeClick) {
     if (i === sc.i) return;
     sc.i = i; pintarEscena(sc, true);
-    if (desdeClick && window.innerWidth > 900) {
+    if (desdeClick) {
       var top = sc.el.offsetTop + (sc.el.offsetHeight - window.innerHeight) * (i + .5) / sc.items.length;
       window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
     }
@@ -255,7 +256,7 @@
       var oscuro = false;
       document.querySelectorAll(".scenes-dark, .reserve, .market").forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top <= 40 && r.bottom >= 40) oscuro = true; });
       topbar.classList.toggle("on-dark", oscuro);
-      if (window.innerWidth > 900) escenas.forEach(function (sc) {
+      escenas.forEach(function (sc) {
         var r = sc.el.getBoundingClientRect(), total = sc.el.offsetHeight - window.innerHeight;
         if (r.top <= 0 && r.bottom >= window.innerHeight && total > 0) {
           var i = Math.min(sc.items.length - 1, Math.floor((-r.top / total) * sc.items.length));
