@@ -93,19 +93,22 @@ a.corner:hover { color: var(--negro); }
 .scenes-light .scene-word { color: rgba(18, 18, 18, .05); }
 .scene-media { position: relative; z-index: 1; aspect-ratio: 4 / 5; max-height: 72vh; justify-self: center; width: 100%; max-width: 480px; perspective: 1200px; }
 .scene-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
-.scene-media figure { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: 4px; opacity: 0; transform: scale(1.04); transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
+.scene-media figure { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: 4px; opacity: 0; transform: scale(1.04); transition: opacity .6s var(--ease), transform .9s var(--ease); }
 .scenes-dark .scene-media figure { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 .scenes-light .scene-media figure { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .35); }
 .scene-media figure.on { opacity: 1; transform: none; }
 .scene-media img { width: 100%; height: 100%; object-fit: cover; }
-.scene-media figure.render { overflow: visible; box-shadow: none; background: none; }
-.scene-media figure.render img { object-fit: contain; filter: drop-shadow(30px 50px 40px rgba(0, 0, 0, .45)); transform: translateZ(60px); }
+/* Los renders 3D flotan delante de la foto, con profundidad propia */
+.scene-renders { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.scene-media .scene-render { position: absolute; right: -24%; bottom: -7%; width: 58%; height: auto !important; object-fit: contain !important; max-width: none; opacity: 0; transform: translateZ(90px) translateY(30px);
+  filter: drop-shadow(24px 40px 36px rgba(0, 0, 0, .55)); transition: opacity .55s var(--ease), transform .7s var(--ease); }
+.scene-media .scene-render.on { opacity: 1; transform: translateZ(90px); }
 .scene-copy { position: relative; z-index: 1; max-width: 460px; }
 .scene-count { margin: 0 0 18px; font-size: .82rem; opacity: .55; }
 .scene-copy h2 { margin-bottom: 18px; }
 .scenes-dark .scene-copy h2 { color: var(--blanco); }
 .scene-text { font-size: 1.08rem; margin: 0; min-height: 3.4em; opacity: .75; }
-.scene-copy h2, .scene-text { transition: opacity .35s var(--ease); }
+.scene-copy h2, .scene-text { transition: opacity .18s var(--ease); }
 .scene-copy.fading h2, .scene-copy.fading .scene-text { opacity: 0; }
 .scene-dots { display: flex; gap: 10px; margin-top: 34px; }
 .scene-dots button { color: inherit; width: 34px; height: 3px; padding: 0; border: none; background: currentColor; opacity: .25; cursor: pointer; transition: opacity .3s var(--ease); }
@@ -186,7 +189,7 @@ a.corner:hover { color: var(--negro); }
   .topbar { top: 10px; padding: 6px 8px 6px 16px; }
   .nav { display: none; }
   .hero-word { top: 27%; width: 90vw; }
-  .hero-product { width: min(60vw, 260px); margin-top: 6svh; }
+  .hero-product { width: min(62vw, 270px); margin-top: -9svh; }
   .hero-foot { bottom: 58px; gap: 16px; }
   .hero-tagline { font-size: 1.45rem; }
   .corner.tl, .corner.tr { top: 78px; }
@@ -200,6 +203,10 @@ a.corner:hover { color: var(--negro); }
   .scene-count { margin-bottom: 8px; }
   .scene-text { font-size: .98rem; min-height: 3em; }
   .scene-dots { margin-top: 16px; }
+  .scene-media figure { transition: opacity .35s var(--ease), transform .5s var(--ease); }
+  .scene-media .scene-render { right: -10%; bottom: -4%; width: 52%; transition: opacity .35s var(--ease), transform .45s var(--ease); }
+  .scene-sticky { overflow: visible; }
+  .scenes { overflow: clip; }
   .visit { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }

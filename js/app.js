@@ -176,7 +176,9 @@
   function crearEscena(section, items) {
     var sc = { el: section, items: items, i: 0 };
     section.textContent = "";
-    section.style.height = (items.length * 100) + "vh";
+    // En móvil cada escena ocupa menos scroll, así el cambio llega antes
+    var movil = window.matchMedia("(max-width: 900px)").matches;
+    section.style.height = movil ? (items.length * 60 + 40) + "svh" : (items.length * 100) + "vh";
     var sticky = el("div", "scene-sticky");
     sc.word = el("p", "scene-word"); sc.word.setAttribute("aria-hidden", "true");
     var media = el("div", "scene-media"), tilt = el("div", "scene-tilt");
@@ -187,15 +189,21 @@
     sc.copy.appendChild(sc.count); sc.copy.appendChild(sc.title); sc.copy.appendChild(sc.text); sc.copy.appendChild(sc.dots);
     sticky.appendChild(sc.word); sticky.appendChild(media); sticky.appendChild(sc.copy);
     section.appendChild(sticky);
+    var capa = el("div", "scene-renders"); capa.setAttribute("aria-hidden", "true");
+    sc.renders = [];
     sc.figs = items.map(function (p, i) {
-      var fig = el("figure", p.render ? "render" : "");
-      fig.appendChild(foto(p.render || p.img, tr(p.titulo)));
+      var fig = el("figure");
+      fig.appendChild(foto(p.img, tr(p.titulo)));
       tilt.appendChild(fig);
+      var r = null;
+      if (p.render) { r = el("img", "scene-render"); r.src = p.render; r.alt = ""; r.loading = "lazy"; r.decoding = "async"; capa.appendChild(r); }
+      sc.renders.push(r);
       var d = el("button"); d.type = "button"; d.setAttribute("role", "tab");
       d.addEventListener("click", function () { irEscena(sc, i, true); });
       sc.dots.appendChild(d);
       return fig;
     });
+    tilt.appendChild(capa);
     // Inclinación 3D de la foto siguiendo el ratón (solo con ratón y si no se pide menos movimiento)
     if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
       media.addEventListener("pointermove", function (e) {
@@ -225,9 +233,10 @@
       sc.count.textContent = (sc.i + 1) + " " + t.de + " " + sc.items.length;
       sc.word.textContent = p.palabra;
     };
-    if (animar && !reduceMotion) { sc.copy.classList.add("fading"); setTimeout(function () { poner(); sc.copy.classList.remove("fading"); }, 300); }
+    if (animar && !reduceMotion) { sc.copy.classList.add("fading"); setTimeout(function () { poner(); sc.copy.classList.remove("fading"); }, 180); }
     else poner();
     sc.figs.forEach(function (f, i) { f.classList.toggle("on", i === sc.i); });
+    sc.renders.forEach(function (r, i) { if (r) r.classList.toggle("on", i === sc.i); });
     [].forEach.call(sc.dots.children, function (b, i) { b.setAttribute("aria-selected", i === sc.i ? "true" : "false"); b.setAttribute("aria-label", (i + 1) + " " + t.de + " " + sc.items.length); });
   }
   function irEscena(sc, i, desdeClick) {
