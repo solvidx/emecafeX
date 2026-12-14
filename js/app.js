@@ -176,7 +176,7 @@
     var uno = function (i) {
       if (s.imgs[i]) return;
       var img = new Image(); img.decoding = "async";
-      img.onload = function () { s.listo[i] = true; if (s.actual === -1 || Math.abs(i - s.quiero) < Math.abs(s.actual - s.quiero)) s.ver(s.quiero); };
+      img.onload = function () { s.listo[i] = true; if (s.actual === -1 || i === Math.floor(s.quiero) || i === Math.floor(s.quiero) + 1) { s.actual = null; s.ver(s.quiero); } };
       img.src = s.ruta(i); s.imgs[i] = img;
     };
     uno(0);
@@ -184,12 +184,19 @@
     s.cargando = true;
     for (var i = 1; i < s.n; i++) uno(i);
   };
+  // f puede tener decimales: entre dos fotogramas se funden, así el movimiento es suave aunque haya pocos
   Secuencia.prototype.ver = function (f) {
     f = Math.max(0, Math.min(this.n - 1, f)); this.quiero = f;
-    var k = f; while (k > 0 && !this.listo[k]) k--;   // el fotograma más cercano ya cargado
-    if (!this.listo[k] || k === this.actual) return;
-    this.actual = k;
-    this.ctx.drawImage(this.imgs[k], 0, 0, this.canvas.width, this.canvas.height);
+    var k = Math.floor(f); while (k > 0 && !this.listo[k]) k--;   // el fotograma más cercano ya cargado
+    if (!this.listo[k]) return;
+    var sig = k + 1 < this.n && this.listo[k + 1] && k === Math.floor(f) ? f - k : 0;
+    sig = Math.min(Math.max((sig - .35) / .3, 0), 1);   // se funden solo en el tramo central: casi siempre se ve un fotograma nítido
+    var clave = k + Math.round(sig * 20) / 20;
+    if (clave === this.actual) return;
+    this.actual = clave;
+    var w = this.canvas.width, h = this.canvas.height;
+    this.ctx.globalAlpha = 1; this.ctx.drawImage(this.imgs[k], 0, 0, w, h);
+    if (sig > .04) { this.ctx.globalAlpha = sig; this.ctx.drawImage(this.imgs[k + 1], 0, 0, w, h); this.ctx.globalAlpha = 1; }
   };
   var heroSeq = null;
   (function () {
@@ -229,7 +236,7 @@
       var fig = el("figure"), r = null;
       if (p.seq) {
         // Animación de vídeo en el marco grande y la foto real del café en pequeño
-        var cv = document.createElement("canvas"); cv.width = 360; cv.height = 640;
+        var cv = document.createElement("canvas"); cv.width = 540; cv.height = 960;
         cv.setAttribute("role", "img"); cv.setAttribute("aria-label", tr(p.titulo));
         fig.appendChild(cv);
         sc.seqs = sc.seqs || []; sc.seqs[i] = new Secuencia(p.seq, p.frames || 30, cv); sc.seqs[i].cargar(true);
@@ -344,7 +351,7 @@
     if (!reduceMotion && heroRecorrido > 0 && y <= heroRecorrido + vh) {
       var hp = Math.min(Math.max(y / heroRecorrido, 0), 1);
       hp = Math.round(hp * 1000) / 1000;
-      if (hp !== lastPy) { heroSticky.style.setProperty("--p", hp); lastPy = hp; if (heroSeq) heroSeq.ver(Math.round(Math.min(hp / .9, 1) * 29)); }
+      if (hp !== lastPy) { heroSticky.style.setProperty("--p", hp); lastPy = hp; if (heroSeq) heroSeq.ver(Math.min(hp / .9, 1) * 29); }
     }
     // Barra de vidrio: oscura sobre secciones negras
     var yb = y + 40, dark = false;
@@ -360,7 +367,7 @@
       if (i !== sc.i) { sc.i = i; pintarEscena(sc, true); }
       if (sc.seqs && sc.seqs[i]) {
         var lp = reduceMotion ? 1 : Math.min(Math.max((pc * n - i - .06) / .78, 0), 1);
-        sc.seqs[i].ver(Math.round(lp * (sc.seqs[i].n - 1)));
+        sc.seqs[i].ver(lp * (sc.seqs[i].n - 1));
       }
       if (!reduceMotion && sc.capa) {
         var local = pc * n - i, rp = Math.round((0.5 - local) * 28);
