@@ -15,7 +15,8 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+/* scroll-padding-top: al saltar a una sección (o moverse con el teclado), la barra fija no tapa el título */
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { margin: 0; background: var(--blanco); color: var(--negro); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -38,9 +39,16 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
 .nav a { text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; transition: border-color .3s var(--ease); }
 .nav a:hover { border-color: var(--negro); }
 .topbar-actions { display: flex; gap: 8px; align-items: center; }
-.lang { font: inherit; font-size: .8rem; background: transparent; border: 1px solid rgba(18, 18, 18, .15); border-radius: 999px; padding: 0 12px; min-height: 38px; cursor: pointer; color: var(--negro); }
+.lang { font: inherit; font-size: .8rem; background: transparent; border: 1px solid rgba(18, 18, 18, .15); border-radius: 999px; padding: 0 12px; min-height: 38px; cursor: pointer; color: var(--negro);
+  transition: color .4s var(--ease), border-color .4s var(--ease); }
+/* Zona táctil de 44 px de alto sin cambiar el tamaño visible de los botones de la barra */
+.lang, .topbar .btn-small, .topbar .logo { position: relative; }
+.lang::after, .topbar .btn-small::after { content: ""; position: absolute; inset: -3px 0; }
+.topbar .logo::after { content: ""; position: absolute; inset: -5px 0; }
 
+/* El logo cambia de color al mismo ritmo que el fondo de la barra (sin destello blanco sobre claro) */
 .topbar { transition: background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease); }
+.topbar .logo img { transition: filter .4s var(--ease); }
 .topbar.on-dark { background: rgba(18, 18, 18, .55); border-color: rgba(255, 255, 255, .12); color: var(--blanco); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
 .topbar.on-dark .logo img { filter: invert(1) hue-rotate(180deg); }
 .topbar.on-dark .lang { color: var(--blanco); border-color: rgba(255, 255, 255, .25); }
@@ -85,16 +93,19 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
   .ht-1 > *, .hero-title { animation: aparecer .9s var(--ease) both; }
   .hero-foot .actions { animation: aparecer .8s var(--ease) .6s both; }
 }
-@keyframes posar { from { opacity: 0; transform: translate3d(0, -46px, 0); } to { opacity: 1; transform: none; } }
 @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
 .hero-foot { position: absolute; z-index: 4; left: max(var(--pad), calc((100vw - var(--ancho)) / 2)); bottom: clamp(64px, 10vh, 110px); }
-.hero-tagline { margin: 0; font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.1; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.corner { position: absolute; z-index: 3; margin: 0; font-size: .78rem; letter-spacing: .02em; color: var(--gris); text-decoration: none; }
+/* Gris algo más oscuro que --gris: sobre el borde del degradado (#EAEAEA) el texto pequeño necesita 4.5:1 */
+.corner { position: absolute; z-index: 3; margin: 0; font-size: .78rem; letter-spacing: .02em; color: rgba(18, 18, 18, .72); text-decoration: none; }
 .corner.tl { top: 96px; left: var(--pad); }
 .corner.tr { top: 96px; right: var(--pad); }
-.corner.bl { bottom: 26px; left: var(--pad); }
-.corner.br { bottom: 26px; right: var(--pad); }
+/* Los enlaces de abajo tienen 44 px de zona táctil: el relleno sube el área, el bottom lo compensa */
+a.corner { padding: 14px 0; }
+.corner.bl { bottom: 12px; left: var(--pad); }
+.corner.br { bottom: 12px; right: var(--pad); }
+/* Con el botón flotante de WhatsApp, la esquina «Reservas por WhatsApp» quedaría debajo: sobra */
+.con-wa .corner.br { display: none; }
 .corner.open { color: var(--negro); }
 a.corner:hover { color: var(--negro); }
 
@@ -129,13 +140,14 @@ a.corner:hover { color: var(--negro); }
   transition: transform .8s var(--ease), opacity .6s var(--ease); }
 .car-slide.on .car-render { transform: translate3d(0, 0, 0); opacity: 1; }
 .car-count { margin: 0 0 6px; font-family: var(--serif); font-size: 2rem; line-height: 1; }
-.car-count small { font-family: var(--sans); font-size: .78rem; opacity: .5; margin-left: 8px; }
+.car-count small { font-family: var(--sans); font-size: .78rem; opacity: .72; margin-left: 8px; }
 .car-slide h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.15; margin: 0 0 8px; }
 .scenes-dark .car-slide h3 { color: var(--blanco); }
 .car-text { margin: 0; opacity: .72; font-size: 1rem; max-width: 36ch; }
-.car-dots { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
-.car-dots button { width: 24px; height: 24px; padding: 8px; border: 0; background: transparent; color: inherit; cursor: pointer; }
-.car-dots button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; opacity: .45; }
+/* Puntos de 8 px a la vista, pero cada uno con 44×44 px para el dedo */
+.car-dots { display: flex; justify-content: center; gap: 0; margin-top: -6px; }
+.car-dots button { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.car-dots button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; opacity: .45; transition: background .3s var(--ease), opacity .3s var(--ease); }
 .car-dots button[aria-current="true"]::before { background: currentColor; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .car-media figure img, .car-render { transform: none; transition: none; opacity: 1; } }
 .ph { display: flex; align-items: flex-end; width: 100%; height: 100%; padding: 16px; color: var(--gris); font-size: .85rem; background: var(--gris-claro); }
@@ -144,7 +156,7 @@ a.corner:hover { color: var(--negro); }
 .menu-section { padding: clamp(80px, 10vw, 140px) max(var(--pad), calc((100vw - var(--ancho)) / 2)); }
 .menu-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.tab { font: inherit; font-size: .9rem; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--linea); background: transparent; color: var(--negro); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.tab { font: inherit; font-size: .9rem; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--linea); background: transparent; color: var(--negro); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
 .tab:hover { border-color: var(--negro); }
 .tab[aria-selected="true"] { background: var(--negro); border-color: var(--negro); color: var(--blanco); }
 .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 72px; transition: opacity .3s var(--ease); }
@@ -152,7 +164,7 @@ a.corner:hover { color: var(--negro); }
 .item { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 14px; padding: 22px 0; border-bottom: 1px solid var(--linea); }
 .item-name { font-family: var(--serif); font-size: 1.28rem; }
 .item-dots { border-bottom: 1px dotted #BDBDBD; transform: translateY(-5px); }
-.item-price { font-weight: 500; color: var(--vino); white-space: nowrap; }
+.item-price { font-weight: 500; color: var(--vino); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .item-desc { grid-column: 1 / -1; color: var(--gris); font-size: .93rem; }
 .note { color: var(--gris); font-size: .86rem; margin-top: 28px; }
 
@@ -160,7 +172,7 @@ a.corner:hover { color: var(--negro); }
 .wall { background: var(--gris-claro); padding: clamp(80px, 11vw, 150px) max(var(--pad), calc((100vw - var(--ancho)) / 2)); }
 .wall-q { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .moods { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 60px; }
-.mood { font: inherit; font-size: .9rem; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(18, 18, 18, .18); background: transparent; color: var(--negro); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.mood { font: inherit; font-size: .9rem; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(18, 18, 18, .18); background: transparent; color: var(--negro); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
 .mood:hover { border-color: var(--negro); }
 .mood[aria-checked="true"] { background: var(--negro); border-color: var(--negro); color: var(--blanco); }
 .equation { margin: 0; font-family: var(--serif); }
@@ -205,7 +217,9 @@ a.corner:hover { color: var(--negro); }
 .footer { padding: 36px max(var(--pad), calc((100vw - var(--ancho)) / 2)); border-top: 1px solid var(--linea); }
 .footer-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
 .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: .92rem; }
+.footer-links a { display: inline-block; padding: 11px 0; }
 .credit { margin: 16px 0 0; font-size: .8rem; color: var(--gris); }
+.credit a { display: inline-block; padding: 15px 0; margin: -15px 0; }
 .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--negro); color: var(--blanco); box-shadow: 0 6px 20px rgba(18, 18, 18, .25); transition: background .3s var(--ease); }
 .wa-float:hover { background: var(--vino); }
 
@@ -226,5 +240,6 @@ a.corner:hover { color: var(--negro); }
   .car-slide { flex-basis: 80vw; }
   .car-arrows { display: none; }
   .car-head { margin-bottom: 16px; }
+  .menu-head { gap: 20px; margin-bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }

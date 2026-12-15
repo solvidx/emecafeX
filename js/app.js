@@ -102,24 +102,53 @@
     else pon();
   }
 
-  function renderCarta(animar) {
-    var tabs = $("carta-tabs"), lista = $("carta-lista");
-    tabs.textContent = ""; lista.textContent = "";
+  // Carta: pestañas accesibles (flechas, Inicio y Fin; solo la activa entra en el orden de tabulación)
+  function renderCarta() {
+    var tabs = $("carta-tabs");
+    tabs.textContent = "";
+    tabs.setAttribute("aria-label", T[lang]["carta.titulo"]);
     C.carta.forEach(function (cat) {
       var b = el("button", "tab", tr(cat.nombre));
-      b.type = "button"; b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", cat.id === tabActiva ? "true" : "false");
-      b.addEventListener("click", function () {
-        if (tabActiva === cat.id) return;
-        tabActiva = cat.id;
-        if (reduceMotion) return renderCarta(false);
-        lista.classList.add("fading");
-        setTimeout(function () { renderCarta(false); lista.classList.remove("fading"); }, 300);
-      });
+      b.type = "button"; b.id = "tab-" + cat.id;
+      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "carta-lista");
+      b.addEventListener("click", function () { elegirTab(cat.id); });
       tabs.appendChild(b);
     });
+    marcarTabs(); renderLista();
+  }
+  function marcarTabs() {
+    [].forEach.call($("carta-tabs").children, function (b, k) {
+      var on = C.carta[k].id === tabActiva;
+      b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
+    });
+    $("carta-lista").setAttribute("aria-labelledby", "tab-" + tabActiva);
+  }
+  var tFade;
+  function elegirTab(id) {
+    if (tabActiva === id) return;
+    tabActiva = id; marcarTabs();
+    var lista = $("carta-lista");
+    if (reduceMotion) return renderLista();
+    lista.classList.add("fading");
+    clearTimeout(tFade);
+    tFade = setTimeout(function () { renderLista(); lista.classList.remove("fading"); }, 300);
+  }
+  $("carta-tabs").addEventListener("keydown", function (e) {
+    var n = C.carta.length, i = 0, j = null;
+    C.carta.forEach(function (c, k) { if (c.id === tabActiva) i = k; });
+    if (e.key === "ArrowRight") j = (i + 1) % n;
+    else if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = n - 1;
+    if (j === null) return;
+    e.preventDefault();
+    elegirTab(C.carta[j].id); $("tab-" + C.carta[j].id).focus();
+  });
+  function renderLista() {
+    var lista = $("carta-lista");
+    lista.textContent = "";
     var cat = C.carta.find(function (c) { return c.id === tabActiva; }) || C.carta[0];
-    cat.items.forEach(function (it, i) {
+    cat.items.forEach(function (it) {
       var row = el("div", "item");
       row.appendChild(el("span", "item-name", tr(it.nombre)));
       row.appendChild(el("span", "item-dots"));
@@ -130,8 +159,9 @@
     $("carta-nota").textContent = T[lang].precios + C.moneda + ".";
   }
 
-  function foto(src, alt) {
-    if (src) { var i = el("img"); i.src = src; i.alt = alt; i.loading = "lazy"; i.decoding = "async"; return i; }
+  // diferir: la imagen no recibe src hasta que el carrusel la pide (el navegador, si no, baja todas las tarjetas de golpe)
+  function foto(src, alt, diferir) {
+    if (src) { var i = el("img"); if (diferir) i.setAttribute("data-src", src); else i.src = src; i.alt = alt; i.loading = "lazy"; i.decoding = "async"; return i; }
     return el("div", "ph", alt);
   }
 
@@ -157,11 +187,11 @@
     $("ig-link").href = C.instagram;
     $("corner-ig").href = C.instagram;
     if (C.telefono) { var tel = $("tel-link"); tel.hidden = false; tel.textContent = C.telefono; tel.href = "tel:" + C.telefono.replace(/\s/g, ""); }
-    if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
+    if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); document.body.classList.add("con-wa"); }
     else { $("reserva-form").hidden = true; $("reserva-sin-wa").hidden = false; }
   }
 
-  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
+  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
 
   // Granos de café alrededor de la taza de la portada: [x, y, tamaño px, giro, hacia dónde salen x, y] en fracciones del ancho de la taza
   (function () {
@@ -192,8 +222,8 @@
     var dots = el("div", "car-dots");
     var slides = items.map(function (p, i) {
       var s = el("article", "car-slide"), m = el("div", "car-media"), f = el("figure");
-      f.appendChild(foto(p.img, tr(p.titulo))); m.appendChild(f);
-      if (p.render) { var r = el("img", "car-render"); r.src = p.render; r.alt = ""; r.loading = "lazy"; r.decoding = "async"; m.appendChild(r); }
+      f.appendChild(foto(p.img, tr(p.titulo), i > 0)); m.appendChild(f);
+      if (p.render) { var r = el("img", "car-render"); if (i > 0) r.setAttribute("data-src", p.render); else r.src = p.render; r.alt = ""; r.loading = "lazy"; r.decoding = "async"; m.appendChild(r); }
       var n = el("p", "car-count", (i + 1) + "."); n.appendChild(el("small", "", t.de + " " + items.length));
       s.appendChild(m); s.appendChild(n); s.appendChild(el("h3", "", tr(p.titulo))); s.appendChild(el("p", "car-text", tr(p.texto)));
       track.appendChild(s);
@@ -213,6 +243,10 @@
         s.classList.toggle("on", k === i || vis > r.width * .6);
       });
       [].forEach.call(dots.children, function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+      // Carga progresiva: la tarjeta a la vista y la siguiente; las demás esperan (ahorra datos en el primer acceso)
+      slides.forEach(function (s, k) {
+        if (k <= i + 1) [].forEach.call(s.querySelectorAll("img[data-src]"), function (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); });
+      });
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     }
@@ -236,8 +270,9 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual - 1); }
     });
     // La animación de entrada solo cuando el carrusel aparece en pantalla
+    // rootMargin: empieza a cargar la primera y la segunda tarjeta un poco antes de que el carrusel llegue a la pantalla
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { calcular(); io.disconnect(); } }, { threshold: .25 });
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { calcular(); io.disconnect(); } }, { rootMargin: "0px 0px 400px 0px" });
       io.observe(track);
     } else calcular();
     window.addEventListener("resize", calcular);
@@ -264,7 +299,7 @@
     var ancho = Math.max($("ht-1").offsetWidth, $("ht-2").offsetWidth);
     if (ancho > libre) heroTitle.style.fontSize = (parseFloat(getComputedStyle(heroTitle).fontSize) * libre / ancho) + "px";
     var tb = heroTitle.offsetTop + heroTitle.offsetHeight, ft = heroFoot.offsetTop, hueco = ft - tb - 36;
-    var hw = Math.max(160, Math.min(W * 0.8, hueco / 0.86));
+    var hw = Math.max(160, Math.min(W * 0.9, hueco / 0.86));
     heroSticky.style.setProperty("--hw", Math.round(hw) + "px");
     heroSticky.style.setProperty("--hy", Math.round((tb + ft) / 2) + "px");
   }
@@ -296,16 +331,6 @@
   window.addEventListener("resize", function () { clearTimeout(tResize); tResize = setTimeout(function () { medir(); enScroll(); }, 150); });
   window.addEventListener("load", function () { medir(); enScroll(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(); enScroll(); });
-
-  // Precarga: decodifica las fotos y los objetos 3D antes de que hagan falta, para que el cambio no dé tirones
-  function precargar() {
-    // Solo las imágenes de los pasos (lo siguiente a la portada); el resto carga al acercarse
-    document.querySelectorAll("#pasos img").forEach(function (img) {
-      img.loading = "eager";
-      if (img.decode) img.decode().catch(function () {});
-    });
-  }
-  window.addEventListener("load", function () { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(precargar); });
 
   // Portal al mercado: el grano se abre en círculo desde donde pulsas
   var portal = $("portal"), lastFocus = null;
