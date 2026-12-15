@@ -35,8 +35,9 @@ $RECYCLE.BIN/
 *~
 *.sublime-workspace
 
-# Claude Code (config local)
-.claude/settings.local.json
+# Claude Code: config local y skills instaladas (ui-ux-pro-max, 3.9 MB).
+# No van al repo: con .nojekyll, GitHub Pages las publicaría en la web. CLAUDE.md (raíz) sí se versiona.
+.claude/
 
 # =========================
 # Node / JavaScript / TypeScript
