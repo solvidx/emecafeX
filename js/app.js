@@ -17,7 +17,6 @@
       "reserva.texto": "Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.",
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram con el día, la hora y cuántas personas vienen.", "reserva.ig": "Reservar por Instagram",
-      "faq.titulo": "Preguntas frecuentes",
       "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos", "hero.l1": "Tu nuevo", "hero.l2": "lugar favorito.", "corner.tipo": "Café · Gastronomía", "corner.reservas": "Reservas por WhatsApp", paso: "Paso", de: "de",
       "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
       abierto: "Abierto · hasta las ", cerrado: "Cerrado ahora", abreHoy: "Abre hoy a las ",
@@ -38,7 +37,6 @@
       "reserva.texto": "Fill in the details and WhatsApp will open with the message ready to send.",
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram with the day, time and number of guests.", "reserva.ig": "Book on Instagram",
-      "faq.titulo": "FAQ",
       "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also", "hero.l1": "Your new", "hero.l2": "favourite place.", "corner.tipo": "Coffee · Food", "corner.reservas": "Bookings via WhatsApp", paso: "Step", de: "of",
       "footer.enlaces": "Links", "footer.credito": "Website by",
       abierto: "Open · until ", cerrado: "Closed now", abreHoy: "Opens today at ",
@@ -167,20 +165,6 @@
     return el("div", "ph", alt);
   }
 
-  // Preguntas frecuentes: <details> nativo (funciona con teclado y lector de pantalla sin JS extra)
-  function renderPreguntas() {
-    var box = $("faq"); if (!box) return;
-    var abiertas = [].map.call(box.querySelectorAll("details"), function (d) { return d.open; });
-    box.textContent = "";
-    (C.preguntas || []).forEach(function (q, i) {
-      var d = el("details", "faq-item"), s = el("summary", "faq-q", tr(q.p));
-      d.open = !!abiertas[i];
-      d.appendChild(s); d.appendChild(el("p", "faq-a", tr(q.r)));
-      box.appendChild(d);
-    });
-    $("preguntas").hidden = !(C.preguntas && C.preguntas.length);
-  }
-
   function renderMercado() {
     $("mercado-nombre").textContent = C.mercado.nombre;
     $("mercado-texto").textContent = tr(C.mercado.texto);
@@ -207,7 +191,7 @@
     else { $("reserva-form").hidden = true; $("reserva-texto").hidden = true; $("reserva-sin-wa").hidden = false; $("reserva-ig").href = C.instagram; }
   }
 
-  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(); renderPreguntas(); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
+  function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
 
   // Granos de café alrededor de la taza de la portada: [x, y, tamaño px, giro, hacia dónde salen x, y] en fracciones del ancho de la taza
   (function () {

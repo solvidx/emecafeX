@@ -213,25 +213,6 @@ a.corner:hover { color: var(--negro); }
 .reserve-alt { margin-top: 28px; }
 .reserve-alt p { max-width: 40ch; margin: 0 0 24px; color: rgba(255, 255, 255, .85); }
 
-/* Preguntas frecuentes: líneas finas, pregunta en serif, + que se vuelve − al abrir */
-.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start;
-  padding: clamp(80px, 10vw, 130px) max(var(--pad), calc((100vw - var(--ancho)) / 2)); }
-.faq h2 { position: sticky; top: 110px; }
-.faq-list { border-top: 1px solid var(--linea); }
-.faq-item { border-bottom: 1px solid var(--linea); }
-.faq-q { position: relative; display: flex; align-items: center; min-height: 64px; padding: 18px 48px 18px 0; cursor: pointer; list-style: none;
-  font-family: var(--serif); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.3; transition: color .3s var(--ease); }
-.faq-q::-webkit-details-marker { display: none; }
-.faq-q::before, .faq-q::after { content: ""; position: absolute; right: 6px; top: 50%; width: 16px; height: 1.5px; margin-top: -.75px; background: currentColor;
-  transition: transform .4s var(--ease); }
-.faq-q::after { transform: rotate(90deg); }
-.faq-item[open] .faq-q::after { transform: rotate(0deg); }
-.faq-q:hover { color: var(--vino); }
-.faq-a { margin: 0; padding: 0 48px 26px 0; max-width: 62ch; color: var(--gris); }
-@media (prefers-reduced-motion: no-preference) {
-  .faq-item[open] .faq-a { animation: faqIn .45s var(--ease) both; }
-}
-@keyframes faqIn { from { opacity: 0; transform: translate3d(0, -6px, 0); } to { opacity: 1; transform: none; } }
 
 /* Al mercado */
 .market { background: var(--negro); color: var(--blanco); text-align: center; padding: clamp(100px, 13vw, 180px) var(--pad); }
@@ -273,8 +254,6 @@ a.corner:hover { color: var(--negro); }
   .car-arrows { display: none; }
   .car-head { margin-bottom: 16px; }
   .menu-head { gap: 20px; margin-bottom: 16px; }
-  .faq { grid-template-columns: 1fr; gap: 28px; }
-  .faq h2 { position: static; }
   .moods { margin: 22px 0 44px; }
   .wall-note { margin-top: 36px; }
 }
