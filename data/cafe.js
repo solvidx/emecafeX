@@ -121,6 +121,20 @@ window.CAFE = {
     { dia: { es: "Café", en: "Coffee" }, cafe: { es: "otro café", en: "another coffee" } }
   ],
 
+  // Preguntas frecuentes. Solo datos reales; lo que no sepamos va como [PENDIENTE] hasta confirmarlo con el café.
+  preguntas: [
+    { p: { es: "¿A qué hora abren?", en: "What are your opening hours?" },
+      r: { es: "Todos los días de 8:30 am a 12:00 am, fines de semana incluidos.", en: "Every day from 8:30 am to midnight, weekends included." } },
+    { p: { es: "¿Cómo reservo una mesa?", en: "How do I book a table?" },
+      r: { es: "Escríbenos por WhatsApp o Instagram con el día, la hora y cuántas personas vienen, y te confirmamos.", en: "Message us on WhatsApp or Instagram with the day, time and number of guests, and we'll confirm." } },
+    { p: { es: "¿Tienen comida o solo café?", en: "Do you serve food or just coffee?" },
+      r: { es: "Cocina hasta medianoche: hamburguesas, sándwich cubano, papas de la casa y más. Lo tienes todo en la carta.", en: "Kitchen until midnight: burgers, Cuban sandwich, house fries and more. It's all on the menu." } },
+    { p: { es: "¿Cómo puedo pagar?", en: "How can I pay?" },
+      r: { es: "[CONFIRMAR CON EL CAFÉ: efectivo, Transfermóvil, EnZona…]", en: "[CONFIRM WITH THE CAFÉ: cash, Transfermóvil, EnZona…]" } },
+    { p: { es: "¿Puedo pagar desde fuera de Cuba?", en: "Can I pay from outside Cuba?" },
+      r: { es: "[PENDIENTE: si aceptan pagos desde el extranjero y cómo]", en: "[PENDING: whether they accept payments from abroad, and how]" } }
+  ],
+
   // Su segundo negocio. url vacía = se muestra "Muy pronto".
   mercado: {
     nombre: "[NOMBRE DEL MERCADO]",

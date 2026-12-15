@@ -98,3 +98,6 @@ logs/
 *.sqlite
 *.sqlite3
 *.db
+
+# Capturas y fotos de referencia de diseño (solo para trabajar, no se publican)
+referencias/
