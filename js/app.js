@@ -11,7 +11,7 @@
       "pared.pregunta": "¿Cómo va tu día?", "pared.nota": "Lo dice nuestra pared, y la pared nunca se equivoca.",
       "sobre.titulo": "Café para cada momento",
       "of.cafe": "Café de la casa", "of.cafeT": "Cubano, cortadito, capuchino o frío.", "of.horno": "Recién horneado", "of.hornoT": "Croissants y dulces para acompañar.", "of.gastro": "Gastronomía", "of.gastroT": "Platos para el mediodía y la noche.", "of.horario": "Hasta medianoche", "of.horarioT": "Todos los días de 8:30 am a 12:00 am.",
-      "carta.titulo": "La carta", "galeria.titulo": "El local",
+      "carta.titulo": "La carta", "galeria.titulo": "El local", "pasos.titulo": "Del grano a tu mesa", anterior: "Anterior", siguiente: "Siguiente",
       "visita.titulo": "Dónde estamos", "visita.comoLlegar": "Cómo llegar", "visita.todos": "Todos los días",
       "reserva.titulo": "Reserva tu mesa",
       "reserva.texto": "Rellena los datos y se abrirá WhatsApp con el mensaje listo para enviar.",
@@ -31,7 +31,7 @@
       "pared.pregunta": "How's your day going?", "pared.nota": "Our wall says so, and the wall is never wrong.",
       "sobre.titulo": "Coffee for every moment",
       "of.cafe": "House coffee", "of.cafeT": "Cuban, cortadito, cappuccino or iced.", "of.horno": "Freshly baked", "of.hornoT": "Croissants and sweets on the side.", "of.gastro": "Food", "of.gastroT": "Dishes for lunch and dinner.", "of.horario": "Until midnight", "of.horarioT": "Every day from 8:30 am to 12:00 am.",
-      "carta.titulo": "The menu", "galeria.titulo": "The place",
+      "carta.titulo": "The menu", "galeria.titulo": "The place", "pasos.titulo": "From bean to table", anterior: "Previous", siguiente: "Next",
       "visita.titulo": "Where we are", "visita.comoLlegar": "Get directions", "visita.todos": "Every day",
       "reserva.titulo": "Book your table",
       "reserva.texto": "Fill in the details and WhatsApp will open with the message ready to send.",
@@ -163,8 +163,6 @@
 
   function render(animar) { renderTextos(); renderEstado(); renderHorario(); renderAnimos(animar); renderCarta(false); renderMercado(); renderEscenas(); if (typeof medir === "function") { medir(); } }
 
-  // ESCENAS: secciones a pantalla completa cuya foto y texto cambian con el scroll (en móvil, con los puntos)
-  var escenas = [];
   // Granos de café alrededor de la taza de la portada: [x, y, tamaño px, giro, hacia dónde salen x, y] en fracciones del ancho de la taza
   (function () {
     var g = $("grounds"); if (!g) return;
@@ -180,92 +178,75 @@
     });
   })();
 
-  function crearEscena(section, items) {
-    var sc = { el: section, items: items, i: 0 };
+  // CARRUSELES laterales: las tarjetas se deslizan con el dedo (o con las flechas en el ordenador)
+  var flecha = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '"/></svg>'; };
+  function crearCarrusel(section, items, titulo) {
+    var t = T[lang];
     section.textContent = "";
-    // En móvil cada escena ocupa menos scroll, así el cambio llega antes
-    var movil = window.matchMedia("(max-width: 900px)").matches;
-    section.style.height = movil ? (items.length * 60 + 40) + "svh" : (items.length * 100) + "vh";
-    var sticky = el("div", "scene-sticky");
-    sc.word = el("p", "scene-word"); sc.word.setAttribute("aria-hidden", "true");
-    var media = el("div", "scene-media"), tilt = el("div", "scene-tilt");
-    media.appendChild(tilt);
-    sc.copy = el("div", "scene-copy");
-    sc.count = el("p", "scene-count"); sc.title = el("h2"); sc.text = el("p", "scene-text");
-    sc.dots = el("div", "scene-dots"); sc.dots.setAttribute("role", "tablist");
-    sc.copy.appendChild(sc.count); sc.copy.appendChild(sc.title); sc.copy.appendChild(sc.text);
-    sticky.appendChild(sc.word); sticky.appendChild(media); sticky.appendChild(sc.copy); sticky.appendChild(sc.dots);
-    section.appendChild(sticky);
-    var capa = el("div", "scene-renders"); capa.setAttribute("aria-hidden", "true");
-    sc.renders = [];
-    sc.figs = items.map(function (p, i) {
-      var fig = el("figure"), r = null;
-      fig.appendChild(foto(p.img, tr(p.titulo)));
-      if (p.render) { r = el("img", "scene-render"); r.src = p.render; r.alt = ""; r.decoding = "async"; r.loading = "lazy"; capa.appendChild(r); }
-      tilt.appendChild(fig);
-      sc.renders.push(r);
-      var d = el("button"); d.type = "button"; d.setAttribute("role", "tab");
-      d.addEventListener("click", function () { irEscena(sc, i, true); });
-      sc.dots.appendChild(d);
-      return fig;
+    var head = el("div", "car-head"), h = el("h2", "", titulo), arrows = el("div", "car-arrows");
+    var prev = el("button"), next = el("button");
+    prev.type = next.type = "button"; prev.innerHTML = flecha(-1); next.innerHTML = flecha(1);
+    prev.setAttribute("aria-label", t.anterior); next.setAttribute("aria-label", t.siguiente);
+    arrows.appendChild(prev); arrows.appendChild(next); head.appendChild(h); head.appendChild(arrows);
+    var track = el("div", "car-track"); track.tabIndex = 0; track.setAttribute("aria-label", titulo);
+    var dots = el("div", "car-dots");
+    var slides = items.map(function (p, i) {
+      var s = el("article", "car-slide"), m = el("div", "car-media"), f = el("figure");
+      f.appendChild(foto(p.img, tr(p.titulo))); m.appendChild(f);
+      if (p.render) { var r = el("img", "car-render"); r.src = p.render; r.alt = ""; r.loading = "lazy"; r.decoding = "async"; m.appendChild(r); }
+      var n = el("p", "car-count", (i + 1) + "."); n.appendChild(el("small", "", t.de + " " + items.length));
+      s.appendChild(m); s.appendChild(n); s.appendChild(el("h3", "", tr(p.titulo))); s.appendChild(el("p", "car-text", tr(p.texto)));
+      track.appendChild(s);
+      var d = el("button"); d.type = "button"; d.setAttribute("aria-label", (i + 1) + " " + t.de + " " + items.length);
+      d.addEventListener("click", function () { ir(i); });
+      dots.appendChild(d);
+      return s;
     });
-    tilt.appendChild(capa);
-    sc.capa = capa;
-    // Inclinación 3D de la foto siguiendo el ratón (solo con ratón y si no se pide menos movimiento)
-    if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
-      var tq = false, ex = 0, ey = 0;
-      media.addEventListener("pointermove", function (e) {
-        ex = e.clientX; ey = e.clientY;
-        if (tq) return; tq = true;
-        requestAnimationFrame(function () {
-          tq = false;
-          var r = media.getBoundingClientRect(), x = (ex - r.left) / r.width - .5, y = (ey - r.top) / r.height - .5;
-          tilt.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); tilt.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
-        });
+    section.appendChild(head); section.appendChild(track); section.appendChild(dots);
+    var actual = -1;
+    function marcar(i) {
+      if (i === actual) return; actual = i;
+      // Se "revelan" todas las tarjetas que están a la vista (en el ordenador caben varias a la vez)
+      var tr0 = track.getBoundingClientRect();
+      slides.forEach(function (s, k) {
+        var r = s.getBoundingClientRect(), vis = Math.min(r.right, tr0.right) - Math.max(r.left, tr0.left);
+        s.classList.toggle("on", k === i || vis > r.width * .6);
       });
-      media.addEventListener("pointerleave", function () { tilt.style.setProperty("--ry", "0deg"); tilt.style.setProperty("--rx", "0deg"); });
+      [].forEach.call(dots.children, function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     }
-    // Deslizar el dedo sobre la foto cambia de escena
-    var x0 = null;
-    media.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    media.addEventListener("touchend", function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) < 40) return;
-      var n = Math.max(0, Math.min(items.length - 1, sc.i + (dx < 0 ? 1 : -1)));
-      irEscena(sc, n, true);
-    }, { passive: true });
-    pintarEscena(sc, false);
-    return sc;
-  }
-  function pintarEscena(sc, animar) {
-    var p = sc.items[sc.i], t = T[lang];
-    var poner = function () {
-      sc.title.textContent = tr(p.titulo);
-      sc.text.textContent = tr(p.texto);
-      sc.count.textContent = (sc.i + 1) + ".";
-      var sm = el("small", "", t.de === "de" ? "de " + sc.items.length : "of " + sc.items.length); sc.count.appendChild(sm);
-      sc.word.textContent = p.palabra;
-    };
-    if (animar && !reduceMotion) { sc.copy.classList.add("fading"); setTimeout(function () { poner(); sc.copy.classList.remove("fading"); }, 180); }
-    else poner();
-    sc.figs.forEach(function (f, i) { f.classList.toggle("on", i === sc.i); });
-    sc.renders.forEach(function (r, i) { if (r) r.classList.toggle("on", i === sc.i); });
-    [].forEach.call(sc.dots.children, function (b, i) { b.setAttribute("aria-selected", i === sc.i ? "true" : "false"); b.setAttribute("aria-label", (i + 1) + " " + t.de + " " + sc.items.length); });
-  }
-  function irEscena(sc, i, desdeClick) {
-    if (i === sc.i) return;
-    sc.i = i; pintarEscena(sc, true);
-    if (desdeClick) {
-      var top = (sc.top || sc.el.offsetTop) + (sc.recorrido || (sc.el.offsetHeight - window.innerHeight)) * (i + .5) / sc.items.length;
-      window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+    function ir(i) {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
     }
+    // La tarjeta activa es la más cercana al borde izquierdo del carril
+    function calcular() {
+      var x = track.scrollLeft, mejor = 0, dist = Infinity, base = slides[0].offsetLeft;
+      slides.forEach(function (s, k) { var d = Math.abs(s.offsetLeft - base - x); if (d < dist) { dist = d; mejor = k; } });
+      if (x + track.clientWidth >= track.scrollWidth - 4 && slides.length > 1 && track.scrollWidth > track.clientWidth + 4) mejor = slides.length - 1;
+      actual = -1; marcar(mejor);
+    }
+    var tq = false;
+    track.addEventListener("scroll", function () { if (!tq) { tq = true; requestAnimationFrame(function () { tq = false; calcular(); }); } }, { passive: true });
+    prev.addEventListener("click", function () { ir(actual - 1); });
+    next.addEventListener("click", function () { ir(actual + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); ir(actual + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual - 1); }
+    });
+    // La animación de entrada solo cuando el carrusel aparece en pantalla
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { calcular(); io.disconnect(); } }, { threshold: .25 });
+      io.observe(track);
+    } else calcular();
+    window.addEventListener("resize", calcular);
   }
   function renderEscenas() {
-    escenas = [];
+    var titulos = { pasos: T[lang]["pasos.titulo"], local: T[lang]["galeria.titulo"] };
     document.querySelectorAll("[data-scene]").forEach(function (sec) {
-      var items = C[sec.getAttribute("data-scene")];
-      if (items && items.length) escenas.push(crearEscena(sec, items));
+      var k = sec.getAttribute("data-scene"), items = C[k];
+      if (items && items.length) crearCarrusel(sec, items, titulos[k] || "");
     });
   }
 
@@ -292,11 +273,6 @@
     vh = window.innerHeight;
     var y = window.scrollY;
     heroRecorrido = Math.max(0, heroEl.offsetHeight - vh);
-    escenas.forEach(function (sc) {
-      var r = sc.el.getBoundingClientRect();
-      sc.top = r.top + y; sc.alto = sc.el.offsetHeight; sc.recorrido = Math.max(1, sc.alto - vh);
-      sc.lastRp = null;
-    });
     oscuros = [].map.call(document.querySelectorAll(".scenes-dark, .reserve, .market"), function (d) {
       var r = d.getBoundingClientRect(); return [r.top + y, r.bottom + y];
     });
@@ -314,18 +290,6 @@
     var yb = y + 40, dark = false;
     for (var k = 0; k < oscuros.length; k++) { if (yb >= oscuros[k][0] && yb <= oscuros[k][1]) { dark = true; break; } }
     if (dark !== lastDark) { topbar.classList.toggle("on-dark", dark); lastDark = dark; }
-    // Escenas: paso activo, su animación avanza con el scroll y un leve vaivén del objeto 3D
-    for (var j = 0; j < escenas.length; j++) {
-      var sc = escenas[j], prog = (y - sc.top) / sc.recorrido;
-      if (prog < -0.2 || prog > 1.2) continue;
-      var pc = Math.min(Math.max(prog, 0), 0.9999), n = sc.items.length;
-      var i = Math.floor(pc * n);
-      if (i !== sc.i) { sc.i = i; pintarEscena(sc, true); }
-      if (!reduceMotion && sc.capa) {
-        var local = pc * n - i, rp = Math.round((0.5 - local) * 28);
-        if (rp !== sc.lastRp) { sc.capa.style.setProperty("--rp", rp + "px"); sc.lastRp = rp; }
-      }
-    }
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(enScroll); } }, { passive: true });
   var tResize;
