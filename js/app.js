@@ -19,7 +19,7 @@
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram con el día, la hora y cuántas personas vienen.", "reserva.ig": "Reservar por Instagram",
       "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos",
-      "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por", "footer.frase": "¿Café? Café.",
+      "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
       anterior: "Anterior", siguiente: "Siguiente", de: "de", abrimos: "Abrimos", cerramos: "Cerramos",
       hero1: "Tu nuevo", hero2: "lugar favorito.",
       abierto: "Abierto ahora · hasta las ", cerrado: "Cerrado ahora · abrimos a las ", abreHoy: "Abre hoy a las ",
@@ -47,7 +47,7 @@
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram with the day, time and number of guests.", "reserva.ig": "Book on Instagram",
       "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also",
-      "footer.enlaces": "Links", "footer.credito": "Website by", "footer.frase": "Coffee? Coffee.",
+      "footer.enlaces": "Links", "footer.credito": "Website by",
       anterior: "Previous", siguiente: "Next", de: "of", abrimos: "We open", cerramos: "We close",
       hero1: "Your new", hero2: "favourite place.",
       abierto: "Open now · until ", cerrado: "Closed now · we open at ", abreHoy: "Opens today at ",
@@ -191,8 +191,7 @@
       b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "carta-lista");
       b.addEventListener("click", function () { elegirTab(cat.id); });
       tabs.appendChild(b);
-      if (cat.items.some(function (it) { return it.receta; })) foto.appendChild(crearMini(cat));
-      else if (cat.foto) { var im = el("img", /\.webp$/.test(cat.foto) ? "render" : ""); im.alt = ""; im.decoding = "async"; im.setAttribute("data-src", cat.foto); im.setAttribute("data-cat", cat.id); foto.appendChild(im); }
+      if (cat.foto) { var im = el("img"); im.alt = ""; im.decoding = "async"; im.setAttribute("data-src", cat.foto); im.setAttribute("data-cat", cat.id); foto.appendChild(im); }
     });
     marcarTabs(); renderLista();
   }
@@ -240,13 +239,7 @@
     var cat = C.carta.find(function (c) { return c.id === tabActiva; }) || C.carta[0];
     cat.items.forEach(function (it) {
       var row = el("div", "item"), hay = !pendiente(it.precio);
-      var k = recetasCarta().indexOf(it);
-      if (k > -1) {
-        var nb = el("button", "item-name item-pick", tr(it.nombre)); nb.type = "button"; row.setAttribute("data-k", k);
-        nb.addEventListener("click", function () { elegirMini(k); });
-        row.addEventListener("click", function (e) { if (e.target === row || e.target.className === "item-desc") elegirMini(k); });
-        row.appendChild(nb);
-      } else row.appendChild(el("span", "item-name", tr(it.nombre)));
+      row.appendChild(el("span", "item-name", tr(it.nombre)));
       if (hay) { conPrecio = true; row.appendChild(el("span", "item-dots")); row.appendChild(el("span", "item-price", it.precio)); }
       else row.classList.add("sin-precio");
       var d = tr(it.desc); if (d) row.appendChild(el("span", "item-desc", d));
@@ -262,7 +255,6 @@
       lista.appendChild(row);
     });
     $("carta-nota").textContent = conPrecio ? T[lang].precios + C.moneda + "." : "";
-    if (cat.id === "cafes") pintaMini(mini.i);
   }
 
   // ===== La pared: el juego =====
@@ -288,15 +280,15 @@
   // ===== Prepáralo tú: el vaso se llena con lo que elijas =====
   // alto: cuánto sube en el vaso (unidades del SVG); max: veces que se puede añadir
   var ING = {
-    espresso:   { alto: 50, max: 2, color: [46, 26, 18],    nombre: { es: "Espresso", en: "Espresso" } },
-    leche:      { alto: 62, max: 3, color: [241, 233, 223], nombre: { es: "Leche caliente", en: "Hot milk" } },
-    espuma:     { alto: 52, max: 2, color: [250, 247, 242], nombre: { es: "Espuma de leche", en: "Milk foam" } },
-    condensada: { alto: 44, max: 1, color: [232, 211, 172], nombre: { es: "Leche condensada", en: "Condensed milk" } },
-    azucar:     { alto: 14, max: 1, color: [192, 138, 85],  nombre: { es: "Azúcar batida", en: "Whipped sugar" } },
-    hielo:      { alto: 24, max: 1, color: null,            nombre: { es: "Hielo", en: "Ice" } }
+    espresso:   { alto: 32, max: 2, color: [46, 26, 18],    nombre: { es: "Espresso", en: "Espresso" } },
+    leche:      { alto: 40, max: 3, color: [241, 233, 223], nombre: { es: "Leche caliente", en: "Hot milk" } },
+    espuma:     { alto: 34, max: 2, color: [250, 247, 242], nombre: { es: "Espuma de leche", en: "Milk foam" } },
+    condensada: { alto: 28, max: 1, color: [232, 211, 172], nombre: { es: "Leche condensada", en: "Condensed milk" } },
+    azucar:     { alto: 9, max: 1, color: [192, 138, 85],  nombre: { es: "Azúcar batida", en: "Whipped sugar" } },
+    hielo:      { alto: 16, max: 1, color: null,            nombre: { es: "Hielo", en: "Ice" } }
   };
   var ORDEN_ING = ["espresso", "leche", "espuma", "condensada", "azucar", "hielo"];
-  var CAPACIDAD = 245, FONDO = 334, DUR = reduceMotion ? 0 : 950;
+  var CAPACIDAD = 160, FONDO = 318, DUR = reduceMotion ? 0 : 950;
   var vaso = { espresso: 0, leche: 0, espuma: 0, condensada: 0, azucar: 0, hielo: 0 };
   var dib = { cond: 0, liq: 0, crema: 0, espuma: 0, col: [46, 26, 18] };
   var recetaActiva = null, colaT = [], animId = null;
@@ -330,7 +322,7 @@
       col: col
     };
   }
-  function semiAncho(y) { return 74 - 14 * (y - 70) / 256; }
+  function semiAncho(y) { return 102 - 22 * (y - 150) / 168; } // taza: más ancha arriba
   function pinta(rect, y, h, fill) { rect.setAttribute("y", y.toFixed(1)); rect.setAttribute("height", Math.max(0, h).toFixed(1)); if (fill) rect.setAttribute("fill", fill); }
   function dibuja(d) {
     var y = FONDO;
@@ -348,20 +340,20 @@
   }
 
   // Cubitos: flotan en la superficie o se quedan en el fondo si el vaso está vacío
-  var CUBOS = [[96, -12], [132, 9], [166, -5]];
+  var CUBOS = [[92, -12], [134, 9], [176, -5]];
   function colocaHielo(sup) {
     var g = $("hielo"), n = vaso.hielo ? CUBOS.length : 0;
     while (g.children.length > n) g.removeChild(g.lastChild);
     while (g.children.length < n) {
       var r = document.createElementNS("http://www.w3.org/2000/svg", "rect"), k = g.children.length;
-      r.setAttribute("class", "cubo"); r.setAttribute("width", "34"); r.setAttribute("height", "32"); r.setAttribute("rx", "7");
+      r.setAttribute("class", "cubo"); r.setAttribute("width", "28"); r.setAttribute("height", "26"); r.setAttribute("rx", "6");
       r.style.transform = "translate(" + CUBOS[k][0] + "px, -60px) rotate(" + CUBOS[k][1] + "deg)";
       g.appendChild(r);
     }
-    var flota = sup < FONDO - 30;
+    var flota = sup < FONDO - 24;
     requestAnimationFrame(function () {
       [].forEach.call(g.children, function (r, k) {
-        var y = flota ? sup - 16 + (k % 2) * 9 : FONDO - 36 - (k === 1 ? 26 : 0);
+        var y = flota ? sup - 13 + (k % 2) * 7 : FONDO - 30 - (k === 1 ? 20 : 0);
         r.style.transform = "translate(" + CUBOS[k][0] + "px, " + y + "px) rotate(" + CUBOS[k][1] + "deg)";
       });
     });
@@ -569,7 +561,7 @@
     var t = T[lang], sin = pendiente(C.mercado.nombre);
     $("mercado-nombre").textContent = sin ? t.mercadoGen : C.mercado.nombre;
     $("mercado-texto").textContent = sin ? t.mercadoGenTxt : tr(C.mercado.texto);
-    $("mercado-btn").hidden = sin && !C.mercado.url;
+    $("mercado-btn").hidden = false;
   }
 
   function renderTextos() {
@@ -604,7 +596,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function marcarReveal() {
-    var sel = ".brew-head > *, .brew-controls, .seq-head, .menu-body > .kicker, .menu-body > h2, .tabs, .menu-photo, .wall-inner > *, .visit-main > *, .visit-hours > *, .reserve-inner > *, .market > *, .footer-top > *";
+    var sel = ".brew-head > *, .brew-controls, .seq-head, .menu-body > h2, .tabs, .menu-photo, .wall-inner > *, .visit-main > *, .visit-hours > *, .reserve-inner > *, .market > *, .footer-top > *";
     document.querySelectorAll(sel).forEach(function (n, i) {
       if (n.hasAttribute("data-reveal")) return;
       n.setAttribute("data-reveal", "");

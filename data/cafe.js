@@ -30,10 +30,10 @@ window.CAFE = {
   },
 
   // Contacto y ubicación
-  ciudad: "[CIUDAD]",
-  direccion: "[CALLE Y NÚMERO, ENTRE CALLES]",
-  referencia: "[REFERENCIA: p. ej. frente al parque]",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=EME+Caf%C3%A9",
+  ciudad: "La Habana",
+  direccion: "Calle 12 entre Calzada y Línea, Plaza de la Revolución",
+  referencia: "En el Vedado.",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Calle+12+entre+Calzada+y+L%C3%ADnea%2C+Vedado%2C+La+Habana",
   whatsapp: "", // solo números con código de país, p. ej. "5355555555". Vacío = se ocultan los botones de WhatsApp.
   telefono: "", // p. ej. "+53 5 555 5555"
   instagram: "https://www.instagram.com/eme_cafe_",
@@ -48,7 +48,7 @@ window.CAFE = {
   // Carta propuesta (nombres y descripciones sugeridos a partir de su Instagram). Confirmar con el café y poner precios reales.
   carta: [
     {
-      id: "cafes", foto: "",
+      id: "cafes", foto: "assets/img/capuchino.jpg",
       nombre: { es: "Cafés", en: "Coffee" },
       items: [
         { nombre: { es: "Café cubano", en: "Cuban coffee" }, desc: { es: "Corto, intenso y con su espumita de azúcar batida.", en: "Short, intense, topped with whipped sugar foam." }, precio: "[PRECIO]", receta: ["azucar", "espresso"] },
@@ -71,7 +71,7 @@ window.CAFE = {
       ]
     },
     {
-      id: "gastronomia", foto: "assets/img/plato.jpg",
+      id: "gastronomia", foto: "assets/img/hamburguesa-2.jpg",
       nombre: { es: "Gastronomía", en: "Food" },
       items: [
         { nombre: { es: "Hamburguesa de la casa", en: "House burger" }, desc: { es: "Carne a la plancha, queso fundido, lechuga y tomate. Con papas.", en: "Grilled beef, melted cheese, lettuce and tomato. With fries." }, precio: "[PRECIO]" },
@@ -101,9 +101,6 @@ window.CAFE = {
     { src: "assets/img/rincon-verde.jpg", alt: { es: "El rincón verde y nuestra pared", en: "The green corner and our wall" } }
   ],
 
-  // Portada: la taza recortada en círculo (fondo transparente)
-  tazaPortada: "assets/img/hero-taza-3d.webp",
-
   // "El local" como escenas a pantalla completa
   local: [
     { palabra: "Barra", titulo: { es: "La barra", en: "The bar" }, texto: { es: "Madera, lámparas de mimbre y el sonido de la cafetera. Aquí empieza el día.", en: "Wood, wicker lamps and the sound of the coffee machine. This is where the day starts." }, img: "assets/img/barra.jpg" },
@@ -114,16 +111,10 @@ window.CAFE = {
   recorrido: [
     { titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte. Taza a taza, al momento.", en: "Cuban, cortadito or a cappuccino with latte art. Cup by cup, made to order." }, img: "assets/img/capuchino.jpg", hora: "8:30 am" },
     { titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera, tiernos por dentro. Solos o con jamón y queso.", en: "Golden outside, soft inside. Plain or with ham and cheese." }, img: "assets/img/croissants.jpg" },
-    { titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Hamburguesas, papas de la casa y platos para compartir.", en: "Burgers, house fries and dishes to share." }, img: "assets/img/plato.jpg" },
+    { titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "La hamburguesa de la casa con papas, y platos para compartir.", en: "Our house burger with fries, and dishes to share." }, img: "assets/img/hamburguesa.jpg" },
     { titulo: { es: "El rincón verde", en: "The green corner" }, texto: { es: "Cojines, plantas y nuestra pared. Quédate lo que quieras.", en: "Cushions, plants and our wall. Stay as long as you like." }, img: "assets/img/rincon-verde.jpg", hora: "12:00 am" }
   ],
 
-  // "Del grano a tu mesa": los pasos con foto (diseño anterior). render: imagen PNG con fondo transparente (opcional) que flota sobre la escena. img vacía = hueco gris.
-  pasos: [
-    { palabra: "Café", titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte. Lo preparamos al momento, taza a taza.", en: "Cuban, cortadito or a cappuccino with latte art. Made to order, cup by cup." }, img: "assets/img/capuchino.jpg", render: "assets/img/grano-explosion.webp" },
-    { palabra: "Horno", titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera y tiernos por dentro. Solos o con jamón y queso, para acompañar tu café.", en: "Golden outside, soft inside. Plain or with ham and cheese, to go with your coffee." }, img: "assets/img/croissants.jpg", render: "assets/img/render-croissant-s.webp" },
-    { palabra: "Cocina", titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "Hamburguesas, papas de la casa y platos para compartir, de 8:30 am a 12:00 am.", en: "Burgers, house fries and dishes to share, from 8:30 am to midnight." }, img: "assets/img/plato.jpg", render: "assets/img/render-hamburguesa-s.webp" }
-  ],
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"
   // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.
   videoPortada: "", // p. ej. "assets/video/portada.mp4"
