@@ -26,8 +26,9 @@ The café site has its own look (see below), not Solvidx's.
 - Fonts: Playfair Display (headings) + Archivo (body).
 - Style: professional, premium, nothing that looks AI-made or templated. Motion elegant and smooth, never stiff.
 - **Mobile first** (most customers open it from Instagram on a phone). Check 360, 390 and 430 px widths.
-- 3D product renders (Gemini, transparent WebP) live in `assets/img/`. Hero: split headline + 3D cup + floating coffee beans.
-- Image sections (`#pasos`, `#galeria`) are **horizontal swipe carousels**, so people can scroll straight to the menu.
+- Hero: real bar photo (full-bleed on mobile, split with headline on desktop) + wall-phrase marquee. No 3D cup, no decorative manifesto text (the user removed both).
+- `#recorrido` ("Un día en EME"): pinned horizontal scroll on desktop, swipe carousel on mobile. Never repeat a photo in adjacent sections.
+- Interactivity is wanted: the coffee tab of the menu shows an SVG glass that serves each coffee; `#prepara` ("Prepáralo tú") lets people build a coffee from ingredients. Recipes live in `data/cafe.js` (`receta` on each coffee). The glass layers may use natural coffee tones (like the photos); UI stays in the 3 colours.
 
 ## Performance budget (Cuba: slow, expensive mobile data)
 - First load under ~800 KB. Photos ≤ 150 KB (JPG q72, ≤1100 px), renders WebP ≤ 110 KB. Lazy-load everything below the fold.
