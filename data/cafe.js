@@ -48,15 +48,15 @@ window.CAFE = {
   // Carta propuesta (nombres y descripciones sugeridos a partir de su Instagram). Confirmar con el café y poner precios reales.
   carta: [
     {
-      id: "cafes", foto: "assets/img/hero-taza-3d.webp",
+      id: "cafes", foto: "",
       nombre: { es: "Cafés", en: "Coffee" },
       items: [
-        { nombre: { es: "Café cubano", en: "Cuban coffee" }, desc: { es: "Corto, intenso y con su espumita de azúcar batida.", en: "Short, intense, topped with whipped sugar foam." }, precio: "[PRECIO]" },
-        { nombre: { es: "Cortadito", en: "Cortadito" }, desc: { es: "Espresso con un chorrito de leche caliente.", en: "Espresso cut with a splash of hot milk." }, precio: "[PRECIO]" },
-        { nombre: { es: "Café con leche", en: "Café con leche" }, desc: { es: "Mitad café, mitad leche espumosa. El de cada mañana.", en: "Half coffee, half frothy milk. The morning classic." }, precio: "[PRECIO]" },
-        { nombre: { es: "Capuchino", en: "Cappuccino" }, desc: { es: "Espresso, leche vaporizada y espuma cremosa con arte latte.", en: "Espresso, steamed milk and creamy foam with latte art." }, precio: "[PRECIO]" },
-        { nombre: { es: "Café bombón", en: "Café bombón" }, desc: { es: "Leche condensada y espresso en dos capas. Dulce y fuerte.", en: "Condensed milk and espresso in two layers. Sweet and strong." }, precio: "[PRECIO]" },
-        { nombre: { es: "Café frío", en: "Iced coffee" }, desc: { es: "Espresso sobre hielo, para los días de calor.", en: "Espresso over ice, for hot days." }, precio: "[PRECIO]" }
+        { nombre: { es: "Café cubano", en: "Cuban coffee" }, desc: { es: "Corto, intenso y con su espumita de azúcar batida.", en: "Short, intense, topped with whipped sugar foam." }, precio: "[PRECIO]", receta: ["azucar", "espresso"] },
+        { nombre: { es: "Cortadito", en: "Cortadito" }, desc: { es: "Espresso con un chorrito de leche caliente.", en: "Espresso cut with a splash of hot milk." }, precio: "[PRECIO]", receta: ["espresso", "leche"] },
+        { nombre: { es: "Café con leche", en: "Café con leche" }, desc: { es: "Mitad café, mitad leche espumosa. El de cada mañana.", en: "Half coffee, half frothy milk. The morning classic." }, precio: "[PRECIO]", receta: ["espresso", "leche", "leche"] },
+        { nombre: { es: "Capuchino", en: "Cappuccino" }, desc: { es: "Espresso, leche vaporizada y espuma cremosa con arte latte.", en: "Espresso, steamed milk and creamy foam with latte art." }, precio: "[PRECIO]", receta: ["espresso", "leche", "espuma"] },
+        { nombre: { es: "Café bombón", en: "Café bombón" }, desc: { es: "Leche condensada y espresso en dos capas. Dulce y fuerte.", en: "Condensed milk and espresso in two layers. Sweet and strong." }, precio: "[PRECIO]", receta: ["condensada", "espresso"] },
+        { nombre: { es: "Café frío", en: "Iced coffee" }, desc: { es: "Espresso sobre hielo, para los días de calor.", en: "Espresso over ice, for hot days." }, precio: "[PRECIO]", receta: ["hielo", "espresso", "espresso"] }
       ]
     },
     {
