@@ -19,7 +19,7 @@
       "reserva.nombre": "Nombre", "reserva.dia": "Día", "reserva.hora": "Hora", "reserva.personas": "Personas",
       "reserva.enviar": "Enviar por WhatsApp", "reserva.sinWa": "Escríbenos por Instagram con el día, la hora y cuántas personas vienen.", "reserva.ig": "Reservar por Instagram",
       "mercado.ir": "Ir al mercado", "mercado.volver": "Volver al café", "mercado.kicker": "También somos",
-      "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por",
+      "footer.enlaces": "Enlaces", "footer.credito": "Web hecha por", "band.l1": "La cocina no cierra", "band.l2": "hasta medianoche.", "band.texto": "Hamburguesa con papas, sándwich cubano o algo para compartir, a la hora que te apetezca.",
       anterior: "Anterior", siguiente: "Siguiente", de: "de", abrimos: "Abrimos", cerramos: "Cerramos",
       hero1: "Tu nuevo", hero2: "lugar favorito.",
       abierto: "Abierto ahora · hasta las ", cerrado: "Cerrado ahora · abrimos a las ", abreHoy: "Abre hoy a las ",
@@ -27,8 +27,6 @@
       precios: "Precios en ", pronto: "Muy pronto", prontoTxt: "La web del mercado está en camino. Mientras tanto, pregúntanos en el café.",
       mercadoGen: "un mercado.", mercadoGenTxt: "Del mismo equipo, muy pronto. Lo que te gusta aquí, para llevártelo a casa.",
       moodsLabel: "Cómo va tu día",
-      "brew.kicker": "A tu manera", "brew.titulo": "Prepáralo tú", "brew.texto": "Elige un café de la carta o mezcla los ingredientes y mira cómo se prepara.",
-      "brew.carta": "De la carta", "brew.libre": "O a tu manera", "brew.vaciar": "Vaciar el vaso", "brew.pedir": "Pedir así por WhatsApp",
       vacio: "El vaso está vacío.", vacioTxt: "Empieza con un espresso o elige un café de la carta.", esUn: "Es un ", casi: "Casi…",
       anade: "Añade ", tendras: " y tendrás un ", tuya: "Receta propia.", conIng: "Con ", y: "y", anadirIng: "Añadir ", prepararla: "Prepáralo", prepTu: "Prepáralo tú",
       pedirMsg: "Hola, quiero pedir: ",
@@ -47,7 +45,7 @@
       "reserva.nombre": "Name", "reserva.dia": "Day", "reserva.hora": "Time", "reserva.personas": "Guests",
       "reserva.enviar": "Send via WhatsApp", "reserva.sinWa": "Message us on Instagram with the day, time and number of guests.", "reserva.ig": "Book on Instagram",
       "mercado.ir": "Go to the market", "mercado.volver": "Back to the café", "mercado.kicker": "We are also",
-      "footer.enlaces": "Links", "footer.credito": "Website by",
+      "footer.enlaces": "Links", "footer.credito": "Website by", "band.l1": "The kitchen stays open", "band.l2": "until midnight.", "band.texto": "A burger with fries, a Cuban sandwich or something to share, whenever you feel like it.",
       anterior: "Previous", siguiente: "Next", de: "of", abrimos: "We open", cerramos: "We close",
       hero1: "Your new", hero2: "favourite place.",
       abierto: "Open now · until ", cerrado: "Closed now · we open at ", abreHoy: "Opens today at ",
@@ -55,8 +53,6 @@
       precios: "Prices in ", pronto: "Coming soon", prontoTxt: "The market's website is on its way. Meanwhile, ask us at the café.",
       mercadoGen: "a market.", mercadoGenTxt: "Same team, coming soon. What you love here, to take home.",
       moodsLabel: "How's your day going",
-      "brew.kicker": "Your way", "brew.titulo": "Make it yourself", "brew.texto": "Pick a coffee from the menu or mix the ingredients and watch it come together.",
-      "brew.carta": "From the menu", "brew.libre": "Or your way", "brew.vaciar": "Empty the glass", "brew.pedir": "Order it on WhatsApp",
       vacio: "The glass is empty.", vacioTxt: "Start with an espresso or pick a coffee from the menu.", esUn: "It's a ", casi: "Almost…",
       anade: "Add ", tendras: " and you'll have a ", tuya: "Your own recipe.", conIng: "With ", y: "and", anadirIng: "Add ", prepararla: "Make it", prepTu: "Make it yourself",
       pedirMsg: "Hi, I'd like to order: ",
@@ -96,7 +92,6 @@
     else txt = t.cerrado + h12((franjaDe((now.dia + 1) % 7) || C.horario[0]).abre);
     $("status").textContent = txt;
     $("status").parentNode.classList.toggle("open", open);
-    var v = $("visit-status"); v.textContent = txt; v.classList.toggle("open", open);
   }
 
   function renderHorario() {
@@ -104,23 +99,6 @@
     b.textContent = "";
     b.appendChild(el("span", "", h12(f.abre)));
     b.appendChild(el("span", "to", "– " + h12(f.cierra)));
-  }
-
-  // ===== Cinta =====
-  function renderMarquee() {
-    var track = $("marquee"); track.textContent = "";
-    var frases = tr(C.pared) || [];
-    for (var g = 0; g < 2; g++) {
-      var grupo = el("div", "marquee-group");
-      for (var r = 0; r < 2; r++) frases.forEach(function (f) {
-        var i = f.indexOf("? "), it = el("span", "marquee-item");
-        it.appendChild(document.createTextNode(i > -1 ? f.slice(0, i + 1) + " " : f));
-        if (i > -1) it.appendChild(el("b", "", f.slice(i + 2)));
-        it.insertAdjacentHTML("beforeend", '<svg class="onda" aria-hidden="true"><use href="#onda"/></svg>');
-        grupo.appendChild(it);
-      });
-      track.appendChild(grupo);
-    }
   }
 
   // ===== Recorrido =====
@@ -191,7 +169,7 @@
       b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "carta-lista");
       b.addEventListener("click", function () { elegirTab(cat.id); });
       tabs.appendChild(b);
-      if (cat.foto) { var im = el("img"); im.alt = ""; im.decoding = "async"; im.setAttribute("data-src", cat.foto); im.setAttribute("data-cat", cat.id); foto.appendChild(im); }
+      if (cat.foto) { var im = el("img"); im.alt = ""; im.decoding = "async"; im.setAttribute("data-src", cat.foto); if (cat.fotoPos) im.style.objectPosition = cat.fotoPos; im.setAttribute("data-cat", cat.id); foto.appendChild(im); }
     });
     marcarTabs(); renderLista();
   }
@@ -243,15 +221,6 @@
       if (hay) { conPrecio = true; row.appendChild(el("span", "item-dots")); row.appendChild(el("span", "item-price", it.precio)); }
       else row.classList.add("sin-precio");
       var d = tr(it.desc); if (d) row.appendChild(el("span", "item-desc", d));
-      if (it.receta) {
-        var pb = el("button", "item-prep", T[lang].prepararla + " →"); pb.type = "button";
-        pb.addEventListener("click", function () {
-          var i = recetasCarta().indexOf(it);
-          $("prepara").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: esEscritorio() ? "center" : "start" });
-          setTimeout(function () { preparaReceta(i); }, reduceMotion ? 0 : 650);
-        });
-        row.appendChild(pb);
-      }
       lista.appendChild(row);
     });
     $("carta-nota").textContent = conPrecio ? T[lang].precios + C.moneda + "." : "";
@@ -276,286 +245,6 @@
     if (animar && !reduceMotion) { eq.classList.add("fading"); setTimeout(function () { pon(); eq.classList.remove("fading"); }, 300); }
     else pon();
   }
-
-  // ===== Prepáralo tú: el vaso se llena con lo que elijas =====
-  // alto: cuánto sube en el vaso (unidades del SVG); max: veces que se puede añadir
-  var ING = {
-    espresso:   { alto: 32, max: 2, color: [46, 26, 18],    nombre: { es: "Espresso", en: "Espresso" } },
-    leche:      { alto: 40, max: 3, color: [241, 233, 223], nombre: { es: "Leche caliente", en: "Hot milk" } },
-    espuma:     { alto: 34, max: 2, color: [250, 247, 242], nombre: { es: "Espuma de leche", en: "Milk foam" } },
-    condensada: { alto: 28, max: 1, color: [232, 211, 172], nombre: { es: "Leche condensada", en: "Condensed milk" } },
-    azucar:     { alto: 9, max: 1, color: [192, 138, 85],  nombre: { es: "Azúcar batida", en: "Whipped sugar" } },
-    hielo:      { alto: 16, max: 1, color: null,            nombre: { es: "Hielo", en: "Ice" } }
-  };
-  var ORDEN_ING = ["espresso", "leche", "espuma", "condensada", "azucar", "hielo"];
-  var CAPACIDAD = 160, FONDO = 318, DUR = reduceMotion ? 0 : 950;
-  var vaso = { espresso: 0, leche: 0, espuma: 0, condensada: 0, azucar: 0, hielo: 0 };
-  var dib = { cond: 0, liq: 0, crema: 0, espuma: 0, col: [46, 26, 18] };
-  var recetaActiva = null, colaT = [], animId = null;
-
-  function recetasCarta() {
-    var cafes = C.carta.find(function (c) { return c.id === "cafes"; });
-    return cafes ? cafes.items.filter(function (it) { return it.receta; }) : [];
-  }
-  function cuenta(lista) { var o = {}; ORDEN_ING.forEach(function (k) { o[k] = 0; }); lista.forEach(function (k) { o[k]++; }); return o; }
-  function altoTotal(v) { var a = 0; ORDEN_ING.forEach(function (k) { a += v[k] * ING[k].alto; }); return a; }
-  function mezcla(a, b, t) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }); }
-  function rgb(c) { return "rgb(" + c.join(",") + ")"; }
-  // Café con leche real: del espresso al caramelo, no al gris (t = cuánta leche hay)
-  var TONOS = [[0, [46, 26, 18]], [.45, [112, 66, 38]], [.62, [150, 98, 60]], [.78, [190, 145, 102]], [1, [232, 214, 192]]];
-  function tonoCafe(t) {
-    for (var i = 1; i < TONOS.length; i++) if (t <= TONOS[i][0]) return mezcla(TONOS[i - 1][1], TONOS[i][1], (t - TONOS[i - 1][0]) / (TONOS[i][0] - TONOS[i - 1][0]));
-    return TONOS[TONOS.length - 1][1];
-  }
-
-  // Lo que se ve: la condensada se queda abajo, el café y la leche se mezclan, la espuma flota
-  function objetivo(v) {
-    var e = v.espresso * ING.espresso.alto, l = v.leche * ING.leche.alto, col;
-    if (e && l) col = tonoCafe(l / (l + e));
-    else col = e ? ING.espresso.color : ING.leche.color;
-    var liq = e + l, hielo = v.hielo ? ING.hielo.alto : 0;
-    return {
-      cond: v.condensada * ING.condensada.alto,
-      liq: liq ? liq + hielo : 0,
-      crema: v.azucar ? ING.azucar.alto : (e && !l && !v.espuma && !v.hielo ? 5 : 0),
-      espuma: v.espuma * ING.espuma.alto,
-      col: col
-    };
-  }
-  function semiAncho(y) { return 102 - 22 * (y - 150) / 168; } // taza: más ancha arriba
-  function pinta(rect, y, h, fill) { rect.setAttribute("y", y.toFixed(1)); rect.setAttribute("height", Math.max(0, h).toFixed(1)); if (fill) rect.setAttribute("fill", fill); }
-  function dibuja(d) {
-    var y = FONDO;
-    pinta($("l-cond"), y - d.cond, d.cond, rgb(ING.condensada.color)); y -= d.cond;
-    pinta($("l-liq"), y - d.liq, d.liq, rgb(d.col)); y -= d.liq;
-    pinta($("l-crema"), y - d.crema, d.crema, rgb(ING.azucar.color)); y -= d.crema;
-    pinta($("l-espuma"), y - d.espuma, d.espuma, rgb(ING.espuma.color));
-    pinta($("l-burbujas"), y - d.espuma, d.espuma); pinta($("l-espuma-borde"), y - d.espuma, d.espuma); y -= d.espuma;
-    var top = $("l-top"), lleno = y < FONDO - 1;
-    var cTop = d.espuma ? ING.espuma.color : d.crema ? ING.azucar.color : d.liq ? d.col : ING.condensada.color;
-    top.setAttribute("cy", y.toFixed(1)); top.setAttribute("rx", semiAncho(y).toFixed(1));
-    top.setAttribute("fill", rgb(mezcla(cTop, [255, 255, 255], .14))); top.style.opacity = lleno ? 1 : 0;
-    pinta($("l-sombra"), y, FONDO - y);
-    return y;
-  }
-
-  // Cubitos: flotan en la superficie o se quedan en el fondo si el vaso está vacío
-  var CUBOS = [[92, -12], [134, 9], [176, -5]];
-  function colocaHielo(sup) {
-    var g = $("hielo"), n = vaso.hielo ? CUBOS.length : 0;
-    while (g.children.length > n) g.removeChild(g.lastChild);
-    while (g.children.length < n) {
-      var r = document.createElementNS("http://www.w3.org/2000/svg", "rect"), k = g.children.length;
-      r.setAttribute("class", "cubo"); r.setAttribute("width", "28"); r.setAttribute("height", "26"); r.setAttribute("rx", "6");
-      r.style.transform = "translate(" + CUBOS[k][0] + "px, -60px) rotate(" + CUBOS[k][1] + "deg)";
-      g.appendChild(r);
-    }
-    var flota = sup < FONDO - 24;
-    requestAnimationFrame(function () {
-      [].forEach.call(g.children, function (r, k) {
-        var y = flota ? sup - 13 + (k % 2) * 7 : FONDO - 30 - (k === 1 ? 20 : 0);
-        r.style.transform = "translate(" + CUBOS[k][0] + "px, " + y + "px) rotate(" + CUBOS[k][1] + "deg)";
-      });
-    });
-  }
-
-  function anima(colorChorro) {
-    var desde = { cond: dib.cond, liq: dib.liq, crema: dib.crema, espuma: dib.espuma, col: dib.col.slice() };
-    var hasta = objetivo(vaso), t0 = performance.now(), chorro = $("chorro");
-    if (!desde.liq) desde.col = hasta.col;
-    cancelAnimationFrame(animId);
-    colocaHielo(FONDO - hasta.cond - hasta.liq - hasta.crema - hasta.espuma);
-    if (colorChorro && DUR) { chorro.setAttribute("fill", rgb(colorChorro)); chorro.style.opacity = 1; }
-    function paso(t) {
-      var k = DUR ? Math.min(1, (t - t0) / DUR) : 1, e = 1 - Math.pow(1 - k, 3);
-      dib = {
-        cond: desde.cond + (hasta.cond - desde.cond) * e, liq: desde.liq + (hasta.liq - desde.liq) * e,
-        crema: desde.crema + (hasta.crema - desde.crema) * e, espuma: desde.espuma + (hasta.espuma - desde.espuma) * e,
-        col: mezcla(desde.col, hasta.col, e)
-      };
-      var sup = dibuja(dib);
-      if (colorChorro && DUR) chorro.setAttribute("height", Math.max(0, (k < .8 ? sup : sup * (1 - (k - .8) * 5))).toFixed(1));
-      if (colorChorro && DUR && k >= .8) chorro.setAttribute("y", (sup * (k - .8) * 5).toFixed(1));
-      if (k < 1) animId = requestAnimationFrame(paso);
-      else { chorro.style.opacity = 0; chorro.setAttribute("y", "0"); chorro.setAttribute("height", "0"); }
-    }
-    animId = requestAnimationFrame(paso);
-    $("vaso").classList.toggle("caliente", !vaso.hielo && (vaso.espresso + vaso.leche) > 0);
-  }
-
-  function cabe(k) { return vaso[k] < ING[k].max && altoTotal(vaso) + ING[k].alto <= CAPACIDAD; }
-  function anade(k, deReceta) {
-    if (!cabe(k)) return;
-    if (!deReceta) { recetaActiva = null; pararReceta(); }
-    vaso[k]++;
-    anima(ING[k].color);
-    renderVaso();
-  }
-  function vacia() {
-    ORDEN_ING.forEach(function (k) { vaso[k] = 0; });
-    anima(null);
-  }
-  function pararReceta() { colaT.forEach(clearTimeout); colaT = []; }
-  function preparaReceta(i) {
-    var r = recetasCarta()[i]; if (!r) return;
-    pararReceta(); recetaActiva = i; vacia(); renderVaso();
-    var espera = (dib.cond + dib.liq + dib.espuma) > 0 ? DUR * .75 : 0;
-    r.receta.forEach(function (k, n) {
-      colaT.push(setTimeout(function () { anade(k, true); }, espera + n * (DUR + 180)));
-    });
-  }
-
-  // Qué café es: si coincide con la carta lo nombra; si falta poco, lo dice
-  function identifica() {
-    var rs = recetasCarta(), total = 0, mejor = null;
-    ORDEN_ING.forEach(function (k) { total += vaso[k]; });
-    if (!total) return { tipo: "vacio" };
-    for (var i = 0; i < rs.length; i++) {
-      var c = cuenta(rs[i].receta), igual = true, sub = true, falta = [];
-      ORDEN_ING.forEach(function (k) {
-        if (c[k] !== vaso[k]) igual = false;
-        if (vaso[k] > c[k]) sub = false;
-        for (var n = vaso[k]; n < c[k]; n++) falta.push(k);
-      });
-      if (igual) return { tipo: "carta", item: rs[i] };
-      if (sub && (!mejor || falta.length < mejor.falta.length)) mejor = { item: rs[i], falta: falta };
-    }
-    if (mejor && mejor.falta.length <= 2) return { tipo: "casi", item: mejor.item, falta: mejor.falta };
-    return { tipo: "tuya" };
-  }
-  function listaIng(ks) {
-    var t = T[lang], nombres = [];
-    ks.forEach(function (k) { var nm = tr(ING[k].nombre).toLowerCase(); if (nombres.indexOf(nm) === -1) nombres.push(nm); });
-    return nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " " + t.y + " " + nombres[nombres.length - 1] : nombres[0];
-  }
-  function renderVaso() {
-    var t = T[lang], r = identifica(), nombre = "", desc = "";
-    if (r.tipo === "vacio") { nombre = t.vacio; desc = t.vacioTxt; }
-    else if (r.tipo === "carta") { nombre = t.esUn + tr(r.item.nombre) + "."; desc = tr(r.item.desc); }
-    else if (r.tipo === "casi") { nombre = t.casi; desc = t.anade + listaIng(r.falta) + t.tendras + tr(r.item.nombre) + "."; }
-    else {
-      var usados = []; ORDEN_ING.forEach(function (k) { for (var n = 0; n < vaso[k]; n++) usados.push(k); });
-      nombre = t.tuya; desc = t.conIng + listaIng(usados) + ".";
-    }
-    $("brew-name").textContent = nombre; $("brew-desc").textContent = desc;
-    [].forEach.call($("brew-recipes").children, function (b, i) { b.setAttribute("aria-pressed", i === recetaActiva && r.tipo === "carta" ? "true" : "false"); });
-    [].forEach.call($("brew-ings").children, function (b) {
-      var k = b.getAttribute("data-ing"); b.disabled = !cabe(k);
-      b.querySelector(".ing-n").textContent = vaso[k] ? "×" + vaso[k] : "";
-    });
-    var pedir = $("brew-pedir");
-    pedir.hidden = !C.whatsapp || r.tipo === "vacio";
-    if (!pedir.hidden) pedir.href = waUrl(t.pedirMsg + (r.tipo === "carta" ? tr(r.item.nombre) : listaIng(ORDEN_ING.filter(function (k) { return vaso[k]; }))) + ".");
-  }
-  function renderBrew() {
-    var rec = $("brew-recipes"), ings = $("brew-ings");
-    rec.textContent = ""; ings.textContent = "";
-    recetasCarta().forEach(function (it, i) {
-      var b = el("button", "chip", tr(it.nombre)); b.type = "button";
-      b.addEventListener("click", function () { preparaReceta(i); });
-      rec.appendChild(b);
-    });
-    ORDEN_ING.forEach(function (k) {
-      var b = el("button", "ing"); b.type = "button"; b.setAttribute("data-ing", k);
-      var dot = el("span", "ing-dot" + (k === "hielo" ? " ing-hielo" : ""));
-      if (ING[k].color) dot.style.background = rgb(ING[k].color);
-      b.appendChild(dot); b.appendChild(el("span", "", tr(ING[k].nombre))); b.appendChild(el("span", "ing-n"));
-      b.setAttribute("aria-label", T[lang].anadirIng + tr(ING[k].nombre));
-      b.addEventListener("click", function () { anade(k, false); });
-      ings.appendChild(b);
-    });
-    renderVaso();
-  }
-  $("brew-reset").addEventListener("click", function () { pararReceta(); recetaActiva = null; vacia(); renderVaso(); });
-  dibuja(dib);
-
-  // ===== Carta · Cafés: el vaso que se sirve solo encima de la carta =====
-  var mini = { i: 0, box: null, tocado: false, visible: false };
-  var VASO_SVG = '<svg class="mv-svg" viewBox="44 0 212 362" aria-hidden="true"><defs><clipPath id="mv-in"><path d="M76 70 L90 326 Q150 340 210 326 L224 70 Z"/></clipPath></defs>' +
-    '<ellipse class="mv-sombra" cx="150" cy="344" rx="98" ry="10"/><g class="mv-capas" clip-path="url(#mv-in)"></g>' +
-    '<path class="mv-cuerpo" d="M72 64 L87 330 Q150 346 213 330 L228 64"/><path class="mv-fondo" d="M89 318 Q150 332 211 318 L213 330 Q150 346 87 330 Z"/>' +
-    '<ellipse class="mv-borde" cx="150" cy="66" rx="77" ry="9"/>' +
-    '<g class="vapor mv-vapor"><path d="M126 52c-9-10 9-16 0-28s8-16 2-24"/><path d="M152 50c-9-10 9-16 0-28s8-16 2-24"/><path d="M176 52c-9-10 9-16 0-28s8-16 2-24"/></g></svg>';
-  var FLECHA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function svgEl(tag, at) { var n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in at) n.setAttribute(k, at[k]); return n; }
-
-  function crearMini(cat) {
-    var t = T[lang], box = el("div", "menu-vaso");
-    box.setAttribute("data-cat", cat.id);
-    box.innerHTML = VASO_SVG +
-      '<div class="mv-info"><p class="mv-num"></p><p class="mv-name" aria-live="polite"></p><p class="mv-ings"></p><button type="button" class="mv-prep"></button></div>' +
-      '<div class="mv-nav"><button type="button" class="mv-btn mv-prev">' + FLECHA + '</button><button type="button" class="mv-btn mv-next">' + FLECHA + '</button></div>';
-    box.querySelector(".mv-prev").setAttribute("aria-label", t.anterior);
-    box.querySelector(".mv-next").setAttribute("aria-label", t.siguiente);
-    box.querySelector(".mv-prep").textContent = t.prepTu + " →";
-    box.querySelector(".mv-prev").addEventListener("click", function () { mini.tocado = true; pintaMini(mini.i - 1); });
-    box.querySelector(".mv-next").addEventListener("click", function () { mini.tocado = true; pintaMini(mini.i + 1); });
-    box.querySelector(".mv-svg").addEventListener("click", function () { mini.tocado = true; pintaMini(mini.i); });
-    box.querySelector(".mv-prep").addEventListener("click", function () {
-      var i = mini.i;
-      $("prepara").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: esEscritorio() ? "center" : "start" });
-      setTimeout(function () { preparaReceta(i); }, reduceMotion ? 0 : 650);
-    });
-    // Deslizar con el dedo para cambiar de café
-    var x0 = null;
-    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    box.addEventListener("touchend", function (e) {
-      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { mini.tocado = true; pintaMini(mini.i + (dx < 0 ? 1 : -1)); }
-    }, { passive: true });
-    mini.box = box;
-    return box;
-  }
-
-  function pintaMini(i) {
-    var rs = recetasCarta(), box = mini.box; if (!box || !rs.length) return;
-    mini.i = (i + rs.length) % rs.length;
-    var it = rs[mini.i], v = cuenta(it.receta), d = objetivo(v), g = box.querySelector(".mv-capas"), t = T[lang];
-    g.textContent = "";
-    var y = FONDO, k = v.hielo ? 1 : 0, paso = .45;
-    function capa(h, fill, extras) {
-      if (h <= 0) return;
-      var at = { x: 60, y: (y - h).toFixed(1), width: 180, height: h.toFixed(1) };
-      [fill].concat(extras || []).forEach(function (f) {
-        var r = svgEl("rect", at); r.setAttribute("fill", f); r.setAttribute("class", "mv-capa"); r.style.animationDelay = (k * paso) + "s"; g.appendChild(r);
-      });
-      y -= h; k++;
-    }
-    capa(d.cond, rgb(ING.condensada.color));
-    capa(d.liq, rgb(d.col));
-    capa(d.crema, rgb(ING.azucar.color));
-    capa(d.espuma, rgb(ING.espuma.color), ["url(#burbujas)", "url(#espuma-borde)"]);
-    var cTop = d.espuma ? ING.espuma.color : d.crema ? ING.azucar.color : d.liq ? d.col : ING.condensada.color;
-    var sombra = svgEl("rect", { x: 60, y: y.toFixed(1), width: 180, height: (FONDO - y).toFixed(1), fill: "url(#liq-sombra)", "class": "mv-fade" });
-    sombra.style.animationDelay = (k * paso) + "s"; g.appendChild(sombra);
-    var top = svgEl("ellipse", { cx: 150, cy: y.toFixed(1), rx: semiAncho(y).toFixed(1), ry: 7, fill: rgb(mezcla(cTop, [255, 255, 255], .14)), "class": "mv-fade" });
-    top.style.animationDelay = (k * paso - .1) + "s"; g.appendChild(top);
-    if (v.hielo) CUBOS.forEach(function (c, n) {
-      var w = svgEl("g", { transform: "translate(" + c[0] + " " + (y - 16 + (n % 2) * 9).toFixed(1) + ") rotate(" + c[1] + " 17 16)" });
-      var r = svgEl("rect", { width: 34, height: 32, rx: 7, "class": "mv-cubo" }); r.style.animationDelay = (n * .12) + "s";
-      w.appendChild(r); g.appendChild(w);
-    });
-    box.querySelector(".mv-svg").classList.toggle("caliente", !v.hielo);
-    box.querySelector(".mv-num").textContent = (mini.i < 9 ? "0" : "") + (mini.i + 1) + " / " + (rs.length < 10 ? "0" : "") + rs.length;
-    box.querySelector(".mv-name").textContent = tr(it.nombre);
-    var ings = [];
-    ORDEN_ING.forEach(function (key) { if (v[key]) ings.push(tr(ING[key].nombre) + (v[key] > 1 ? " ×" + v[key] : "")); });
-    box.querySelector(".mv-ings").textContent = ings.join(" · ");
-    // En la lista se marca el café que se está sirviendo
-    [].forEach.call($("carta-lista").querySelectorAll("[data-k]"), function (row) { row.classList.toggle("actual", +row.getAttribute("data-k") === mini.i); });
-  }
-  function elegirMini(k) {
-    mini.tocado = true; pintaMini(k);
-    if (!esEscritorio()) {
-      var r = $("menu-photo").getBoundingClientRect();
-      if (r.bottom < 80 || r.top > window.innerHeight) $("menu-photo").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    }
-  }
-  // Mientras nadie lo toque, va sirviendo un café tras otro (solo si se ve)
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { mini.visible = es[0].isIntersecting; }, { threshold: .4 }).observe($("menu-photo"));
-  if (!reduceMotion) setInterval(function () {
-    if (!mini.tocado && mini.visible && !document.hidden && tabActiva === "cafes") pintaMini(mini.i + 1);
-  }, 5200);
 
   function renderMercado() {
     var t = T[lang], sin = pendiente(C.mercado.nombre);
@@ -586,8 +275,8 @@
   }
 
   function render(animar) {
-    renderTextos(); renderEstado(); renderHorario(); renderMarquee();
-    renderRecorrido(); renderAnimos(animar); renderCarta(); renderBrew(); renderMercado();
+    renderTextos(); renderEstado(); renderHorario();
+    renderRecorrido(); renderAnimos(animar); renderCarta(); renderMercado();
     marcarReveal(); medir(); enScroll();
   }
 
@@ -596,12 +285,18 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function marcarReveal() {
-    var sel = ".brew-head > *, .brew-controls, .seq-head, .menu-body > h2, .tabs, .menu-photo, .wall-inner > *, .visit-main > *, .visit-hours > *, .reserve-inner > *, .market > *, .footer-top > *";
+    var sel = ".seq-head, .menu-body > h2, .tabs, .band-copy > p, .wall-inner > *, .visit-main > *, .visit-hours > *, .reserve-inner > *, .market > *, .footer-top > *";
     document.querySelectorAll(sel).forEach(function (n, i) {
       if (n.hasAttribute("data-reveal")) return;
       n.setAttribute("data-reveal", "");
       var hermano = n.previousElementSibling && n.previousElementSibling.hasAttribute("data-reveal");
       if (hermano) n.style.setProperty("--d", Math.min(.08 * (Array.prototype.indexOf.call(n.parentNode.children, n)), .4) + "s");
+      if (io) io.observe(n); else n.classList.add("is-in");
+    });
+    // Efectos propios (no el fundido general): cortina en la foto de la carta, titular que sube por líneas en la franja
+    document.querySelectorAll(".menu-photo, .band, .wall-photo").forEach(function (n) {
+      if (n.hasAttribute("data-anim")) return;
+      n.setAttribute("data-anim", "");
       if (io) io.observe(n); else n.classList.add("is-in");
     });
   }
@@ -615,12 +310,30 @@
     var libre = heroTitle.clientWidth, ancho = Math.max($("ht-1").offsetWidth, $("ht-2").offsetWidth);
     if (ancho > libre) heroTitle.style.fontSize = (parseFloat(getComputedStyle(heroTitle).fontSize) * libre / ancho * .98) + "px";
   }
+  // Parallax: cada foto marcada se mueve más lenta que la página (solo mientras se ve)
+  var plx = [];
+  function medirParallax() {
+    var y = window.scrollY;
+    plx = [].map.call(document.querySelectorAll("[data-parallax]"), function (img) {
+      var box = img.parentNode.getBoundingClientRect();
+      return { img: img, top: box.top + y, h: box.height, f: parseFloat(img.getAttribute("data-parallax")) || .1, last: null };
+    });
+  }
+  function moverParallax(y) {
+    if (reduceMotion) return;
+    for (var i = 0; i < plx.length; i++) {
+      var p = plx[i];
+      if (p.top + p.h < y - 100 || p.top > y + vh + 100) continue;
+      var d = Math.round(((p.top + p.h / 2) - (y + vh / 2)) * -p.f);
+      if (d !== p.last) { p.img.style.setProperty("--py", d + "px"); p.last = d; }
+    }
+  }
   function medir() {
     encajarTitulo();
     vh = window.innerHeight;
-    seqMedir();
+    seqMedir(); medirParallax();
     var y = window.scrollY, movil = !esEscritorio();
-    oscuros = [].filter.call(document.querySelectorAll("[data-dark], .marquee"), function (d) {
+    oscuros = [].filter.call(document.querySelectorAll("[data-dark]"), function (d) {
       var v = d.getAttribute("data-dark"); return v !== "movil" || movil;
     }).map(function (d) { var r = d.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
   }
@@ -628,7 +341,7 @@
     ticking = false;
     var y = window.scrollY;
     if (!reduceMotion && y < vh * 1.2) hero.style.setProperty("--hp", (Math.min(y / vh, 1)).toFixed(3));
-    seqScroll(y);
+    seqScroll(y); moverParallax(y);
     var yb = y + 40, dark = false;
     for (var k = 0; k < oscuros.length; k++) { if (yb >= oscuros[k][0] && yb <= oscuros[k][1]) { dark = true; break; } }
     if (dark !== lastDark) { bar.classList.toggle("on-dark", dark); lastDark = dark; }

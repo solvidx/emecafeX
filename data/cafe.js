@@ -71,7 +71,7 @@ window.CAFE = {
       ]
     },
     {
-      id: "gastronomia", foto: "assets/img/hamburguesa-2.jpg",
+      id: "gastronomia", foto: "assets/img/plato.jpg",
       nombre: { es: "Gastronomía", en: "Food" },
       items: [
         { nombre: { es: "Hamburguesa de la casa", en: "House burger" }, desc: { es: "Carne a la plancha, queso fundido, lechuga y tomate. Con papas.", en: "Grilled beef, melted cheese, lettuce and tomato. With fries." }, precio: "[PRECIO]" },
@@ -81,7 +81,7 @@ window.CAFE = {
       ]
     },
     {
-      id: "bebidas", foto: "assets/img/rincon-verde.jpg",
+      id: "bebidas", foto: "assets/img/batido.jpg", fotoPos: "50% 72%",
       nombre: { es: "Bebidas", en: "Drinks" },
       items: [
         { nombre: { es: "Batido", en: "Milkshake" }, desc: { es: "De mango, fruta bomba o guayaba, según la temporada.", en: "Mango, papaya or guava, depending on the season." }, precio: "[PRECIO]" },
@@ -109,11 +109,11 @@ window.CAFE = {
 
   // "Un día en EME": un solo recorrido de fotos reales (sin renders 3D)
   recorrido: [
-    { titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte. Taza a taza, al momento.", en: "Cuban, cortadito or a cappuccino with latte art. Cup by cup, made to order." }, img: "assets/img/capuchino.jpg", hora: "8:30 am" },
-    { titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera, tiernos por dentro. Solos o con jamón y queso.", en: "Golden outside, soft inside. Plain or with ham and cheese." }, img: "assets/img/croissants.jpg" },
-    { titulo: { es: "Cocina hasta medianoche", en: "Kitchen until midnight" }, texto: { es: "La hamburguesa de la casa con papas, y platos para compartir.", en: "Our house burger with fries, and dishes to share." }, img: "assets/img/hamburguesa.jpg" },
-    { titulo: { es: "El rincón verde", en: "The green corner" }, texto: { es: "Cojines, plantas y nuestra pared. Quédate lo que quieras.", en: "Cushions, plants and our wall. Stay as long as you like." }, img: "assets/img/rincon-verde.jpg", hora: "12:00 am" }
+    { titulo: { es: "Un rincón para quedarse", en: "A corner to stay in" }, texto: { es: "Cojines verdes, plantas y madera clara. Aquí el desayuno va sin prisa.", en: "Green cushions, plants and light wood. Breakfast here is never rushed." }, img: "assets/img/local-esquina.jpg", hora: "8:30 am" },
+    { titulo: { es: "El salón", en: "The room" }, texto: { es: "Un espejo de luz, mesas de madera y sitio para que venga todo el grupo.", en: "A lit mirror, wooden tables and room for the whole group." }, img: "assets/img/local-salon.jpg" },
+    { titulo: { es: "Cuando cae la noche", en: "When night falls" }, texto: { es: "Bajan las luces, se encienden las lámparas de mimbre y la mesa sigue siendo tuya.", en: "The lights go down, the wicker lamps come on and the table is still yours." }, img: "assets/img/local-noche.jpg", hora: "12:00 am" }
   ],
+
 
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"
   // Vídeo corto en bucle para la portada (un reel suyo, sin sonido, < 4 MB). Vacío = se ve la taza animada.
