@@ -257,9 +257,8 @@
   }
 
   function renderMercado() {
-    var t = T[lang], sin = pendiente(C.mercado.nombre);
-    $("mercado-nombre").textContent = sin ? t.mercadoGen : C.mercado.nombre;
-    $("mercado-texto").textContent = sin ? t.mercadoGenTxt : tr(C.mercado.texto);
+    // El nombre es el logo (EME mercado); aquí solo cambia el texto
+    $("mercado-texto").textContent = tr(C.mercado.texto);
     $("mercado-btn").hidden = false;
   }
 
