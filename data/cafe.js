@@ -48,7 +48,7 @@ window.CAFE = {
   // Carta propuesta (nombres y descripciones sugeridos a partir de su Instagram). Confirmar con el café y poner precios reales.
   carta: [
     {
-      id: "cafes", foto: "assets/img/capuchino.jpg",
+      id: "cafes", foto: "",
       nombre: { es: "Cafés", en: "Coffee" },
       items: [
         { nombre: { es: "Café cubano", en: "Cuban coffee" }, desc: { es: "Corto, intenso y con su espumita de azúcar batida.", en: "Short, intense, topped with whipped sugar foam." }, precio: "[PRECIO]", receta: ["azucar", "espresso"] },
@@ -60,7 +60,7 @@ window.CAFE = {
       ]
     },
     {
-      id: "dulces", foto: "assets/img/croissants.jpg",
+      id: "dulces", foto: "",
       nombre: { es: "Croissants y dulces", en: "Croissants & sweets" },
       items: [
         { nombre: { es: "Croissant de jamón y queso", en: "Ham and cheese croissant" }, desc: { es: "Hojaldre dorado, jamón y queso fundido.", en: "Golden puff pastry, ham and melted cheese." }, precio: "[PRECIO]" },
@@ -71,7 +71,7 @@ window.CAFE = {
       ]
     },
     {
-      id: "gastronomia", foto: "assets/img/plato.jpg",
+      id: "gastronomia", foto: "",
       nombre: { es: "Gastronomía", en: "Food" },
       items: [
         { nombre: { es: "Hamburguesa de la casa", en: "House burger" }, desc: { es: "Carne a la plancha, queso fundido, lechuga y tomate. Con papas.", en: "Grilled beef, melted cheese, lettuce and tomato. With fries." }, precio: "[PRECIO]" },
@@ -81,7 +81,7 @@ window.CAFE = {
       ]
     },
     {
-      id: "bebidas", foto: "assets/img/batido.jpg", fotoPos: "50% 72%",
+      id: "bebidas", foto: "",
       nombre: { es: "Bebidas", en: "Drinks" },
       items: [
         { nombre: { es: "Batido", en: "Milkshake" }, desc: { es: "De mango, fruta bomba o guayaba, según la temporada.", en: "Mango, papaya or guava, depending on the season." }, precio: "[PRECIO]" },
@@ -109,10 +109,11 @@ window.CAFE = {
 
   // "Un día en EME": un solo recorrido de fotos reales (sin renders 3D)
   recorrido: [
-    { titulo: { es: "Un rincón para quedarse", en: "A corner to stay in" }, texto: { es: "Cojines verdes, plantas y madera clara. Aquí el desayuno va sin prisa.", en: "Green cushions, plants and light wood. Breakfast here is never rushed." }, img: "assets/img/local-esquina.jpg", hora: "8:30 am" },
-    { titulo: { es: "El salón", en: "The room" }, texto: { es: "Un espejo de luz, mesas de madera y sitio para que venga todo el grupo.", en: "A lit mirror, wooden tables and room for the whole group." }, img: "assets/img/local-salon.jpg" },
-    { titulo: { es: "Cuando cae la noche", en: "When night falls" }, texto: { es: "Bajan las luces, se encienden las lámparas de mimbre y la mesa sigue siendo tuya.", en: "The lights go down, the wicker lamps come on and the table is still yours." }, img: "assets/img/local-noche.jpg", hora: "12:00 am" }
+    { titulo: { es: "Tu café, como te gusta", en: "Your coffee, your way" }, texto: { es: "Cubano, cortadito o capuchino con arte latte, hecho taza a taza.", en: "Cuban, cortadito or a cappuccino with latte art, made cup by cup." }, img: "assets/img/capuchino.jpg", hora: "8:30 am" },
+    { titulo: { es: "Croissants recién horneados", en: "Freshly baked croissants" }, texto: { es: "Dorados por fuera y tiernos por dentro. Solos o con jamón y queso.", en: "Golden outside, soft inside. Plain or with ham and cheese." }, img: "assets/img/croissants.jpg" },
+    { titulo: { es: "Papas de la casa", en: "House fries" }, texto: { es: "Con todo por encima y para compartir en la mesa.", en: "Loaded and made for sharing at the table." }, img: "assets/img/plato.jpg" }
   ],
+
 
 
   fotoPortada: "", // p. ej. "assets/img/portada.jpg"

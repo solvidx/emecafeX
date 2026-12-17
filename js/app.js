@@ -144,18 +144,28 @@
     seq.style.setProperty("--seq-h", (window.innerHeight + seqDist) + "px");
     seqTop = seq.getBoundingClientRect().top + window.scrollY;
   }
+  function seqDeriva() {
+    if (reduceMotion) return;
+    var vw = document.documentElement.clientWidth;
+    seqCards.forEach(function (c) {
+      var r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - vw / 2) / vw;
+      var im = c.querySelector("img"); if (im) im.style.setProperty("--fx", (Math.max(-1, Math.min(1, d)) * -9).toFixed(2) + "%");
+    });
+  }
   function seqScroll(y) {
     if (!seqPin) return;
     var p = Math.min(Math.max((y - seqTop) / (seqDist || 1), 0), 1);
     seqTrack.style.setProperty("--sx", (-p * seqDist).toFixed(1) + "px");
     seq.style.setProperty("--sp", Math.max(.1, p));
     seqMarcar(Math.round(p * (seqCards.length - 1)));
+    seqDeriva();
   }
   seqTrack.addEventListener("scroll", function () {
     if (seqPin) return;
     var max = seqTrack.scrollWidth - seqTrack.clientWidth, p = max > 0 ? seqTrack.scrollLeft / max : 0;
     seq.style.setProperty("--sp", Math.max(.1, p));
     seqMarcar(Math.round(p * (seqCards.length - 1)));
+    seqDeriva();
   }, { passive: true });
 
   // ===== Carta: pestañas accesibles + foto que cambia con la categoría =====
@@ -196,7 +206,7 @@
     tabActiva = id; marcarTabs();
     var lista = $("carta-lista");
     if (reduceMotion) return renderLista();
-    lista.classList.add("fading");
+    lista.classList.add("fading"); lista.classList.add("entra");
     clearTimeout(tFade);
     tFade = setTimeout(function () { renderLista(); lista.classList.remove("fading"); }, 300);
   }
@@ -221,7 +231,7 @@
       if (hay) { conPrecio = true; row.appendChild(el("span", "item-dots")); row.appendChild(el("span", "item-price", it.precio)); }
       else row.classList.add("sin-precio");
       var d = tr(it.desc); if (d) row.appendChild(el("span", "item-desc", d));
-      lista.appendChild(row);
+      row.style.setProperty("--i", lista.children.length); lista.appendChild(row);
     });
     $("carta-nota").textContent = conPrecio ? T[lang].precios + C.moneda + "." : "";
   }
@@ -294,7 +304,7 @@
       if (io) io.observe(n); else n.classList.add("is-in");
     });
     // Efectos propios (no el fundido general): cortina en la foto de la carta, titular que sube por líneas en la franja
-    document.querySelectorAll(".menu-photo, .band, .wall-photo").forEach(function (n) {
+    document.querySelectorAll(".band, .big-hours, .market-title, .seq-head").forEach(function (n) {
       if (n.hasAttribute("data-anim")) return;
       n.setAttribute("data-anim", "");
       if (io) io.observe(n); else n.classList.add("is-in");
