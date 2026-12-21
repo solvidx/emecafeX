@@ -4,7 +4,7 @@
   var C = window.CAFE;
   var TZ = "America/Havana";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var esEscritorio = function () { return window.matchMedia("(min-width: 900px)").matches; };
+  var esEscritorio = function () { return false; }; // el ordenador muestra el diseño del móvil
 
   var T = {
     es: {
@@ -160,6 +160,30 @@
     seqMarcar(Math.round(p * (seqCards.length - 1)));
     seqDeriva();
   }
+  // Con ratón: arrastrar el carrusel como en el móvil
+  (function () {
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    seqTrack.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      abajo = true; movido = false; x0 = e.clientX; s0 = seqTrack.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!abajo) return;
+      var dx = e.clientX - x0;
+      if (!movido && Math.abs(dx) > 4) { movido = true; seqTrack.classList.add("arrastrando"); }
+      if (movido) { seqTrack.scrollLeft = s0 - dx; e.preventDefault(); }
+    });
+    window.addEventListener("pointerup", function () {
+      if (!abajo) return; abajo = false;
+      if (!movido) return;
+      var card = seqTrack.children[0], paso = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(seqTrack).columnGap || 0) : 0;
+      var destino = paso ? Math.round(seqTrack.scrollLeft / paso) * paso : seqTrack.scrollLeft;
+      seqTrack.scrollTo({ left: destino, behavior: reduceMotion ? "auto" : "smooth" });
+      setTimeout(function () { seqTrack.classList.remove("arrastrando"); }, 450);
+    });
+    seqTrack.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  })();
+
   seqTrack.addEventListener("scroll", function () {
     if (seqPin) return;
     var max = seqTrack.scrollWidth - seqTrack.clientWidth, p = max > 0 ? seqTrack.scrollLeft / max : 0;
