@@ -133,6 +133,6 @@ window.CAFE = {
   mercado: {
     nombre: "EME mercado",
     texto: { es: "Del mismo equipo. Lo que te gusta aquí, para llevártelo a casa.", en: "Same team. What you love here, to take home." },
-    url: ""
+    url: "https://ememercado.solvidx.com"
   }
 };
