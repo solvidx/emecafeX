@@ -22,7 +22,7 @@
   --col: 100vw;
   --pad: clamp(20px, calc(4 * var(--vw)), 56px);
   --ancho: 1240px;
-  --lado: var(--pad);
+  --lado: max(var(--pad), calc((100vw - var(--ancho)) / 2));
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --sec: clamp(88px, calc(12 * var(--vw)), 168px);
@@ -88,7 +88,7 @@ h2 { font-size: clamp(2.4rem, calc(6 * var(--vw)), 4.6rem); }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(calc(1.02 + var(--hp, 0) * .12)) translate3d(0, calc(var(--hp, 0) * 6%), 0); will-change: transform; }
 .hero-media::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(18, 18, 18, .45) 0%, rgba(18, 18, 18, 0) 22%, rgba(18, 18, 18, .05) 45%, rgba(18, 18, 18, .82) 78%, rgba(18, 18, 18, .92) 100%); }
-.hero-copy { position: relative; z-index: 2; padding: 0 var(--pad) calc(28px + env(safe-area-inset-bottom)); }
+.hero-copy { position: relative; z-index: 2; padding: 0 var(--lado) calc(28px + env(safe-area-inset-bottom)); }
 .hero-status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: .82rem; letter-spacing: .02em; color: rgba(255, 255, 255, .86); }
 .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
 .hero-status.open .dot { opacity: 1; }
@@ -275,14 +275,8 @@ h2 { font-size: clamp(2.4rem, calc(6 * var(--vw)), 4.6rem); }
 .js [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .9s var(--ease), transform 1.1s var(--ease-out); transition-delay: var(--d, 0s); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
-/* ===== Ordenador: el mismo diseño del móvil, en una columna centrada ===== */
-@media (min-width: 760px) {
-  :root { --col: 460px; --vw: 4.6px; }
-  html { background: #E7E3DD; }
-  body { position: relative; max-width: var(--col); margin: 0 auto; overflow-x: clip; box-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 30px 120px rgba(0, 0, 0, .55); }
-  .bar { width: calc(var(--col) - 24px); }
-  .wa-float { right: calc(50% - var(--col) / 2 + 18px); }
-  .portal { left: calc(50% - var(--col) / 2); right: calc(50% - var(--col) / 2); }
+/* ===== Ordenador: el mismo diseño del móvil, a pantalla completa ===== */
+@media (hover: hover) and (pointer: fine) {
   .seq-track { cursor: grab; }
   .seq-track.arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
   .seq-track.arrastrando img { pointer-events: none; }

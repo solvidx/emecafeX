@@ -130,7 +130,7 @@
   }
   function seqMarcar(i) {
     seqCards.forEach(function (c, k) {
-      if (k <= i + 1) { var im = c.querySelector("img[data-src]"); if (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); } }
+      if (k <= i + 1 || c.getBoundingClientRect().left < window.innerWidth) { var im = c.querySelector("img[data-src]"); if (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); } }
       if (k <= i) c.classList.add("on");
     });
   }
