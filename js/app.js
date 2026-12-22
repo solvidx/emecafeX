@@ -391,25 +391,8 @@
     ioCarta.observe($("carta"));
   } else { fotosCarta = true; }
 
-  // ===== Portal al mercado =====
-  var portal = $("portal"), lastFocus = null;
-  $("mercado-btn").addEventListener("click", function (e) {
-    var t = T[lang];
-    $("portal-title").textContent = C.mercado.url ? C.mercado.nombre : t.pronto;
-    $("portal-text").textContent = C.mercado.url ? tr(C.mercado.texto) : t.prontoTxt;
-    $("portal-close").hidden = !!C.mercado.url;
-    lastFocus = e.currentTarget;
-    portal.hidden = false;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { portal.classList.add("open"); }); });
-    if (C.mercado.url) setTimeout(function () { window.location.href = C.mercado.url; }, reduceMotion ? 0 : 900);
-    else setTimeout(function () { $("portal-close").focus(); }, 300);
-  });
-  function cerrarPortal() {
-    portal.classList.remove("open");
-    setTimeout(function () { portal.hidden = true; if (lastFocus) lastFocus.focus(); }, reduceMotion ? 0 : 900);
-  }
-  $("portal-close").addEventListener("click", cerrarPortal);
-  portal.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarPortal(); });
+  // ===== Ir al mercado: enlace directo =====
+  if (C.mercado.url) $("mercado-btn").href = C.mercado.url;
 
   $("lang-toggle").addEventListener("click", function () {
     lang = lang === "es" ? "en" : "es";
