@@ -111,7 +111,6 @@
       img.alt = tr(p.titulo); img.decoding = "async"; img.loading = "lazy";
       img.setAttribute("data-src", p.img);
       f.appendChild(img);
-      if (p.hora) f.appendChild(el("span", "seq-tag", (i === 0 ? t.abrimos : t.cerramos) + " · " + p.hora));
       c.appendChild(f);
       c.appendChild(el("h3", "", tr(p.titulo)));
       seqTrack.appendChild(c);
