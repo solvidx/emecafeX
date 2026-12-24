@@ -113,9 +113,7 @@
       f.appendChild(img);
       if (p.hora) f.appendChild(el("span", "seq-tag", (i === 0 ? t.abrimos : t.cerramos) + " · " + p.hora));
       c.appendChild(f);
-      c.appendChild(el("span", "seq-num", (i < 9 ? "0" : "") + (i + 1) + " / " + (items.length < 10 ? "0" : "") + items.length));
       c.appendChild(el("h3", "", tr(p.titulo)));
-      c.appendChild(el("p", "", tr(p.texto)));
       seqTrack.appendChild(c);
       return c;
     });
@@ -301,9 +299,11 @@
     $("direccion").textContent = dir; $("direccion").hidden = !dir;
     $("referencia").textContent = C.referencia; $("referencia").hidden = pendiente(C.referencia);
     $("maps-link").href = C.mapsUrl;
-    $("ig-link").href = C.instagram; $("ig-visit").href = C.instagram;
+    $("ig-link").href = C.instagram;
     if (C.telefono) { var tel = $("tel-link"); tel.hidden = false; tel.textContent = C.telefono; tel.href = "tel:" + C.telefono.replace(/\s/g, ""); }
-    if (C.whatsapp) { var w = $("wa-float"); w.hidden = false; w.href = waUrl(T[lang].waHola); }
+    var w = $("wa-float");
+    if (C.whatsapp) { w.hidden = false; w.href = waUrl(T[lang].waHola); }
+    else if (C.grupoWhatsapp) { w.hidden = false; w.href = C.grupoWhatsapp; }
     else { $("reserva-form").hidden = true; $("reserva-texto").hidden = true; $("reserva-sin-wa").hidden = false; $("reserva-ig").href = C.instagram; }
   }
 

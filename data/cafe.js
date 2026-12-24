@@ -34,6 +34,7 @@ window.CAFE = {
   direccion: "Calle 12 entre Calzada y Línea, Plaza de la Revolución",
   referencia: "En el Vedado.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Calle+12+entre+Calzada+y+L%C3%ADnea%2C+Vedado%2C+La+Habana",
+  grupoWhatsapp: "https://chat.whatsapp.com/FsD7AlHWrB85oPMPfd67o6", // grupo de EME (café y mercado): burbuja flotante
   whatsapp: "", // solo números con código de país, p. ej. "5355555555". Vacío = se ocultan los botones de WhatsApp.
   telefono: "", // p. ej. "+53 5 555 5555"
   instagram: "https://www.instagram.com/eme_cafe_",
